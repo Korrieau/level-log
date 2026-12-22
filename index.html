@@ -2479,6 +2479,10 @@ em.up{color:var(--keyt)}em.dn{color:var(--red)}
 #app:not([data-theme=dark]) .stabs::after{display:none}
 #app:not([data-theme=dark]) .hb{color:#0B0B0B!important;--hbc:#0B0B0B}
 html:has(#app[data-theme=dark]),html:has(#app[data-theme=dark]) body{background:#080808}
+/* iOS 26+: the system blurs the top of a home-screen app unless a fixed, opaque, full-width bar sits at the top edge */
+#app{--topH:calc(54px + env(safe-area-inset-top));padding-top:var(--topH)}
+#app[data-theme=dark]{--topH:calc(60px + env(safe-area-inset-top))}
+#app .top{position:fixed;top:0;left:0;right:0;width:100%;max-width:430px;margin:0 auto;height:var(--topH);min-height:0!important;box-sizing:border-box}
 
 /* ==== v49: home = one post card + list; no sideways drift ==== */
 html,body{overscroll-behavior:none;overflow:hidden;width:100%}
