@@ -3192,7 +3192,7 @@ function stepWhere(it){if(!it.some(x=>x.short>0))return '';const P=stepPlan(it);
 /* farming log: runs -> average drops, editable, then added to the inventory */
 let RL=null;
 const rlInv=g=>isGx(g)?gsOf(g).inv:g==='ak'?AKS().inv:INV,rlRender=g=>isGx(g)?gxAll():g==='ak'?akRenderAll():renderAll();
-const rlQ=(g,k)=>isGx(g)?(q=>q&&({...q,d:Object.fromEntries(Object.entries(q.d).map(([i,n])=>[i,n*100]))}))(GXD[g].Q.find(q=>q.s===k)):g==='ak'?AKD.Q.find(q=>String(q.s)===k):DQ[k]||QS.find(q=>String(q.q)===k);
+const rlQ=(g,k)=>isGx(g)?(q=>q&&({...q,d:Object.fromEntries(Object.entries({...q.d,...(q.sd||{})}).map(([i,n])=>[i,n*100]))}))(GXD[g].Q.find(q=>q.s===k)):g==='ak'?AKD.Q.find(q=>String(q.s)===k):DQ[k]||QS.find(q=>String(q.q)===k);
 const rlName=(g,id)=>isGx(g)?gxIt(id,g).kr:id==='1'?'QP':g==='ak'?akItem(id).kr:(D.items[id]||{kr:id}).kr;
 const rlImg=(g,id)=>isGx(g)?gxI(id,g):id==='1'?CUR.qp:g==='ak'?AKI(id):IC(id);
 const rlExp=()=>{const q=RL.q;RL.it={};if(q.q==='qp')RL.it['1']=RL.n*QPR;else{if(q.g)RL.it['4001']=RL.n*q.g;for(const id in q.d){if(RL.g==='fgo'?!D.items[id]:RL.g==='ak'?!AKD.items[id]:0)continue;RL.it[id]=Math.round(RL.n*q.d[id]/100)}}};
@@ -4562,9 +4562,9 @@ const GXC={ef:{un:'오퍼레이터',ap:'이성',g:'gold',gn:'화폐',f1:'cls',ex
  lb:{pk:2,un:'인격',ap:'모듈',g:'',hl:'th',gn:'끈',f1:'el',ex:'거미집, 하모니',empty:'인격이나 E.G.O를 고르면 동기화·해석·레벨업 재료와 돌아야 할 던전을 계산합니다.',
    foot:'DATA <a href="https://github.com/eldritchtools/limbus-shared-library">limbus-shared-library</a> · <a href="https://store.steampowered.com/news/app/1973530">림버스 컴퍼니 공식 소식</a><span class="sp"></span>던전 획득량은 이용자 정리 기준이라 게임과 다를 수 있습니다',
    note:'모듈은 엔케팔린 모듈입니다(1모듈 = 엔케팔린 20). 끈 채광 보너스는 하루 3회까지라 횟수를 3으로 나누면 걸리는 날수입니다. 거울 던전은 어느 수감자의 파편이 나올지 정해져 있지 않아 평균값으로 계산합니다.',cr:'© ProjectMoon',lvn:'동기화',news:'최근 추가된 인격 · E.G.O'}};
-GXC.ww={pk:3,part:1,un:'공명자',ap:'플레이트',g:'g',gn:'클램 코인',f1:'el',ex:'안나, 카르티시아',empty:'공명자나 무기를 고르면 돌파·스킬·레벨업 재료와 얻는 곳을 정리합니다.',
-   foot:'DATA <a href="https://github.com/Arikatsu/WutheringWaves_Data">게임 데이터 4.0</a> · <a href="https://wutheringwaves.kurogames.com/kr/main">명조 공식 사이트</a><span class="sp"></span>비용은 게임 파일 기준입니다',
-   note:'필요한 개수는 합성(하위 3개 → 상위 1개)을 반영했습니다. 게임 파일에는 코인만 1회 획득량이 있습니다. 나머지 던전은 횟수 대신 모아야 할 개수를 보여줍니다. 코인은 솔라리스 랭크 최고 단계 기준입니다.',cr:'© KURO GAMES',lvn:'돌파',news:'4.0 버전 공명자'};
+GXC.ww={pk:3,un:'공명자',ap:'플레이트',g:'g',gn:'클램 코인',f1:'el',ex:'안나, 카르티시아',empty:'공명자나 무기를 고르면 돌파·스킬·레벨업 재료와 돌아야 할 던전을 계산합니다.',
+   foot:'DATA <a href="https://github.com/Arikatsu/WutheringWaves_Data">게임 데이터 4.0</a> · <a href="https://wutheringwaves.kurogames.com/kr/main">명조 공식 사이트</a><span class="sp"></span>던전 획득량은 이용자 실측 평균이라 게임과 다를 수 있습니다',
+   note:'비용은 게임 파일, 획득량은 <a href="https://forum.gamer.com.tw/C.php?bsn=74934&snA=3249">이용자 실측 평균</a>(솔라리스 랭크 8단계, 2024년 11월)입니다. 무기 경험치만 7단계 수치입니다. 하위 재료 3개 → 상위 1개 합성과, 던전에서 같이 나오는 코인·경험치를 반영했습니다. 주간 보스는 보상 횟수가 매주 제한됩니다.',cr:'© KURO GAMES',lvn:'돌파',news:'4.0 버전 공명자'};
 const GXD={},GXP={};
 ST.gx=ST.gx||{};
 const isGx=g=>!!GXC[g||GAME],gc=()=>GXC[GAME],gd=()=>GXD[GAME];
@@ -4615,16 +4615,24 @@ function gxSetMx(v){v=Math.min(gc().mx,Math.max(1,parseInt(v)||1));gs().mx=v;sav
 /* spare lower materials turn into higher ones (3 -> 1); needs only shrink, never grow */
 function gxSyn(ag,D){if(!D.syn)return ag.rows;const nd={},hv={},mk={};ag.rows.forEach(r=>{nd[r.id]=r.need??r.n;hv[r.id]=r.have});const inv=ag.raw?{}:gs().inv,h=i=>(hv[i]??(inv[i]||0))+(mk[i]||0);
   Object.keys(D.syn).sort((a,b)=>D.items[a].r-D.items[b].r).forEach(hi=>{const [lo,k]=D.syn[hi];mk[hi]=Math.floor(Math.max(0,h(lo)-(nd[lo]||0))/k)});return ag.rows.map(r=>({...r,short:Math.max(0,nd[r.id]-h(r.id))}))}
+/* fewest runs that cover every tier of one family when 3 lower make 1 higher */
+function gxFam(q,R,inv){const nd={},hv={};R.forEach(r=>{nd[r.id]=r.need??r.n;hv[r.id]=r.have});if(!q.fam.some(i=>nd[i]))return 0;const ok=n=>{let up=0;for(const i of q.fam){const t=(hv[i]??(inv[i]||0))+n*q.d[i]+up,s=t-(nd[i]||0);if(s<-1e-6)return false;up=Math.floor(s/3+1e-9)}return true};
+  if(ok(0))return 0;let a=0,b=1;while(!ok(b)&&b<1e5)b*=2;while(b-a>1){const m=(a+b)>>1;ok(m)?b=m:a=m}return b}
+/* average per run of one tier, lower tiers turned into it */
+const gxEff=(q,id)=>{if(!q.fam)return q.d[id];let e=0;for(const i of q.fam){e=e/3+q.d[i];if(i===id)break}return e};
 /* materials with a known place but no drop amount, grouped by place */
 function gxPlaces(no,xs,D){const M=new Map(),put=(id,n)=>{const l=D.loc[id],k=l.c+l.z,e=M.get(k)||{...l,items:[]};e.items.push({id,n});M.set(k,e)};const rest=[];no.forEach(x=>D.loc[x.id]?put(x.id,x.n):rest.push(x));
   xs.forEach((x,i)=>{const [id,v]=D.lv.tiers[i].it[0];if(x>0&&D.loc[id]&&!D.w[id])put(id,Math.ceil(x/v))});const O=['시뮬레이션 연습장','응소의 영역','보스 도전','주간 보스'];return [[...M.values()].sort((a,b)=>O.indexOf(a.c)-O.indexOf(b.c)),rest]}
 function gxPlan(ag){const D={...gd(),Q:gxQ()};if(gs().mx){D.w={};D.Q.forEach(q=>{for(const i in q.d)D.w[i]=Math.min(D.w[i]||1e9,q.ap/q.d[i])})}const G=gc().g,need={},plan=new Map();let ap=0;const no=[];
-  gxSyn(ag,D).forEach(r=>{if(r.short>0){if(D.w[r.id])need[r.id]=r.short;else no.push({id:r.id,n:r.short})}});
+  const FQ=D.syn?D.Q.filter(q=>q.fam):[],inF=new Set(),fam=[];FQ.forEach(q=>{const R=ag.rows.filter(r=>q.d[r.id]);if(!R.length)return;R.forEach(r=>inF.add(r.id));const n=gxFam(q,R,ag.raw?{}:gs().inv);if(n)fam.push([q,n])});
+  gxSyn(ag,D).forEach(r=>{if(r.short>0&&!inF.has(r.id)){if(D.w[r.id])need[r.id]=r.short;else no.push({id:r.id,n:r.short})}});
   const add=(q,runs,it)=>{const e=plan.get(q.s)||{q,runs:0,items:{}};e.runs+=runs;for(const i in it)e.items[i]=(e.items[i]||0)+it[i];plan.set(q.s,e);ap+=runs*q.ap};
+  fam.forEach(([q,n])=>{const it={};q.fam.forEach(i=>it[i]=n*q.d[i]);add(q,n,it)});
   let guard=0;while(Object.keys(need).length&&guard++<80){let best=null;for(const q of D.Q){let v=0;for(const i in q.d)if(need[i])v+=Math.min(need[i],q.d[i])*D.w[i];const sc=v/q.ap;if(v>0&&(!best||sc>best.sc))best={q,sc}}
     if(!best)break;const q=best.q;let runs=Infinity;for(const i in q.d)if(need[i])runs=Math.min(runs,Math.ceil(need[i]/q.d[i]));const it={};for(const i in q.d)if(need[i]){it[i]=runs*q.d[i];need[i]-=it[i];if(need[i]<=0)delete need[i]}add(q,runs,it)}
-  const xs=(ag.exp||[]).map((x,i)=>x?Math.max(0,x-(ag.raw?0:gxXpHave(i))):0);xs.forEach((x,i)=>{if(x<=0)return;const T=D.lv.tiers[i],per=q=>T.it.reduce((a,[k,v])=>a+(q.d[k]||0)*v,0);const q=[...D.Q].filter(per).sort((a,b)=>a.ap/per(a)-b.ap/per(b))[0];if(!q)return;const n=Math.ceil(x/per(q)),it={};for(const k in q.d)it[k]=n*q.d[k];add(q,n,it)});
-  const gq=D.Q.find(q=>q.d[G]),gsh=Math.max(0,(ag.gold||0)-(ag.raw?0:gs().inv[G]||0));if(gq&&gsh>0){const n=Math.ceil(gsh/gq.d[G]);add(gq,n,{[G]:n*gq.d[G]})}
+  const side=k=>[...plan.values()].reduce((a,e)=>a+((e.q.sd||{})[k]||0)*e.runs,0);
+  const xs=(ag.exp||[]).map((x,i)=>x?Math.max(0,x-(ag.raw?0:gxXpHave(i))-(D.syn?D.lv.tiers[i].it.reduce((a,[k,v])=>a+side(k)*v,0):0)):0);xs.forEach((x,i)=>{if(x<=0)return;const T=D.lv.tiers[i],per=q=>T.it.reduce((a,[k,v])=>a+(q.d[k]||0)*v,0);const q=[...D.Q].filter(per).sort((a,b)=>a.ap/per(a)-b.ap/per(b))[0];if(!q)return;const n=Math.ceil(x/per(q)),it={};for(const k in q.d)it[k]=n*q.d[k];add(q,n,it)});
+  const gq=D.Q.find(q=>q.d[G]),gsh=Math.max(0,(ag.gold||0)-(ag.raw?0:gs().inv[G]||0)-side(G));if(gq&&gsh>0){const n=Math.ceil(gsh/gq.d[G]);add(gq,n,{[G]:n*gq.d[G]})}
   const L=[...plan.values()].map(e=>({...e,ap:e.runs*e.q.ap,items:Object.entries(e.items).map(([id,n])=>({id,n:Math.round(n)}))})).sort((a,b)=>b.ap-a.ap);const [un,rest]=D.loc?gxPlaces(no,xs,D):[[],no];return {L,ap,no:rest,xs,gsh,un}}
 const gxUn=e=>`<div class="dg un"><div class="db"><b class="dt">${e.z}</b><small class="ds">${e.c} · 1회 ${e.ap} ${gc().ap}${e.al?` · ${e.al.length>1?'외 '+e.al.length+'곳':e.al[0]}에서도`:''}</small><div class="di">${e.items.map(x=>`<span><img src="${gxI(x.id)}" alt="${gxIt(x.id).kr}">${fmt(x.n)}개</span>`).join('')}</div></div></div>`;
 const gxCnt=P=>gc().part?`${P.L.length+P.un.length}곳`:`총 ${fmt(runSum(P))}회 · ${fmt(P.ap)} ${gc().ap}`;
@@ -4635,8 +4643,8 @@ function gxRoute(P,max){if(!P.L.length&&!P.no.length&&!P.un.length)return '<p cl
 function gxRouteAll(one){const id=one&&gs().goals[gs().gi].id,P=gxPlan(gxAgg(id?[id]:null));sheet(`<h3>${gc().part?'가야 할 곳':'돌아야 할 던전'}</h3><div class="hsub">${id?gd().by[id].kr:'목표 전체'} · ${gc().part?gxCnt(P):`${P.L.length}곳 · ${gxCnt(P)}`}</div><div id="gxRA" data-one="${one?1:0}">${gxMx()}</div>${gxRoute(P)}<p class="snote">${gc().note}</p>`)}
 const gxWhere=it=>{const P=gxPlan({rows:it,gold:0,exp:[]});return (P.L.length?whBox(P.L.slice(0,3).map(e=>({t:e.q.c,sub:`${gxZ(e.q,e.q.z.split(' · ')[0])}${e.q.ap} ${gc().ap}`,runs:e.runs,open:true})),Math.max(0,P.L.length-3)):'')+((P.un.length?`<div class="wh"><span class="wl">가야 할 곳</span>${P.un.slice(0,3).map(e=>`<div class="wr"><b>${e.z}</b><small>${e.c}</small><span>${e.items.map(x=>`<b>${fmt(x.n)}</b>개`).join(' · ')}</span></div>`).join('')}</div>`:'')+(P.no.length?`<div class="wh"><small class="wx">${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}개`).join(', ')}: ${gxIt(P.no[0].id).src||'상점·이벤트에서 얻습니다.'}</small></div>`:''))};
 const gxChip=x=>`<button class="mc pr ${x.short?'no':''}" style="--rc:${RCOL[gxIt(x.id).r]||'#999'}" onclick="gxTip('${x.id}',${x.n},${x.have})" aria-label="${gxIt(x.id).kr}"><span class="ci"><img src="${gxI(x.id)}" alt=""></span><span class="hv"><b>${Math.min(x.have,99999)}</b>/${x.n}</span></button>`;
-function gxTip(id,n,have){const it=gxIt(id),short=Math.max(0,n-have),k=short||1,L=gxQ().filter(q=>q.d[id]).map(q=>{const runs=Math.ceil(k/q.d[id]);return {q,runs,ap:runs*q.ap,e:q.ap/q.d[id]}}).sort((a,b)=>a.e-b.e).slice(0,8);
-  matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().ap,edit:'gxInv()',none:it.src||'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.',rows:L.map(x=>dgRow({runs:x.runs,t:x.q.c,sub:`${gxZ(x.q)}${x.q.ap} ${gc().ap} · 총 ${fmt(x.ap)}`,open:true,wd:'',items:`<span>1회 ${x.q.d[id]<10?+x.q.d[id].toFixed(2):fmt(x.q.d[id])}개</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
+function gxTip(id,n,have){const it=gxIt(id),short=Math.max(0,n-have),k=short||1,L=gxQ().filter(q=>q.d[id]).map(q=>{const runs=q.fam?gxFam(q,[{id,need:k,have:0}],{}):Math.ceil(k/q.d[id]);return {q,runs,ap:runs*q.ap,e:q.ap/gxEff(q,id)}}).sort((a,b)=>a.e-b.e).slice(0,8);
+  matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().ap,edit:'gxInv()',none:it.src||'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.',rows:L.map(x=>dgRow({runs:x.runs,t:x.q.c,sub:`${gxZ(x.q)}${x.q.ap} ${gc().ap} · 총 ${fmt(x.ap)}`,open:true,wd:'',items:`<span>1회 ${x.q.d[id]<10?+gxEff(x.q,id).toFixed(2):fmt(x.q.d[id])}개${x.q.fam&&x.q.fam[0]!==id?' (합성 포함)':''}</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
 const gxTag=o=>[o.el,o.cls,o.sub].filter(Boolean).join(' · ');
 const gxV=(o,s)=>gxNL(o)?(o.tk.e?`${gxEn(o)} ${s.e}`:`스킬 ${o.T.map(t=>s[t.k]).join('/')}`):o.tk.e?`${gc().lvn} ${s.e} · Lv${s.lv}`:`Lv${s.lv}`;
 const gxOpen1=i=>`gs().gi=${i};go('grow')`;
