@@ -4529,7 +4529,7 @@ const GXC={ef:{un:'오퍼레이터',ap:'이성',g:'gold',gn:'화폐',f1:'cls',ex
    note:'던전은 5단계(이성 80) 보상 기준입니다. 2026년 초 이용자가 정리한 수치라 지금 게임과 다를 수 있습니다. 위험한 재현(이성 120)은 넣지 않았습니다.',cr:'© GRYPHLINE',lvn:'정예화',news:'최근 추가된 오퍼레이터'},
  tc:{pk:1,un:'사도',ap:'스태미나',g:'gold',gn:'골드',f1:'cls',ex:'에르핀, 헤일리',empty:'사도를 고르면 장비 랭크·보드·스킬 재료와 돌아야 할 모험 스테이지를 계산합니다.',mx:34,
    foot:'DATA trickcal-tools · <a href="https://mediate1082.github.io/trickcal-guide/">트릭컬 사도 가이드</a><span class="sp"></span>팬이 정리한 자료라 게임과 다를 수 있습니다',
-   note:'이용자가 모은 드랍률의 평균값입니다. 스킬 비용은 일본 위키 기준이라 한국 서버와 다를 수 있습니다. 장비 재료 이름은 대부분 직접 번역해서 게임과 다를 수 있습니다.',cr:'© EPIDGames',lvn:'랭크',lead:'crepe_tasteful',news:'공식 사이트에 소개 중인 사도'},
+   note:'이용자가 모은 드랍률의 평균값입니다. 스킬 비용은 한국 서버 기준(나무위키, 13레벨까지)이고, 패시브 비용은 따로 확인하지 못해 같은 값으로 계산합니다. 장비 재료 이름은 대부분 직접 번역해서 게임과 다를 수 있습니다.',cr:'© EPIDGames',lvn:'랭크',lead:'crepe_tasteful',news:'공식 사이트에 소개 중인 사도'},
  lb:{pk:2,un:'인격',ap:'모듈',g:'',hl:'th',gn:'끈',f1:'el',ex:'거미집, 하모니',empty:'인격이나 E.G.O를 고르면 동기화·해석·레벨업 재료와 돌아야 할 던전을 계산합니다.',
    foot:'DATA <a href="https://github.com/eldritchtools/limbus-shared-library">limbus-shared-library</a> · <a href="https://store.steampowered.com/news/app/1973530">림버스 컴퍼니 공식 소식</a><span class="sp"></span>던전 획득량은 이용자 정리 기준이라 게임과 다를 수 있습니다',
    note:'모듈은 엔케팔린 모듈입니다(1모듈 = 엔케팔린 20). 끈 채광 보너스는 하루 3회까지라 횟수를 3으로 나누면 걸리는 날수입니다. 거울 던전은 어느 수감자의 파편이 나올지 정해져 있지 않아 평균값으로 계산합니다.',cr:'© ProjectMoon',lvn:'동기화',news:'최근 추가된 인격 · E.G.O'}};
@@ -4553,9 +4553,11 @@ const gxSub=o=>`${o[gc().f1]||o.cls||o.el||''} · ${gxRk(o)}`;
 const gxSoon=o=>{if(!o.d)return '';const t=new Date(+o.d.slice(0,4),+o.d.slice(4,6)-1,+o.d.slice(6));return t>new Date()?`${t.getMonth()+1}월 ${t.getDate()}일 추가 예정`:''};
 /* state: cur[id] = current values, goal.t = target values. keys: lv + track keys */
 const gxMin=o=>{const r={lv:1};o.T.forEach(t=>r[t.k]=t.min);return r};
-const gxCur=(o,g)=>{const S=gsOf(g||GAME);return Object.assign(gxMin(o),S.cur[o.id]||{})};
+/* a saved value above the current cap counts as the cap */
+const gxLim=(o,v)=>{o.T.forEach(t=>{if(v[t.k]>t.max)v[t.k]=t.max});return v};
+const gxCur=(o,g)=>{const S=gsOf(g||GAME);return gxLim(o,Object.assign(gxMin(o),S.cur[o.id]||{}))};
 const gxTop=(o,g)=>{const D=GXD[g||GAME],r={lv:o.nolv?1:D.lv.caps[D.lv.caps.length-1]};o.T.forEach(t=>r[t.k]=t.max);return r};
-const gxGo=(o,g)=>Object.assign(gxCur(o,g),((gsOf(g||GAME).goals.find(x=>x.id===o.id)||{}).t)||{});
+const gxGo=(o,g)=>gxLim(o,Object.assign(gxCur(o,g),((gsOf(g||GAME).goals.find(x=>x.id===o.id)||{}).t)||{}));
 const gxDef=o=>{const t=gxTop(o);o.T.forEach(k=>{if(k.cap)t[k.k]=Math.min(9,k.max);if(k.def)t[k.k]=Math.max(k.def,gxCur(o)[k.k]);if(k.k==='b')t.b=gxCur(o).b});return {id:o.id,t}};
 /* the promotion a value needs */
 const gxNeedE=(o,k,v,D)=>{D=D||gd();if(k==='lv')return Math.max(0,D.lv.caps.findIndex(c=>c>=v));const t=o.tk[k];if(!t||k==='e'||v<=t.min)return 0;return t.cap?Math.max(0,t.cap.findIndex(c=>c>=v)):t.need?t.need[v-t.min-1]||0:0};
