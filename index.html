@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A clickable dark phone prototype of a personal game growth tracker: home with farming gauges, a searchable and filterable roster of 475 characters with sorting by class, rarity, attribute and card type, a live growth calculator, a party screen with composition analysis, side-by-side stat comparison and rule-based party recommendations, and a news feed; styled after an industrial sci-fi RPG's dark in-game UI with a per-game key color and the game's official key art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#DDDEE8">
+<meta name="theme-color" content="#080808">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2472,16 +2472,23 @@ em.up{color:var(--keyt)}em.dn{color:var(--red)}
 #app.g_lb .sv .gxcl img{border-radius:50%}
 #app .gxp .rn.akn.lng{font-size:27px!important;line-height:1.22!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
 #app.g_lb .btn:not(.btn2){color:#111!important}
-/* light: header, tabs and the phone's status area read as one surface; dark: all black */
-#app:not([data-theme=dark]) .top{background:#DDDEE8!important;min-height:54px}
-#app:not([data-theme=dark]) .top .lg{color:#0B0B0B!important}
-#app:not([data-theme=dark]) .stabs{background:#DDDEE8!important}
-#app:not([data-theme=dark]) .stabs::after{display:none}
-#app:not([data-theme=dark]) .hb{color:#0B0B0B!important;--hbc:#0B0B0B}
-html:has(#app[data-theme=dark]),html:has(#app[data-theme=dark]) body{background:#080808}
+/* header, tabs and the phone's status area: one black surface in both modes, so it runs into the key art */
+html,html body{background:#080808!important}
 /* iOS 26+: the system blurs the top of a home-screen app unless a fixed, opaque, full-width bar sits at the top edge */
-#app{--topH:calc(54px + env(safe-area-inset-top));padding-top:var(--topH)}
-#app[data-theme=dark]{--topH:calc(60px + env(safe-area-inset-top))}
+#app,#app[data-theme]{--topH:calc(50px + max(0px,env(safe-area-inset-top) - 6px));padding-top:var(--topH)}
+#app .top,#app .stabs{background:#080808!important}
+#app .top{padding:max(0px,calc(env(safe-area-inset-top) - 6px)) 12px 0 16px!important;color:#F4F4F6}
+#app .stabs::after{display:none}
+#app .stabs button{height:42px;color:rgba(255,255,255,.62)}
+#app .stabs button.on{color:#fff;font-weight:700}
+#app .crumb .lg,#app .menu .mt .lg{font-size:34px!important;letter-spacing:.6px!important;color:#F7F7F7!important;line-height:1!important;padding-top:3px}
+#app .crumb .hme,#app .crumb .hme img,#app .mt img.hme{width:40px;height:40px}
+#app .crumb .hme{margin-right:0}
+#app .hb{color:#F7F7F7!important;--hbc:#F7F7F7}
+#app .menu{padding-top:max(0px,calc(env(safe-area-inset-top) - 6px))}
+#app .menu .mt{position:relative;height:50px;z-index:1}
+#app .menu .mt::before{content:"";position:absolute;left:-16px;right:-14px;bottom:0;height:140px;background:#080808;z-index:-1}
+#app .menu .x{color:#F7F7F7}
 #app .top{position:fixed;top:0;left:0;right:0;width:100%;max-width:430px;margin:0 auto;height:var(--topH);min-height:0!important;box-sizing:border-box}
 
 /* ==== v49: home = one post card + list; no sideways drift ==== */
@@ -2621,6 +2628,10 @@ button,a,input,label{touch-action:manipulation}
 .ghi input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:400 16px var(--kr)}
 .ghi button{flex:none!important;display:block!important;height:44px;padding:0 20px!important;border:0!important;border-radius:22px;background:var(--key)!important;color:var(--onkey,#fff)!important;font:700 14px var(--kr)}
 .ghi button:disabled{opacity:.6}.bkr small.er{color:#D5303E}[data-theme="dark"] .bkr small.er{color:#FF8088}
+
+.pkend{display:block;grid-column:1/-1;width:100%;height:1px}
+.pkn{font:400 13px var(--kr);color:var(--ink3);margin-left:4px;letter-spacing:0}
+#akpl,#plist{min-height:78vh;align-content:start}
 </style>
 </head>
 <body>
@@ -3111,8 +3122,8 @@ function drawCand(){const b=candB,L=(ST.grand.cand[b]=ST.grand.cand[b]||[]),sel=
     <div class="cb"><button class="pr" ${i?'':'disabled'} onclick="candMv(${i},-1)" aria-label="위로">▲</button><button class="pr" ${i<L.length-1?'':'disabled'} onclick="candMv(${i},1)" aria-label="아래로">▼</button><button class="pr" onclick="candDel(${i})" aria-label="삭제">✕</button></div>
     <div class="ca"><button class="mini2 pr" onclick="candSel(${no})">${no===sel?'지정 해제':'관위 지정'}</button><button class="mini2 pr" onclick="candGoal(${no})">${x.g?'목표를 관위용으로':'육성 목표 추가'}</button></div></div>`}).join(''):'<div class="empty">아래에서 후보를 추가하세요</div>'}
 function drawPick(){const b=candB,L=ST.grand.cand[b]||[],q=norm($('#cq').value);
-  const l=candPool(b).filter(s=>!L.includes(s.no)&&(!q||skey(s).includes(q))).sort((a,c)=>(!!OWN[c.no]-!!OWN[a.no])||(!!goals.find(g=>g.no===c.no)-!!goals.find(g=>g.no===a.no))||c.r-a.r).slice(0,24);
-  $('#cpick').innerHTML=l.map(s=>`<button class="sv pr ${OWN[s.no]?'':'no'}" style="--rc:${RC(s.r)}" onclick="candAdd(${s.no})"><img src="${F(s)}" data-sp="${s.no}" alt="${s.kr}"><span class="cl">${s.cls}</span><span class="lv cn">${s.kr}</span><span class="rb"></span></button>`).join('')}
+  const l=candPool(b).filter(s=>!L.includes(s.no)&&(!q||skey(s).includes(q))).sort((a,c)=>(!!OWN[c.no]-!!OWN[a.no])||(!!goals.find(g=>g.no===c.no)-!!goals.find(g=>g.no===a.no))||c.r-a.r);
+  moreFill($('#cpick'),l,s=>`<button class="sv pr ${OWN[s.no]?'':'no'}" style="--rc:${RC(s.r)}" onclick="candAdd(${s.no})"><img src="${F(s)}" data-sp="${s.no}" alt="${s.kr}"><span class="cl">${s.cls}</span><span class="lv cn">${s.kr}</span><span class="rb"></span></button>`,'<div class="empty">조건에 맞는 서번트가 없습니다</div>',null,24)}
 function candAdd(no){ST.grand.cand[candB].push(no);save();drawCand();drawPick();renderGrow()}
 function candDel(i){const L=ST.grand.cand[candB],no=L[i];L.splice(i,1);if(ST.grand.sel[candB]===no)delete ST.grand.sel[candB];save();drawCand();drawPick();renderGrow()}
 function candMv(i,d){const L=ST.grand.cand[candB];[L[i],L[i+d]]=[L[i+d],L[i]];save();drawCand();renderGrow()}
@@ -3368,12 +3379,20 @@ function SC(s,o={}){const own=OWN[s.no];
    <div class="bd"><b>${s.kr}</b><small><span class="np np${s.np}">${s.np}</span>${o.sub??`${s.cls} · ★${s.r}`}</small>${o.act||''}</div></div>`}
 function frm(no){const o=OWN[no];if(!o)return '';const g=Object.values((ST.grand&&ST.grand.sel)||{}).includes(no);if(g)return 'fr fr-gd';const a=o[4]??0,ma=maxAsc(no)||4;return 'fr '+(o[0]>BY[no].lv?'fr-gr':a>=ma?'fr-g':a>=2?'fr-s':'fr-b')}
 const SCADD=(label,click)=>`<button class="scd add pr" onclick="${click}"><span class="pl"></span><b>${label}</b></button>`;
+/* long picker lists: first rows at once, the rest follow while scrolling. No cut-off */
+let moreIO=null;
+function moreFill(box,L,html,none,after,n=60){if(moreIO){moreIO.disconnect();moreIO=null}
+  box.innerHTML=L.length?L.slice(0,n).map(html).join(''):none;if(after)after(box);let at=n;
+  const c=$('#pkN');if(c)c.textContent=L.length+'명';if(L.length<=n)return;
+  const end=document.createElement('i');end.className='pkend';box.appendChild(end);
+  moreIO=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;end.insertAdjacentHTML('beforebegin',L.slice(at,at+n).map(html).join(''));at+=n;if(after)after(box);
+    if(at>=L.length){moreIO.disconnect();moreIO=null;end.remove()}else{moreIO.unobserve(end);moreIO.observe(end)}},{rootMargin:'900px 0px'});moreIO.observe(end)}
 function pickSvt(title,cb,mark){
-  sheet(`<h3>${title}</h3><div class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#838383" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="#838383" stroke-width="1.5"/></svg><input id="pq" type="search" placeholder="서번트 이름 검색" autocomplete="off"></div>
+  sheet(`<h3>${title} <small id="pkN" class="pkn"></small></h3><div class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#838383" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="#838383" stroke-width="1.5"/></svg><input id="pq" type="search" placeholder="서번트 이름 검색" autocomplete="off"></div>
    <div class="gtab2" id="pqT"><button class="pr on" data-f="all">전체</button><button class="pr" data-f="own">보유</button></div><div class="scg" id="plist"></div>`);
   let f='all';window._pk=cb;
-  const draw=()=>{const q=norm($('#pq').value);const l=SV.filter(s=>(!q||skey(s).includes(q))&&(f==='all'||OWN[s.no])).sort((a,b)=>(!!OWN[b.no]-!!OWN[a.no])||b.r-a.r).slice(0,60);
-    $('#plist').innerHTML=l.length?l.map(s=>{const m=mark&&mark(s.no);return SC(s,{on:m,dis:m,click:m?'':`_pk(${s.no})`})}).join(''):'<div class="empty">검색 결과가 없습니다</div>'};
+  const draw=()=>{const q=norm($('#pq').value);const l=SV.filter(s=>(!q||skey(s).includes(q))&&(f==='all'||OWN[s.no])).sort((a,b)=>(!!OWN[b.no]-!!OWN[a.no])||b.r-a.r);
+    moreFill($('#plist'),l,s=>{const m=mark&&mark(s.no);return SC(s,{on:m,dis:m,click:m?'':`_pk(${s.no})`})},'<div class="empty">검색 결과가 없습니다</div>')};
   $$('#pqT button').forEach(b=>b.onclick=()=>{f=b.dataset.f;$$('#pqT button').forEach(x=>x.classList.toggle('on',x===b));draw()});
   $('#pq').oninput=draw;draw();
 }
@@ -3466,7 +3485,7 @@ async function initCloud(){
   }catch(e){console.warn(e)}
 }
 let THEME=localStorage.getItem('gn_theme')||'light';
-function setTheme(t,fromMenu){THEME=t;try{localStorage.setItem('gn_theme',t)}catch(e){}$('#app').dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==='dark'?'#080808':'#DDDEE8';if(fromMenu)menuBuild();else openSettings()}
+function setTheme(t,fromMenu){THEME=t;try{localStorage.setItem('gn_theme',t)}catch(e){}$('#app').dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content='#080808';if(fromMenu)menuBuild();else openSettings()}
 document.getElementById('app')&&(document.getElementById('app').dataset.theme=THEME);
 /* app icon shown in the header (official in-game art, April 2026) */
 const APPIC=[['jeanne','잔 다르크'],['typhon','티폰'],['ciel','시엘'],['castoria','캐스토리아'],['mash','마슈'],['eresh','에레쉬키갈'],['metatron','메타트론']];
@@ -4407,9 +4426,9 @@ function akOpen(id){const o=AKD.by[id];const w=AKS().own[id],isG=AKS().goals.som
 }
 function akAddGoal(id){const S=AKS();if(S.goals.some(g=>g.id===id)){toast('이미 육성 목표입니다');return}S.goals.push(akDefGoal(AKD.by[id]));S.gi=S.goals.length-1;save();closeSheet();toast(AKD.by[id].kr+' 육성 목표 추가');go('grow');if(curScr==='grow')akGrow()}
 function akPick(){if(!AKD){akLoad().then(akPick);return}
-  sheet(`<h3>육성 목표 추가</h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="오퍼레이터 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
-  const draw=()=>{const q=($('#akq').value||'').replace(/\s/g,'');const L=AKD.ops.filter(o=>!q||o.kr.replace(/\s/g,'').includes(q)).sort((a,b)=>(!!AKS().own[b.id]-!!AKS().own[a.id])||b.r-a.r||b.no-a.no).slice(0,60);
-    $('#akpl').innerHTML=L.map(o=>`<div class="scd pr ${AKS().own[o.id]?'':'no'} ${AKS().goals.some(g=>g.id===o.id)?'dis':''}" onclick="akAddGoal('${o.id}')"><div class="ph"><img data-akf="${o.id}" src="${AKF(o)}" alt=""></div><div class="bd"><b>${o.kr}</b><small>${o.cls} · ★${o.r}</small></div></div>`).join('');akFaceFill($('#akpl'))};
+  sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="오퍼레이터 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
+  const draw=()=>{const q=($('#akq').value||'').replace(/\s/g,'').toLowerCase();const L=AKD.ops.filter(o=>!q||o.kr.replace(/\s/g,'').toLowerCase().includes(q)||o.id.toLowerCase().includes(q)).sort((a,b)=>(!!AKS().own[b.id]-!!AKS().own[a.id])||b.r-a.r||b.no-a.no);
+    moreFill($('#akpl'),L,o=>`<div class="scd pr ${AKS().own[o.id]?'':'no'} ${AKS().goals.some(g=>g.id===o.id)?'dis':''}" onclick="akAddGoal('${o.id}')"><div class="ph"><img data-akf="${o.id}" src="${AKF(o)}" alt=""></div><div class="bd"><b>${o.kr}</b><small>${o.cls} · ★${o.r}</small></div></div>`,'<p class="none">검색 결과가 없습니다.</p>',akFaceFill)};
   $('#akq').oninput=draw;draw()}
 
 /* ---- OWN EDITOR ---- */
@@ -4646,8 +4665,8 @@ function gxOpen(id){const D=gd(),o=D.by[id],S=gs(),w=S.own[id],gi=S.goals.findIn
     :o.T.map(t=>`<div class="skc"><div class="skh"><div class="t"><b>${t.lb}</b>${t.n?`<small>${t.n}</small>`:''}</div></div>${t.s.map((s,j)=>`<div class="aksr"><span class="lv">${t.min+j}→${t.min+j+1}</span><div class="mcs sm">${s.map(([i,n])=>i===G?(s.length===1?`<span class="mq">${gc().gn} ${fmtL(n)}</span>`:''):gxChip({id:i,n,have:S.inv[i]||0,short:0})).join('')||'<span class="none">재료 없음</span>'}</div></div>`).join('')}</div>`).join('')};
   bindTabs($('#gxT'),t=>body(t.dataset.t));body('i')}
 function gxAdd(id){const S=gs(),o=gd().by[id];if(S.goals.some(g=>g.id===id)){toast('이미 육성 목표입니다');return}S.goals.push(gxDef(o));S.gi=S.goals.length-1;save();closeSheet();toast(o.kr+' 육성 목표 추가');if(curScr==='grow')gxGrow();else go('grow')}
-function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 추가</h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="${gc().un} 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
-  const draw=()=>{const q=$('#akq').value.replace(/\s/g,'').toLowerCase();$('#akpl').innerHTML=gd().ops.filter(o=>!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().includes(q)).sort(gxSort).slice(0,60).map(o=>`<div class="scd pr ${S.own[o.id]?'':'no'} ${S.goals.some(g=>g.id===o.id)?'dis':''}" onclick="gxAdd('${o.id}')"><div class="ph"><img src="${gxF(o.id)}" alt=""></div><div class="bd"><b>${o.kr}</b><small>${gxSub(o)}</small></div></div>`).join('')||'<p class="none">검색 결과가 없습니다.</p>'};$('#akq').oninput=draw;draw()}
+function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="${gc().un} 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
+  const draw=()=>{const q=$('#akq').value.replace(/\s/g,'').toLowerCase();moreFill($('#akpl'),gd().ops.filter(o=>!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().includes(q)).sort(gxSort),o=>`<div class="scd pr ${S.own[o.id]?'':'no'} ${S.goals.some(g=>g.id===o.id)?'dis':''}" onclick="gxAdd('${o.id}')"><div class="ph"><img src="${gxF(o.id)}" alt=""></div><div class="bd"><b>${o.kr}</b><small>${gxSub(o)}</small></div></div>`,'<p class="none">검색 결과가 없습니다.</p>')};$('#akq').oninput=draw;draw()}
 
 /* ---- owned values ---- */
 function gxOwn(id){const o=gd().by[id],S=gs(),c=gxCur(o),T=gxTop(o);let on=!!S.own[id];
@@ -4740,7 +4759,7 @@ function openGame(id){if(id==='fgo'&&!D){ready.then(()=>openGame(id));return}$('
 /* the last game as one card (Scope post layout), the others as short rows (news list layout) */
 /* key art placed by its faces: [ratio w/h, face x, face y, zoom in a tall box, zoom in a wide box] */
 const ARTF={fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
-function artFit(im,id,ty,h0){const a=ARTF[id],b=im&&im.parentElement;if(!a||!b||!b.clientWidth)return;const W=b.clientWidth,H=h0||b.clientHeight;
+function artFit(im,id,ty,h0){let a=ARTF[id];const b=im&&im.parentElement;if(!a||!b||!b.clientWidth)return;if(im.complete&&im.naturalWidth)a=[im.naturalWidth/im.naturalHeight,...a.slice(1)];else im.addEventListener('load',()=>artFit(im,id,ty,h0),{once:true});const W=b.clientWidth,H=h0||b.clientHeight;
   const w=Math.max(W,H*a[0])*(W/H>1.5?a[4]:a[3]),h=w/a[0],c=(v,m)=>Math.min(0,Math.max(m,v));
   im.style.cssText=`position:absolute;right:auto;bottom:auto;max-width:none;object-fit:fill;width:${w.toFixed(1)}px!important;height:${h.toFixed(1)}px!important;left:${c(W/2-w*a[1],W-w).toFixed(1)}px;top:${c(H*ty-h*a[2],H-h).toFixed(1)}px`}
 function artFitAll(){$$('#s-hub img[data-art]').forEach(i=>artFit(i,i.dataset.art,+i.dataset.ty));artFit($('.ghero .bg'),GAME,.36,310)}
