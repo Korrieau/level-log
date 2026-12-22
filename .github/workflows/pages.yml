@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -27,3 +27,9 @@ jobs:
           path: .
       - uses: actions/deploy-pages@v4
         id: deploy
+        continue-on-error: true
+      - name: Wait before retrying
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - uses: actions/deploy-pages@v4   # GitHub-side hiccups pass on a retry
+        if: steps.deploy.outcome == 'failure'
