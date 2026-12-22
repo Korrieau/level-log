@@ -2654,7 +2654,17 @@ button,a,input,label{touch-action:manipulation}
 #app.g_r99 #gbody .gsum2 .hd b,#app.g_r99 #gbody .gsum2 .hd b small{color:var(--keyt)!important;-webkit-text-fill-color:currentColor;background:none!important}
 #app.g_r99 .gxcl{background:#0B0B0B!important}
 #app.g_r99:not([data-theme=dark]) .chip.gxc:not(.on) img{background:#111;border-radius:6px}
+.nrow .nl .nlv{display:block;font:400 11px var(--kr);color:var(--ink3);margin-top:2px}
 .trk .tv em{font:400 12px var(--kr);color:var(--ink3);margin-right:3px}
+
+/* ==== Girls' Frontline 2 ==== */
+#app.g_gf2:not([data-theme=dark]){--keyt:#B84A08}
+#app.g_gf2 .ghero .logo{width:auto;max-width:none;height:84px}
+#app.g_gf2 .bars i.c{background:var(--key)!important}#app.g_gf2 .bars i.t{background:rgba(242,108,28,.32)!important}
+#app.g_gf2 #gbody .gsum2 .hd b,#app.g_gf2 #gbody .gsum2 .hd b small{color:var(--keyt)!important;-webkit-text-fill-color:currentColor;background:none!important}
+#app.g_gf2 .gxcl{background:#0B0B0B!important}
+#app.g_gf2:not([data-theme=dark]) .chip.gxc:not(.on) img,#app.g_gf2[data-theme=dark] .chip.gxc.on img{filter:brightness(0)}
+#app.g_gf2:not([data-theme=dark]) .p2.dk img{filter:brightness(0)}
 
 /* ==== Umamusume ==== */
 #app.g_nk:not([data-theme=dark]) .chip.gxc:not(.on) img,#app.g_nk[data-theme=dark] .chip.gxc.on img{filter:brightness(0)}
@@ -2817,7 +2827,7 @@ const SV=[{"no":1,"kr":"마슈 키리에라이트","cls":"실더","r":4,"at":"�
 let D=null,FACES={},ICONS={},SIC={};const ART={},SK={},CH={};
 const IC=id=>ICONS[id]?'data:image/webp;base64,'+ICONS[id]:'';
 let artSel={},GR=null;
-const GAMES=[['fgo','FGO JP','#00A2FF','#F7F7F7',1],['ak','명일방주','#18D1FF','#111',1],['ef','엔드필드','#FFF500','#111',1],['zzz','젠레스 존 제로','#D4F000','#111'],['hsr','붕괴: 스타레일','#A9B8FF','#111'],['ww','명조','#C9AC67','#111',1],['tc','트릭컬','#FE5779','#fff',1],['nk','승리의 여신: 니케','#2FB3F2','#111',1],['lb','림버스 컴퍼니','#E0B000','#111',1],['r99','리버스: 1999','#C9905A','#111',1],['uma','우마무스메','#30A818','#fff',1],['holo','홀로라이브 드림즈','#19B9F2','#111',1]];
+const GAMES=[['fgo','FGO JP','#00A2FF','#F7F7F7',1],['ak','명일방주','#18D1FF','#111',1],['ef','엔드필드','#FFF500','#111',1],['zzz','젠레스 존 제로','#D4F000','#111'],['hsr','붕괴: 스타레일','#A9B8FF','#111'],['ww','명조','#C9AC67','#111',1],['tc','트릭컬','#FE5779','#fff',1],['nk','승리의 여신: 니케','#2FB3F2','#111',1],['lb','림버스 컴퍼니','#E0B000','#111',1],['r99','리버스: 1999','#C9905A','#111',1],['gf2','소녀전선2: 망명','#F26C1C','#111',1],['uma','우마무스메','#30A818','#fff',1],['holo','홀로라이브 드림즈','#19B9F2','#111',1]];
 function loadChunk(no){const c=Math.floor((no-1)/10);if(!CH[c])CH[c]=fetch(`data/k${c}.json`).then(r=>r.json()).then(k=>{for(const x in k)SK[x]=k[x]}).catch(e=>{CH[c]=null});
   return Promise.all([CH[c],hiLoad(no).then(ok=>{if(!ok)toast('일러스트를 불러오지 못했습니다');for(const x in HI)if(x.startsWith(no+'_'))ART[x]=HI[x]})])}
 const FD=k=>'data:image/jpeg;base64,'+(FACES[k]||'');
@@ -3572,7 +3582,7 @@ function openSettings(){
 }
 
 /* ================= owned + inventory editors ================= */
-const numRow=(k,label,v,min,max)=>`<div class="nrow"><span class="nl">${label}</span><button class="pr" data-k="${k}" data-d="-1" aria-label="${label} 낮추기">−</button><input id="n_${k}" type="number" inputmode="numeric" min="${min}" max="${max}" value="${v}"><button class="pr" data-k="${k}" data-d="1" aria-label="${label} 올리기">+</button></div>`;
+const numRow=(k,label,v,min,max)=>`<div class="nrow"><span class="nl">${label}</span><button class="pr" data-k="${k}" data-d="-1" aria-label="${label.split('<')[0]} 낮추기">−</button><input id="n_${k}" type="number" inputmode="numeric" min="${min}" max="${max}" value="${v}"><button class="pr" data-k="${k}" data-d="1" aria-label="${label.split('<')[0]} 올리기">+</button></div>`;
 function editOwn(no){
   const s=BY[no],o=OWN[no],ma=maxAsc(no),g=goals.find(x=>x.no===no);
   const cur=o?{lv:o[0],s:o.slice(1,4),a:o[4]??(o[0]>=s.lv?ma:0),p:o.slice(5,10).length===5?o.slice(5,10):[0,0,0,0,0],np:o[10]||1}
@@ -4623,6 +4633,9 @@ GXC.holo={un:'멤버',wn:'보드',ap:'',part:1,g:'g',gn:'Holo골드',f1:'cls',ex
 GXC.r99={pk:3,un:'캐릭터',wn:'의지',ap:'활성',g:'g',gn:'톱니 동전',f1:'cls',ex:'버틴, 드루비스',empty:'캐릭터나 의지를 고르면 통찰·공명·레벨업 재료와 돌아야 할 스테이지를 계산합니다.',
    foot:'DATA <a href="https://github.com/St-Pavlov-Foundation/re1999-data-global">게임 데이터</a> · <a href="https://github.com/windbow27/kornblume">Kornblume</a><span class="sp"></span>팬이 정리한 자료라 게임과 다를 수 있습니다',
    note:'비용은 게임 파일(글로벌) 수치이고, 스테이지 획득량은 <a href="https://github.com/windbow27/kornblume">Kornblume</a>의 이용자 통계 평균입니다. 스테이지에서 안 나오거나 만드는 편이 싼 재료는 황원 제작법대로 하위 재료와 동전으로 바꿔 계산합니다.',cr:'© BLUEPOCH',lvn:'통찰',rt:'돌아야 할 스테이지',news:'최근 추가된 캐릭터'};
+GXC.gf2={pk:3,un:'인형',wn:'무기',ap:'정보 조각',g:'g',gn:'사르디스 골드',f1:'cls',ex:'클루카이, 수오미',empty:'인형이나 전용 무기를 고르면 부스트·헬릭스·레벨업 재료와 돌아야 할 작전을 계산합니다.',
+   foot:'DATA <a href="https://github.com/xudako/gf2e-db">gf2e-db</a> · <a href="https://github.com/PotRooms/GFL2_Data">GFL2_Data</a> · <a href="https://gf2.haoplay.com/kr/">공식 사이트</a><span class="sp"></span>팬이 정리한 자료라 게임과 다를 수 있습니다',
+   note:'비용은 게임 파일 수치, 리몰딩 코어는 <a href="https://namu.wiki/w/%ED%8B%80:%EC%86%8C%EB%85%80%EC%A0%84%EC%84%A02:%20%EB%A7%9D%EB%AA%85/%EC%BA%90%EB%A6%AD%ED%84%B0%20%EB%A6%AC%EB%AA%B0%EB%94%A9%20%EC%BD%94%EC%96%B4">나무위키</a> 구간표입니다. 전장 보고·해석 도면·전사 컨덕터의 1회 획득량은 출시 버전 게임 파일 수치입니다. 부스트 스톡은 공개된 획득량이 없어 갈 곳과 개수만 보여줍니다.',cr:'© SUNBORN / HAOPLAY',lvn:'부스트',rt:'돌아야 할 작전',news:'최근 추가된 인형'};
 const GXD={},GXP={};
 ST.gx=ST.gx||{};
 const isGx=g=>!!GXC[g||GAME],gc=()=>GXC[GAME],gd=()=>GXD[GAME];
@@ -4658,7 +4671,8 @@ const gxLb=(o,e)=>e?gxCps(o)[e-1]:0,gxL=(o,v)=>o.cr?v-gxLb(o,gxNeedE(o,'lv',v)):
 function gxFit(o,s){if(!o.tk.e)return s;let e=s.e;['lv',...o.T.map(t=>t.k)].forEach(k=>{if(k!=='e')e=Math.max(e,gxNeedE(o,k,s[k]))});s.e=e;if(o.cr)s.lv=Math.max(s.lv,gxLb(o,e)+1);return s}
 function gxCap(o,s){if(!o.tk.e)return s;if(!gd().lv.none)s.lv=Math.min(s.lv,gxCps(o)[s.e]);o.T.forEach(t=>{if(t.k!=='e')while(s[t.k]>t.min&&gxNeedE(o,t.k,s[t.k])>s.e)s[t.k]--});return s}
 const gxLv=(a,b,D,o)=>{const r={exp:D.lv.tiers.map(()=>0),gold:0},W=o&&o.lk;for(let l=a;l<b;l++){const c=(W?D.lv.curves[W]:D.lv.curve)[l-1];if(!c)break;r.exp[D.lv.x2?0:o&&o.lt!=null?o.lt:W&&D.lv.tiers.length>1?1:D.lv.tiers.findIndex(t=>l<t.to)]+=c[0];r.gold+=c[1];if(D.lv.x2)r.exp[1]+=c[2]}return r};
-const gxSteps=(o,t,c,g)=>{const L=[];for(let i=c[t.k];i<g[t.k];i++)L.push({i,lab:`${i}→${i+1}`,it:t.s[i-t.min]});return L};
+const gxVv=(t,i)=>t.v?t.v[i-t.min]:i;
+const gxSteps=(o,t,c,g)=>{const L=[];for(let i=c[t.k];i<g[t.k];i++)L.push({i,lab:`${gxVv(t,i)}→${gxVv(t,i+1)}`,it:t.s[i-t.min]});return L};
 /* walk every step; pool is used up in order so shared stock is not counted twice */
 function gxPlanAll(id,pool,gm){const g=gm||GAME,D=GXD[g],o=D.by[id],c=gxCur(o,g),t=gxGo(o,g),G=GXC[g].g,out={};o.T.forEach(T=>{out[T.k]=gxSteps(o,T,c,t).map(s=>{const gold=(s.it.find(x=>x[0]===G)||[0,0])[1];
     const it=s.it.filter(x=>x[0]!==G).map(([i,n])=>{const have=Math.max(0,pool[i]||0);return {id:i,n,have,short:Math.max(0,n-have)}});const lock=T.k!=='e'&&o.tk.e&&gxNeedE(o,T.k,s.i+1,D)>c.e?gxNeedE(o,T.k,s.i+1,D):0;
@@ -4771,7 +4785,7 @@ function gxOpen(id){const D=gd(),o=D.by[id],S=gs(),w=S.own[id],gi=S.goals.findIn
    <div class="acts">${BTN(gi>=0?'육성 화면 보기':'육성 목표 추가',gi>=0?`closeSheet();${gxOpen1(gi)}`:`gxAdd('${id}')`)}</div>`);
   const body=t=>{$('#gxBd').innerHTML=t==='i'?`<div class="ifo"><div class="ish">최대 육성까지 필요 재료</div><div class="akcr">${rows.map(([i,n])=>`<span class="mi"><span class="mc"><img src="${gxI(i)}" alt=""></span><em>${fmt(n)}</em><small>${gxIt(i).kr}</small></span>`).join('')}</div>
      ${G?`<div class="srow"><span>${gxIt(G).kr}</span><span class="v">${fmtL(gold)}</span></div>`:''}${D.lv.tiers.map((x,i)=>!lv.exp[i]?'':`<div class="srow"><span>${gxEx(x)}</span><span class="v">${fmtL(lv.exp[i])}</span></div>`).join('')}</div>`
-    :o.T.map(t=>`<div class="skc"><div class="skh"><div class="t"><b>${t.lb}</b>${t.n?`<small>${t.n}</small>`:''}</div></div>${t.s.map((s,j)=>`<div class="aksr"><span class="lv">${t.min+j}→${t.min+j+1}</span><div class="mcs sm">${s.map(([i,n])=>i===G?(s.length===1?`<span class="mq">${gc().gn} ${fmtL(n)}</span>`:''):gxChip({id:i,n,have:S.inv[i]||0,short:0})).join('')||'<span class="none">재료 없음</span>'}</div></div>`).join('')}</div>`).join('')};
+    :o.T.map(t=>`<div class="skc"><div class="skh"><div class="t"><b>${t.lb}</b>${t.n?`<small>${t.n}</small>`:''}</div></div>${t.s.map((s,j)=>`<div class="aksr"><span class="lv">${gxVv(t,t.min+j)}→${gxVv(t,t.min+j+1)}</span><div class="mcs sm">${s.map(([i,n])=>i===G?(s.length===1?`<span class="mq">${gc().gn} ${fmtL(n)}</span>`:''):gxChip({id:i,n,have:S.inv[i]||0,short:0})).join('')||'<span class="none">재료 없음</span>'}</div></div>`).join('')}</div>`).join('')};
   bindTabs($('#gxT'),t=>body(t.dataset.t));body('i')}
 function gxAdd(id){const S=gs(),o=gd().by[id];if(S.goals.some(g=>g.id===id)){toast('이미 육성 목표입니다');return}S.goals.push(gxDef(o));S.gi=S.goals.length-1;save();closeSheet();toast(o.kr+' 육성 목표 추가');if(curScr==='grow')gxGrow();else go('grow')}
 function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="${gc().un} 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
@@ -4781,7 +4795,7 @@ function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 �
 function gxOwn(id){const o=gd().by[id],S=gs(),c=gxCur(o),T=gxTop(o);let on=!!S.own[id];
   sheet(`<h3>보유 정보 · ${o.kr}</h3><p class="snote" style="margin:-2px 2px 12px">입력하면 육성 화면의 '현재' 단계에도 반영됩니다.${o.tk.e&&!o.rk?` 레벨이나 스킬이 높으면 ${gc().lvn} 값은 자동으로 맞춥니다.`:''}</p>
    <div class="ownt2"><button class="chip pr ${on?'on':''}" id="ownOn">${on?'보유 중':'미보유'}</button></div><div class="qset"><span>빠른 입력</span><button class="pr" data-q="max">전부 최대</button><button class="pr" data-q="min">처음 상태</button></div>
-   <div class="ngrid">${gxNL(o)?'':numRow('lv','레벨',gxL(o,c.lv),o.lm||1,gxL(o,T.lv))}${o.T.map(t=>numRow(t.k,t.lb,c[t.k],t.min,t.max)).join('')}</div><div class="acts">${BTN('저장',`gxOwnSave('${id}')`)}</div>`);
+   <div class="ngrid">${gxNL(o)?'':numRow('lv','레벨',gxL(o,c.lv),o.lm||1,gxL(o,T.lv))}${o.T.map(t=>numRow(t.k,t.v?`${t.lb}<small class="nlv">Lv ${t.v.join('·')} 중 몇 번째 구간</small>`:t.lb,c[t.k],t.min,t.max)).join('')}</div><div class="acts">${BTN('저장',`gxOwnSave('${id}')`)}</div>`);
   const set=v=>{on=v;$('#ownOn').classList.toggle('on',on);$('#ownOn').textContent=on?'보유 중':'미보유'};$('#ownOn').onclick=()=>set(!on);$$('#sheet .nrow input').forEach(i=>i.oninput=()=>set(true));
   $$('#sheet .qset button').forEach(b=>b.onclick=()=>{const v=b.dataset.q==='max'?T:gxMin(o);for(const k in v){const i=$('#n_'+k);if(i)i.value=k==='lv'?gxL(o,v[k]):v[k]}set(true)});
   $$('#sheet .nrow button').forEach(b=>b.onclick=()=>{const i=$('#n_'+b.dataset.k);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d));set(true)})}
@@ -4817,8 +4831,8 @@ function gxGrow(){if(gxW(gxGrow))return;const D=gd(),S=gs(),C=gc();S.goals=S.goa
   const id=o.id;tintOf(gxA(id)).then(v=>{const G=gs().goals[gs().gi];if(v&&isGx()&&G&&G.id===id)$('#s-grow').style.setProperty('--tint',v.join(','))});
   const sp=(k,m,lb,v,dn,up)=>`<div class="sp2 ${m}"><span class="sl">${lb}</span><button class="pr" ${dn?'disabled':''} onclick="gxAdj('${k}',-1,'${m}')" aria-label="${lb} 낮추기">−</button><b>${v}</b><button class="pr" ${up?'disabled':''} onclick="gxAdj('${k}',1,'${m}')" aria-label="${lb} 올리기">+</button></div>`;
   const card=x=>{const st=PL[x.k],nx=st[0],a=c[x.k],b=t[x.k],op=gxOT.has(x.k);const stat=!nx?(a===x.min?'<span class="ts">목표 없음</span>':'<span class="ts fin">완료</span>'):`<span class="ts ${nx.ok?'go':nx.lock?'':'no'}">${gxSt(nx)}</span>`;
-    return `<div class="trk ${nx?'':'done'}" id="trk-${x.k}"><div class="th"><div class="tl">${x.lb}${x.n?`<small class="tln">${x.n}</small>`:''}</div><div class="tv"><b>${a}</b><span>→</span><b class="k">${b}</b><small>/${x.max}</small></div>${stat}</div>
-     <div class="bars">${Array.from({length:x.max-x.min},(_,i)=>`<i class="${i+x.min<a?'c':i+x.min<b?'t':''}"></i>`).join('')}</div><div class="tc">${sp(x.k,'c','현재',a,a<=x.min,a>=x.max)}${sp(x.k,'t','목표',b,b<=a,b>=x.max)}</div>
+    return `<div class="trk ${nx?'':'done'}" id="trk-${x.k}"><div class="th"><div class="tl">${x.lb}${x.n?`<small class="tln">${x.n}</small>`:''}</div><div class="tv"><b>${gxVv(x,a)}</b><span>→</span><b class="k">${gxVv(x,b)}</b><small>/${gxVv(x,x.max)}</small></div>${stat}</div>
+     <div class="bars">${Array.from({length:x.max-x.min},(_,i)=>`<i class="${i+x.min<a?'c':i+x.min<b?'t':''}"></i>`).join('')}</div><div class="tc">${sp(x.k,'c','현재',gxVv(x,a),a<=x.min,a>=x.max)}${sp(x.k,'t','목표',gxVv(x,b),b<=a,b>=x.max)}</div>
      ${nx?`<div class="nx3"><div class="nh3"><span>다음</span><b>${nx.lab}</b>${nx.gold?`<span class="q">${C.gn} ${fmtL(nx.gold)}</span>`:''}</div><div class="nr3"><div class="mcs">${nx.it.map(gxChip).join('')||`<span class="none">${nx.gold?C.gn+'만 필요':'재료 없이 올릴 수 있습니다'}</span>`}</div><button class="upb3 pr ${nx.ok?'ok':''}" onclick="gxStep('${x.k}')">올림</button></div>${nx.ok?'':gxWhere(nx.it)}</div>`:''}
      ${st.length>1?`<button class="more3 pr" onclick="gxOT.has('${x.k}')?gxOT.delete('${x.k}'):gxOT.add('${x.k}');gxGrow()">남은 ${st.length}단계<span class="sp"></span><span class="ar ${op?'up':''}">${op?'접기':'전체 보기'}<i></i></span></button>`:''}
      ${op&&st.length>1?`<div class="alls">${st.map(y=>`<div class="sr ${y.ok?'ok':''}"><div class="lv">${y.lab}${y.ok?'<i>✓</i>':''}</div><div class="mcs sm">${y.it.map(gxChip).join('')}</div><div class="q">${y.gold?fmtL(y.gold):''}</div></div>`).join('')}</div>`:''}</div>`};
@@ -4851,7 +4865,7 @@ function gxNews(){if(gxW(gxNews))return;const ld=gc().lead,L=ld?[gd().by[ld]]:[.
 function gxAll(){if(!isGx())return;gxHome();gxRoster();if(curScr==='grow')gxGrow();if(curScr==='news')gxNews()}
 
 /* ---- game switch + banners ---- */
-const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},ww:{img:'img/art/ww-kv.jpg?v=dbf1012c',logo:'img/art/ww-logo.png?v=5aa81ae8',srv:'글로벌 서버',cr:'© KURO GAMES'},uma:{img:'img/art/uma-kv.jpg?v=1c354fbb',logo:'img/art/uma-logo.png?v=28574311',srv:'한국 서버',cr:'© Cygames, Inc.'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'},nk:{img:'img/art/nk-kv.jpg?v=8150ca66',logo:'img/art/nk-logo.png?v=eb1d62b9',srv:'한국 서버',cr:'© SHIFT UP CORP.'},holo:{img:'img/art/holo-kv.jpg?v=81564264',logo:'img/art/holo-logo.png?v=36f7bb15',srv:'한국어판',cr:'© COVER / QualiArts'},r99:{img:'img/art/r99-kv.jpg?v=62a85a81',logo:'img/art/r99-logo.png?v=ea6c4e7c',srv:'글로벌 서버',cr:'© BLUEPOCH'}};
+const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},ww:{img:'img/art/ww-kv.jpg?v=dbf1012c',logo:'img/art/ww-logo.png?v=5aa81ae8',srv:'글로벌 서버',cr:'© KURO GAMES'},uma:{img:'img/art/uma-kv.jpg?v=1c354fbb',logo:'img/art/uma-logo.png?v=28574311',srv:'한국 서버',cr:'© Cygames, Inc.'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'},nk:{img:'img/art/nk-kv.jpg?v=8150ca66',logo:'img/art/nk-logo.png?v=eb1d62b9',srv:'한국 서버',cr:'© SHIFT UP CORP.'},holo:{img:'img/art/holo-kv.jpg?v=81564264',logo:'img/art/holo-logo.png?v=36f7bb15',srv:'한국어판',cr:'© COVER / QualiArts'},r99:{img:'img/art/r99-kv.jpg?v=62a85a81',logo:'img/art/r99-logo.png?v=ea6c4e7c',srv:'글로벌 서버',cr:'© BLUEPOCH'},gf2:{img:'img/art/gf2-kv.jpg?v=b86d53dd',logo:'img/art/gf2-logo.png?v=13ecc218',srv:'한국 서버',cr:'© SUNBORN / HAOPLAY'}};
 function gStat(id){if(id==='fgo'){const ag=aggregate();const nd=ag.rows.reduce((a,r)=>a+r.need,0),hv=ag.rows.reduce((a,r)=>a+Math.min(r.have,r.need),0);return {n:goals.length,p:nd?Math.floor(hv/nd*100):(goals.length?100:0)}}
   if(isGx(id))return {n:gsOf(id).goals.length,p:GXD[id]?gxAgg(null,id).pct:0};
   if(id==='ak'&&AKD){const a=akAgg();return {n:AKS().goals.length,p:a.pct}}return {n:AKS().goals.length,p:0}}
@@ -4868,7 +4882,7 @@ function akReady(){if(!AKD)return 0;const S=AKS(),pool=Object.assign({},S.inv);l
 function openGame(id){if(!D){ready.then(()=>D&&openGame(id));return}$('#s-home').dataset.crumb=(GAMES.find(g=>g[0]===id)||[])[1]||'홈';if(id!==GAME)setGame(id);if(curScr==='home'){renderHome();return}go('home')}
 /* the last game as one card (Scope post layout), the others as short rows (news list layout) */
 /* key art placed by its faces: [ratio w/h, face x, face y, zoom in a tall box, zoom in a wide box] */
-const ARTF={r99:[1500/865,.4,.33,1.1,1.05],nk:[750/1348,.5,.2,1.02,1.02],holo:[1920/1080,.33,.47,1.25,1.2],uma:[1700/982,.42,.5,1.12,1.1],ww:[924/710,.45,.42,1.15,1.1],fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
+const ARTF={gf2:[1700/845,.454,.34,1.12,1.08],r99:[1500/865,.4,.33,1.1,1.05],nk:[750/1348,.5,.2,1.02,1.02],holo:[1920/1080,.33,.47,1.25,1.2],uma:[1700/982,.42,.5,1.12,1.1],ww:[924/710,.45,.42,1.15,1.1],fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
 function artFit(im,id,ty,h0){let a=ARTF[id];const b=im&&im.parentElement;if(!a||!b||!b.clientWidth)return;if(im.complete&&im.naturalWidth)a=[im.naturalWidth/im.naturalHeight,...a.slice(1)];else im.addEventListener('load',()=>artFit(im,id,ty,h0),{once:true});const W=b.clientWidth,H=h0||b.clientHeight;
   const w=Math.max(W,H*a[0])*(W/H>1.5?a[4]:a[3]),h=w/a[0],c=(v,m)=>Math.min(0,Math.max(m,v));
   im.style.cssText=`position:absolute;right:auto;bottom:auto;max-width:none;object-fit:fill;width:${w.toFixed(1)}px!important;height:${h.toFixed(1)}px!important;left:${c(W/2-w*a[1],W-w).toFixed(1)}px;top:${c(H*ty-h*a[2],H-h).toFixed(1)}px`}
