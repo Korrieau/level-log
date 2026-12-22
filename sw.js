@@ -1,5 +1,5 @@
 /* page: newest first, cached copy offline. data and images: cached per version. large art: browser cache only */
-const V='ll-202612221205';
+const V='ll-202612221237';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./','manifest.webmanifest','icons/icon-192.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ll-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const put=(q,r)=>{if(r.ok&&r.status===200){const c=r.clone();caches.open(V).then(a=>a.put(q,c)).catch(()=>{})}return r};
