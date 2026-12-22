@@ -2400,8 +2400,8 @@ em.up{color:var(--keyt)}em.dn{color:var(--red)}
 .rlb{flex-wrap:wrap}
 
 /* Arknights operator visual: layout of ak.hypergryph.com #operator */
-.akp{position:relative;overflow:clip;background:#111 url(img/art/ak-bg.jpg) center/cover!important}
-.akp .akd{position:absolute;right:0;top:0;width:220px;height:90px;background:url(img/art/ak-dots.png) right top/220px auto no-repeat;opacity:.7;z-index:0}
+.akp{position:relative;overflow:clip;background:#111 url(img/art/ak-bg.jpg?v=aa0d66e0) center/cover!important}
+.akp .akd{position:absolute;right:0;top:0;width:220px;height:90px;background:url(img/art/ak-dots.png?v=7f06be0e) right top/220px auto no-repeat;opacity:.7;z-index:0}
 .akp .aks0{position:absolute!important;right:-34%;top:-4%;width:150%!important;height:auto!important;max-width:none!important;max-height:none!important;filter:grayscale(1) brightness(.55)!important;opacity:.32!important;z-index:0;transform:none!important;animation:none!important}
 .akp .aks0:not([src]){display:none}
 .akgkv.akp .gv{background:none!important;z-index:1}
@@ -2433,7 +2433,7 @@ em.up{color:var(--keyt)}em.dn{color:var(--red)}
 /* Endfield: official site yellow, black panels, contour lines */
 #app.g_ef:not([data-theme=dark]){--keyt:#0B0B0B}
 #app.g_ef .ghero .bg{object-position:50% 18%}
-.gxp{background:#141414 url(img/art/ef-bg.jpg) center/cover!important}
+.gxp{background:#141414 url(img/art/ef-bg.jpg?v=1ffee13b) center/cover!important}
 .gxp .aks0{opacity:.2!important}
 .chip.gxc{display:inline-flex;align-items:center;gap:6px}.chip.gxc img{width:18px;height:18px;border-radius:4px;object-fit:cover}
 .sv .gxcl{overflow:hidden;background:#232323!important}.sv .gxcl img{width:26px!important;height:26px!important;object-fit:cover}
@@ -2655,8 +2655,8 @@ button,a,input,label{touch-action:manipulation}
     </section>
     <section class="scr" id="s-home" data-crumb="FGO JP">
       <div class="ghero" data-st style="--i:1">
-        <img class="bg" src="img/art/fgo-kv-main.jpg" alt=""><div class="credit">© TYPE-MOON / FGO PROJECT</div><button class="gbk pr" onclick="go('hub')">‹ 게임</button>
-        <div class="in"><img class="logo" src="img/art/fgo-logo.png" alt="Fate/Grand Order"><div class="akname"></div><div class="gsv">JP 서버 · 육성 목표 <b id="ghN">0</b>명</div>
+        <img class="bg" src="img/art/fgo-kv-main.jpg?v=dc58ed29" alt=""><div class="credit">© TYPE-MOON / FGO PROJECT</div><button class="gbk pr" onclick="go('hub')">‹ 게임</button>
+        <div class="in"><img class="logo" src="img/art/fgo-logo.png?v=e7760cb6" alt="Fate/Grand Order"><div class="akname"></div><div class="gsv">JP 서버 · 육성 목표 <b id="ghN">0</b>명</div>
           <div class="big"><span id="ghP">0</span><small>%</small></div><div class="lb">전체 목표 재료 준비율</div>
           <div class="tick" id="ghT"><i></i></div>
           <div class="stores" id="ghS"></div>
@@ -4191,7 +4191,7 @@ function cmFill(root){const els=[...(root||document).querySelectorAll('[data-cm]
   Promise.all([...ks].map(cmLoad)).then(()=>els.forEach(e=>{const src=CM[e.dataset.cm];if(src&&!e.querySelector('img')){const im=new Image();im.alt='';im.src=src;e.prepend(im)}}))}
 const cmCard=(no,c)=>`<span class="cmd ${c}" data-cm="${no}"><b>${c==='B'?'Buster':c==='A'?'Arts':'Quick'}</b></span>`;
 let decoQ=0;new MutationObserver(()=>{if(decoQ)return;decoQ=requestAnimationFrame(()=>{decoQ=0;decoSec()})}).observe(document.getElementById('stage'),{childList:true,subtree:true});
-const finalKey=no=>{const k=(D.art[no]||[]).filter(x=>x.length===1);return k[k.length-1]};
+const finalKey=no=>{const k=((D&&D.art[no])||[]).filter(x=>x.length===1);return k[k.length-1]};
 function artOf(no){return loadChunk(no).then(()=>ART[`${no}_${finalKey(no)}`]||'')}
 let heroI=0,heroT=null;
 function heroShow(){const img=$('#hArt');if(!img)return;
@@ -4741,7 +4741,7 @@ function gxNews(){if(gxW(gxNews))return;const ld=gc().lead,L=ld?[gd().by[ld]]:[.
 function gxAll(){if(!isGx())return;gxHome();gxRoster();if(curScr==='grow')gxGrow();if(curScr==='news')gxNews()}
 
 /* ---- game switch + banners ---- */
-const GBN={fgo:{img:'img/art/fgo-kv-main.jpg',logo:'img/art/fgo-logo.png',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg',logo:'img/art/ef-logo.svg',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg',logo:'img/art/tc-logo.webp',srv:'한국 서버',cr:'© EPIDGames'},lb:{img:'img/art/lb-kv.jpg',logo:'img/art/lb-logo.webp',srv:'글로벌 단일 서버',cr:'© ProjectMoon'}};
+const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'}};
 function gStat(id){if(id==='fgo'){const ag=aggregate();const nd=ag.rows.reduce((a,r)=>a+r.need,0),hv=ag.rows.reduce((a,r)=>a+Math.min(r.have,r.need),0);return {n:goals.length,p:nd?Math.floor(hv/nd*100):(goals.length?100:0)}}
   if(isGx(id))return {n:gsOf(id).goals.length,p:GXD[id]?gxAgg(null,id).pct:0};
   if(id==='ak'&&AKD){const a=akAgg();return {n:AKS().goals.length,p:a.pct}}return {n:AKS().goals.length,p:0}}
@@ -4854,7 +4854,10 @@ $$('.tbw').forEach(w=>bindTabs(w,w.id==='nwTabs'?t=>renderNews(t.dataset.f):w.id
 renderNews();
 window.addEventListener('resize',()=>{$$('.tbw').forEach(w=>w._place&&w._place())});
 
-if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let due=false;
+  const swap=()=>{if(!due)return;const a=document.activeElement;if(!document.hidden&&(document.querySelector('.sheet.on,.menu.on')||(a&&/INPUT|TEXTAREA/.test(a.tagName))))return;due=false;location.reload()};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){due=true;swap()}});setInterval(swap,3000);
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>30000){t=Date.now();r.update().catch(()=>{})}})}).catch(()=>{})});
 </script>
 </body>
 </html>
