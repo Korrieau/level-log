@@ -2475,9 +2475,9 @@ em.up{color:var(--keyt)}em.dn{color:var(--red)}
 /* header, tabs and the phone's status area: one black surface in both modes, so it runs into the key art */
 html,html body{background:#080808!important}
 /* iOS 26+: the system blurs the top of a home-screen app unless a fixed, opaque, full-width bar sits at the top edge */
-#app,#app[data-theme]{--topH:calc(50px + max(0px,env(safe-area-inset-top) - 6px));padding-top:var(--topH)}
+#app,#app[data-theme]{--topH:calc(44px + max(0px,env(safe-area-inset-top) - 15px));padding-top:var(--topH)}
 #app .top,#app .stabs{background:#080808!important}
-#app .top{padding:max(0px,calc(env(safe-area-inset-top) - 6px)) 12px 0 16px!important;color:#F4F4F6}
+#app .top{padding:max(0px,calc(env(safe-area-inset-top) - 15px)) 12px 0 16px!important;color:#F4F4F6}
 #app .stabs::after{display:none}
 #app .stabs button{height:42px;color:rgba(255,255,255,.62)}
 #app .stabs button.on{color:#fff;font-weight:700}
@@ -2485,7 +2485,7 @@ html,html body{background:#080808!important}
 #app .crumb .hme,#app .crumb .hme img,#app .mt img.hme{width:40px;height:40px}
 #app .crumb .hme{margin-right:0}
 #app .hb{color:#F7F7F7!important;--hbc:#F7F7F7}
-#app .menu{padding-top:max(0px,calc(env(safe-area-inset-top) - 6px))}
+#app .menu{padding-top:max(0px,calc(env(safe-area-inset-top) - 15px))}
 #app .menu .mt{position:relative;height:50px;z-index:1}
 #app .menu .mt::before{content:"";position:absolute;left:-16px;right:-14px;bottom:0;height:140px;background:#080808;z-index:-1}
 #app .menu .x{color:#F7F7F7}
@@ -2632,6 +2632,16 @@ button,a,input,label{touch-action:manipulation}
 .pkend{display:block;grid-column:1/-1;width:100%;height:1px}
 .pkn{font:400 13px var(--kr);color:var(--ink3);margin-left:4px;letter-spacing:0}
 #akpl,#plist{min-height:78vh;align-content:start}
+
+/* ==== Wuthering Waves ==== */
+#app.g_ww:not([data-theme=dark]){--keyt:#7A6128}
+#app.g_ww .ghero .logo{width:auto;max-width:none;height:62px}
+#app.g_ww .bars i.c{background:#C9AC67!important}#app.g_ww .bars i.t{background:rgba(201,172,103,.36)!important}
+#app.g_ww #gbody .gsum2 .hd b,#app.g_ww #gbody .gsum2 .hd b small{color:var(--keyt)!important;-webkit-text-fill-color:currentColor;background:none!important}
+#app.g_ww .btn:not(.btn2){color:#111!important}
+#app.g_ww .gxcl{background:#0B0B0B!important}
+#app.g_ww:not([data-theme=dark]) .chip.gxc:not(.on)[data-c="대검"] img,#app.g_ww:not([data-theme=dark]) .chip.gxc:not(.on)[data-c="직검"] img,#app.g_ww:not([data-theme=dark]) .chip.gxc:not(.on)[data-c="권총"] img,#app.g_ww:not([data-theme=dark]) .chip.gxc:not(.on)[data-c="권갑"] img,#app.g_ww:not([data-theme=dark]) .chip.gxc:not(.on)[data-c="증폭기"] img{filter:brightness(0)}
+.dg.un{grid-template-columns:minmax(0,1fr)}.dg.un .dt{grid-column:1}.dg.un .ds{grid-column:1}.dg.un .di{grid-column:1}
 </style>
 </head>
 <body>
@@ -2762,7 +2772,7 @@ const SV=[{"no":1,"kr":"마슈 키리에라이트","cls":"실더","r":4,"at":"�
 let D=null,FACES={},ICONS={},SIC={};const ART={},SK={},CH={};
 const IC=id=>ICONS[id]?'data:image/webp;base64,'+ICONS[id]:'';
 let artSel={},GR=null;
-const GAMES=[['fgo','FGO JP','#00A2FF','#F7F7F7',1],['ak','명일방주','#18D1FF','#111',1],['ef','엔드필드','#FFF500','#111',1],['zzz','젠레스 존 제로','#D4F000','#111'],['hsr','붕괴: 스타레일','#A9B8FF','#111'],['ww','명조','#E3D3A0','#111'],['tc','트릭컬','#FE5779','#fff',1],['nk','승리의 여신: 니케','#FF5A4E','#fff'],['lb','림버스 컴퍼니','#E0B000','#111',1],['r99','리버스: 1999','#C9905A','#111'],['uma','우마무스메','#6CC04A','#111']];
+const GAMES=[['fgo','FGO JP','#00A2FF','#F7F7F7',1],['ak','명일방주','#18D1FF','#111',1],['ef','엔드필드','#FFF500','#111',1],['zzz','젠레스 존 제로','#D4F000','#111'],['hsr','붕괴: 스타레일','#A9B8FF','#111'],['ww','명조','#C9AC67','#111',1],['tc','트릭컬','#FE5779','#fff',1],['nk','승리의 여신: 니케','#FF5A4E','#fff'],['lb','림버스 컴퍼니','#E0B000','#111',1],['r99','리버스: 1999','#C9905A','#111'],['uma','우마무스메','#6CC04A','#111']];
 function loadChunk(no){const c=Math.floor((no-1)/10);if(!CH[c])CH[c]=fetch(`data/k${c}.json`).then(r=>r.json()).then(k=>{for(const x in k)SK[x]=k[x]}).catch(e=>{CH[c]=null});
   return Promise.all([CH[c],hiLoad(no).then(ok=>{if(!ok)toast('일러스트를 불러오지 못했습니다');for(const x in HI)if(x.startsWith(no+'_'))ART[x]=HI[x]})])}
 const FD=k=>'data:image/jpeg;base64,'+(FACES[k]||'');
@@ -4552,15 +4562,18 @@ const GXC={ef:{un:'오퍼레이터',ap:'이성',g:'gold',gn:'화폐',f1:'cls',ex
  lb:{pk:2,un:'인격',ap:'모듈',g:'',hl:'th',gn:'끈',f1:'el',ex:'거미집, 하모니',empty:'인격이나 E.G.O를 고르면 동기화·해석·레벨업 재료와 돌아야 할 던전을 계산합니다.',
    foot:'DATA <a href="https://github.com/eldritchtools/limbus-shared-library">limbus-shared-library</a> · <a href="https://store.steampowered.com/news/app/1973530">림버스 컴퍼니 공식 소식</a><span class="sp"></span>던전 획득량은 이용자 정리 기준이라 게임과 다를 수 있습니다',
    note:'모듈은 엔케팔린 모듈입니다(1모듈 = 엔케팔린 20). 끈 채광 보너스는 하루 3회까지라 횟수를 3으로 나누면 걸리는 날수입니다. 거울 던전은 어느 수감자의 파편이 나올지 정해져 있지 않아 평균값으로 계산합니다.',cr:'© ProjectMoon',lvn:'동기화',news:'최근 추가된 인격 · E.G.O'}};
+GXC.ww={pk:3,part:1,un:'공명자',ap:'플레이트',g:'g',gn:'클램 코인',f1:'el',ex:'안나, 카르티시아',empty:'공명자나 무기를 고르면 돌파·스킬·레벨업 재료와 얻는 곳을 정리합니다.',
+   foot:'DATA <a href="https://github.com/Arikatsu/WutheringWaves_Data">게임 데이터 4.0</a> · <a href="https://wutheringwaves.kurogames.com/kr/main">명조 공식 사이트</a><span class="sp"></span>비용은 게임 파일 기준입니다',
+   note:'필요한 개수는 합성(하위 3개 → 상위 1개)을 반영했습니다. 게임 파일에는 코인만 1회 획득량이 있습니다. 나머지 던전은 횟수 대신 모아야 할 개수를 보여줍니다. 코인은 솔라리스 랭크 최고 단계 기준입니다.',cr:'© KURO GAMES',lvn:'돌파',news:'4.0 버전 공명자'};
 const GXD={},GXP={};
 ST.gx=ST.gx||{};
 const isGx=g=>!!GXC[g||GAME],gc=()=>GXC[GAME],gd=()=>GXD[GAME];
 const gsOf=g=>ST.gx[g]||(ST.gx[g]={goals:[],cur:{},own:{},inv:{},gi:0}),gs=()=>gsOf(GAME);
 function gxLoad(g){if(!GXP[g])GXP[g]=Promise.all(['game','img'].map(n=>fetch(`data/${g}/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,im])=>{d.im=im;d.by={};d.ops.forEach(o=>{d.by[o.id]=o;o.tk={};o.T.forEach(t=>{t.max=t.min+t.s.length;o.tk[t.k]=t})});
-    d.w={};d.Q.forEach(q=>{for(const i in q.d)d.w[i]=Math.min(d.w[i]||1e9,q.ap/q.d[i])});GXD[g]=d;if(GXC[g].pk===1)fetch(`data/${g}/art.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{im.a=a;if(GAME===g){gxAll();gxNews()}}).catch(()=>{});return d}).catch(e=>{delete GXP[g];throw e});return GXP[g]}
+    d.w={};d.Q.forEach(q=>{for(const i in q.d)d.w[i]=Math.min(d.w[i]||1e9,q.ap/q.d[i])});GXD[g]=d;if(GXC[g].pk===1||GXC[g].pk===3)fetch(`data/${g}/art.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{im.a=a;if(GAME===g){gxAll();gxNews()}}).catch(()=>{});return d}).catch(e=>{delete GXP[g];throw e});return GXP[g]}
 const gxW=f=>{const g=GAME;if(GXD[g])return false;gxLoad(g).then(()=>{if(GAME===g)f()}).catch(()=>toast('데이터를 불러오지 못했습니다. 다시 열어 주세요'));return true};
 const gxB=(k,i,g)=>{const s=GXD[g||GAME].im[k][i];return s?'data:image/webp;base64,'+s:AKBLANK};
-const gxF=(id,g)=>gxB('f',id,g),gxI=(id,g)=>{const D=GXD[g||GAME],t=(D.items[id]||{}).tx;return t&&!D.im.i[id]?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#8A8A8A">${t}</text></svg>`):gxB('i',id,g)},gxIt=(id,g)=>GXD[g||GAME].items[id]||{kr:id,r:1},gxA=id=>GXC[GAME].pk===2?gxA2(id):GXC[GAME].pk?gxB(gd().im.a?'a':'f',id):`img/${GAME}/${id}.webp`;
+const gxF=(id,g)=>gxB('f',id,g),gxI=(id,g)=>{const D=GXD[g||GAME],t=(D.items[id]||{}).tx;return t&&!D.im.i[id]?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#8A8A8A">${t}</text></svg>`):gxB('i',id,g)},gxIt=(id,g)=>GXD[g||GAME].items[id]||{kr:id,r:1},gxA=id=>GXC[GAME].pk===2?gxA2(id):GXC[GAME].pk===1||(GXC[GAME].pk===3&&gd().by[id].w)?gxB(gd().im.a?'a':'f',id):`img/${GAME}/${id}.webp`;
 /* pk 2: large art is split per sinner; show the small picture first, swap when the pack arrives */
 function gxA2(id){const D=gd(),a=D.im.a=D.im.a||{};if(a[id])return gxB('a',id);const k=+id.slice(1,3),L=D.ap||(D.ap={}),B='data:image/webp;base64,';if(!L[k])L[k]=fetch(`data/${GAME}/a${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.assign(a,j);const M=new Map(Object.keys(j).map(x=>[B+D.im.f[x],B+j[x]]));$$('.gxp img').forEach(i=>{const t=M.get(i.src);if(t)i.src=t})}).catch(()=>{delete L[k]});return gxF(id)}
 /* no level: a whole game (lv.none) or single units (nolv) */
@@ -4583,14 +4596,14 @@ const gxNeedE=(o,k,v,D)=>{D=D||gd();if(k==='lv')return Math.max(0,D.lv.caps.find
 /* keep promotion and the other values consistent */
 function gxFit(o,s){if(!o.tk.e)return s;let e=s.e;['lv',...o.T.map(t=>t.k)].forEach(k=>{if(k!=='e')e=Math.max(e,gxNeedE(o,k,s[k]))});s.e=e;return s}
 function gxCap(o,s){if(!o.tk.e)return s;if(!gd().lv.none)s.lv=Math.min(s.lv,gd().lv.caps[s.e]);o.T.forEach(t=>{if(t.k!=='e')while(s[t.k]>t.min&&gxNeedE(o,t.k,s[t.k])>s.e)s[t.k]--});return s}
-const gxLv=(a,b,D)=>{const r={exp:D.lv.tiers.map(()=>0),gold:0};for(let l=a;l<b;l++){const c=D.lv.curve[l-1];if(!c)break;r.exp[D.lv.tiers.findIndex(t=>l<t.to)]+=c[0];r.gold+=c[1]}return r};
+const gxLv=(a,b,D,o)=>{const r={exp:D.lv.tiers.map(()=>0),gold:0},W=o&&o.lk;for(let l=a;l<b;l++){const c=(W?D.lv.curves[W]:D.lv.curve)[l-1];if(!c)break;r.exp[W?1:D.lv.tiers.findIndex(t=>l<t.to)]+=c[0];r.gold+=c[1]}return r};
 const gxSteps=(o,t,c,g)=>{const L=[];for(let i=c[t.k];i<g[t.k];i++)L.push({i,lab:`${i}→${i+1}`,it:t.s[i-t.min]});return L};
 /* walk every step; pool is used up in order so shared stock is not counted twice */
 function gxPlanAll(id,pool,gm){const g=gm||GAME,D=GXD[g],o=D.by[id],c=gxCur(o,g),t=gxGo(o,g),G=GXC[g].g,out={};o.T.forEach(T=>{out[T.k]=gxSteps(o,T,c,t).map(s=>{const gold=(s.it.find(x=>x[0]===G)||[0,0])[1];
     const it=s.it.filter(x=>x[0]!==G).map(([i,n])=>{const have=Math.max(0,pool[i]||0);return {id:i,n,have,short:Math.max(0,n-have)}});const lock=T.k!=='e'&&o.tk.e&&gxNeedE(o,T.k,s.i+1,D)>c.e?gxNeedE(o,T.k,s.i+1,D):0;
     const gs1=!!gold&&(pool[G]!=null||!it.length)&&(pool[G]||0)<gold,ok=!lock&&!gs1&&it.every(x=>!x.short);if(ok){it.forEach(x=>pool[x.id]-=x.n);if(pool[G]!=null)pool[G]-=gold}return {...s,it,gold,ok,lock,gs1}})});return out}
 function gxAgg(ids,gm){const g=gm||GAME,D=GXD[g],S=gsOf(g),G=GXC[g].g,need={},exp=D.lv.tiers.map(()=>0);let gold=0;(ids||S.goals.map(x=>x.id)).forEach(id=>{const o=D.by[id];if(!o)return;const c=gxCur(o,g),t=gxGo(o,g);
-    o.T.forEach(T=>gxSteps(o,T,c,t).forEach(s=>s.it.forEach(([i,n])=>{if(i===G)gold+=n;else need[i]=(need[i]||0)+n})));const l=gxLv(c.lv,t.lv,D);gold+=l.gold;l.exp.forEach((x,i)=>exp[i]+=x)});
+    o.T.forEach(T=>gxSteps(o,T,c,t).forEach(s=>s.it.forEach(([i,n])=>{if(i===G)gold+=n;else need[i]=(need[i]||0)+n})));const l=gxLv(c.lv,t.lv,D,o);gold+=l.gold;l.exp.forEach((x,i)=>exp[i]+=x)});
   const rows=Object.keys(need).map(id=>({id,need:need[id],have:S.inv[id]||0,short:Math.max(0,need[id]-(S.inv[id]||0))})).sort((a,b)=>gxIt(b.id,g).r-gxIt(a.id,g).r||b.short-a.short);
   /* readiness: each material counts equally, so cheap bulk items do not hide the rare ones */
   const pct=rows.length?Math.floor(rows.reduce((a,r)=>a+Math.min(1,r.have/r.need),0)/rows.length*100):S.goals.length?100:0;return {rows,gold,exp,pct}}
@@ -4599,20 +4612,28 @@ const gxXpHave=i=>gd().lv.tiers[i].it.reduce((a,[k,v])=>a+(gs().inv[k]||0)*v,0);
 const gxQ=()=>{const m=gc().mx&&gs().mx;return m?gd().Q.filter(q=>!q.a||q.a<=m):gd().Q};
 const gxMx=()=>gc().mx?`<div class="gxmx"><span><b>깬 지역</b><small>여기까지의 스테이지로만 계산합니다</small></span><span class="x">1 ~</span>${numIn(gs().mx||gc().mx,'gxSetMx(this.value)','깬 지역',gc().mx)}</div>`:'';
 function gxSetMx(v){v=Math.min(gc().mx,Math.max(1,parseInt(v)||1));gs().mx=v;save();gxAll();if($('#gxRA'))gxRouteAll($('#gxRA').dataset.one==='1'?1:0)}
+/* spare lower materials turn into higher ones (3 -> 1); needs only shrink, never grow */
+function gxSyn(ag,D){if(!D.syn)return ag.rows;const nd={},hv={},mk={};ag.rows.forEach(r=>{nd[r.id]=r.need??r.n;hv[r.id]=r.have});const inv=ag.raw?{}:gs().inv,h=i=>(hv[i]??(inv[i]||0))+(mk[i]||0);
+  Object.keys(D.syn).sort((a,b)=>D.items[a].r-D.items[b].r).forEach(hi=>{const [lo,k]=D.syn[hi];mk[hi]=Math.floor(Math.max(0,h(lo)-(nd[lo]||0))/k)});return ag.rows.map(r=>({...r,short:Math.max(0,nd[r.id]-h(r.id))}))}
+/* materials with a known place but no drop amount, grouped by place */
+function gxPlaces(no,xs,D){const M=new Map(),put=(id,n)=>{const l=D.loc[id],k=l.c+l.z,e=M.get(k)||{...l,items:[]};e.items.push({id,n});M.set(k,e)};const rest=[];no.forEach(x=>D.loc[x.id]?put(x.id,x.n):rest.push(x));
+  xs.forEach((x,i)=>{const [id,v]=D.lv.tiers[i].it[0];if(x>0&&D.loc[id]&&!D.w[id])put(id,Math.ceil(x/v))});const O=['시뮬레이션 연습장','응소의 영역','보스 도전','주간 보스'];return [[...M.values()].sort((a,b)=>O.indexOf(a.c)-O.indexOf(b.c)),rest]}
 function gxPlan(ag){const D={...gd(),Q:gxQ()};if(gs().mx){D.w={};D.Q.forEach(q=>{for(const i in q.d)D.w[i]=Math.min(D.w[i]||1e9,q.ap/q.d[i])})}const G=gc().g,need={},plan=new Map();let ap=0;const no=[];
-  ag.rows.forEach(r=>{if(r.short>0){if(D.w[r.id])need[r.id]=r.short;else no.push({id:r.id,n:r.short})}});
+  gxSyn(ag,D).forEach(r=>{if(r.short>0){if(D.w[r.id])need[r.id]=r.short;else no.push({id:r.id,n:r.short})}});
   const add=(q,runs,it)=>{const e=plan.get(q.s)||{q,runs:0,items:{}};e.runs+=runs;for(const i in it)e.items[i]=(e.items[i]||0)+it[i];plan.set(q.s,e);ap+=runs*q.ap};
   let guard=0;while(Object.keys(need).length&&guard++<80){let best=null;for(const q of D.Q){let v=0;for(const i in q.d)if(need[i])v+=Math.min(need[i],q.d[i])*D.w[i];const sc=v/q.ap;if(v>0&&(!best||sc>best.sc))best={q,sc}}
     if(!best)break;const q=best.q;let runs=Infinity;for(const i in q.d)if(need[i])runs=Math.min(runs,Math.ceil(need[i]/q.d[i]));const it={};for(const i in q.d)if(need[i]){it[i]=runs*q.d[i];need[i]-=it[i];if(need[i]<=0)delete need[i]}add(q,runs,it)}
   const xs=(ag.exp||[]).map((x,i)=>x?Math.max(0,x-(ag.raw?0:gxXpHave(i))):0);xs.forEach((x,i)=>{if(x<=0)return;const T=D.lv.tiers[i],per=q=>T.it.reduce((a,[k,v])=>a+(q.d[k]||0)*v,0);const q=[...D.Q].filter(per).sort((a,b)=>a.ap/per(a)-b.ap/per(b))[0];if(!q)return;const n=Math.ceil(x/per(q)),it={};for(const k in q.d)it[k]=n*q.d[k];add(q,n,it)});
   const gq=D.Q.find(q=>q.d[G]),gsh=Math.max(0,(ag.gold||0)-(ag.raw?0:gs().inv[G]||0));if(gq&&gsh>0){const n=Math.ceil(gsh/gq.d[G]);add(gq,n,{[G]:n*gq.d[G]})}
-  const L=[...plan.values()].map(e=>({...e,ap:e.runs*e.q.ap,items:Object.entries(e.items).map(([id,n])=>({id,n:Math.round(n)}))})).sort((a,b)=>b.ap-a.ap);return {L,ap,no,xs,gsh}}
-const gxNoTxt=P=>P.no.length?`<div class="note">던전에서 안 나오는 재료: ${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}`).join(', ')}</div>`:'';
+  const L=[...plan.values()].map(e=>({...e,ap:e.runs*e.q.ap,items:Object.entries(e.items).map(([id,n])=>({id,n:Math.round(n)}))})).sort((a,b)=>b.ap-a.ap);const [un,rest]=D.loc?gxPlaces(no,xs,D):[[],no];return {L,ap,no:rest,xs,gsh,un}}
+const gxUn=e=>`<div class="dg un"><div class="db"><b class="dt">${e.z}</b><small class="ds">${e.c} · 1회 ${e.ap} ${gc().ap}${e.al?` · ${e.al.length>1?'외 '+e.al.length+'곳':e.al[0]}에서도`:''}</small><div class="di">${e.items.map(x=>`<span><img src="${gxI(x.id)}" alt="${gxIt(x.id).kr}">${fmt(x.n)}개</span>`).join('')}</div></div></div>`;
+const gxCnt=P=>gc().part?`${P.L.length+P.un.length}곳`:`총 ${fmt(runSum(P))}회 · ${fmt(P.ap)} ${gc().ap}`;
+const gxNoTxt=P=>P.no.length?`<div class="note">${gc().part?'그 외 재료':'던전에서 안 나오는 재료'}: ${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}`).join(', ')}</div>`:'';
 const gxZ=(q,z)=>(z=z==null?q.z:z)?z+' · ':'';
 const gxRow=e=>dgRow({runs:e.runs,t:e.q.c,sub:`${gxZ(e.q)}${e.q.ap} ${gc().ap} · 총 ${fmt(e.ap)}`,open:true,wd:'',items:e.items.map(x=>dgIt(gxI(x.id),fmtL(x.n))).join(''),log:`runLog('${GAME}','${e.q.s}',${e.runs})`});
-function gxRoute(P,max){if(!P.L.length&&!P.no.length)return '<p class="none">부족한 재료가 없습니다.</p>';return `<div class="dgs">${P.L.slice(0,max||99).map(gxRow).join('')}</div>`+(max?'':gxNoTxt(P))}
-function gxRouteAll(one){const id=one&&gs().goals[gs().gi].id,P=gxPlan(gxAgg(id?[id]:null));sheet(`<h3>돌아야 할 던전</h3><div class="hsub">${id?gd().by[id].kr:'목표 전체'} · ${P.L.length}곳 · 총 ${fmt(runSum(P))}회 · ${fmt(P.ap)} ${gc().ap}</div><div id="gxRA" data-one="${one?1:0}">${gxMx()}</div>${gxRoute(P)}<p class="snote">${gc().note}</p>`)}
-const gxWhere=it=>{const P=gxPlan({rows:it,gold:0,exp:[]});return (P.L.length?whBox(P.L.slice(0,3).map(e=>({t:e.q.c,sub:`${gxZ(e.q,e.q.z.split(' · ')[0])}${e.q.ap} ${gc().ap}`,runs:e.runs,open:true})),Math.max(0,P.L.length-3)):'')+(P.no.length?`<div class="wh"><small class="wx">${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}개`).join(', ')}: ${gxIt(P.no[0].id).src||'상점·이벤트에서 얻습니다.'}</small></div>`:'')};
+function gxRoute(P,max){if(!P.L.length&&!P.no.length&&!P.un.length)return '<p class="none">부족한 재료가 없습니다.</p>';return `<div class="dgs">${P.L.slice(0,max||99).map(gxRow).join('')}${P.un.slice(0,Math.max(0,(max||99)-P.L.length)).map(gxUn).join('')}</div>`+(max?'':gxNoTxt(P))}
+function gxRouteAll(one){const id=one&&gs().goals[gs().gi].id,P=gxPlan(gxAgg(id?[id]:null));sheet(`<h3>${gc().part?'가야 할 곳':'돌아야 할 던전'}</h3><div class="hsub">${id?gd().by[id].kr:'목표 전체'} · ${gc().part?gxCnt(P):`${P.L.length}곳 · ${gxCnt(P)}`}</div><div id="gxRA" data-one="${one?1:0}">${gxMx()}</div>${gxRoute(P)}<p class="snote">${gc().note}</p>`)}
+const gxWhere=it=>{const P=gxPlan({rows:it,gold:0,exp:[]});return (P.L.length?whBox(P.L.slice(0,3).map(e=>({t:e.q.c,sub:`${gxZ(e.q,e.q.z.split(' · ')[0])}${e.q.ap} ${gc().ap}`,runs:e.runs,open:true})),Math.max(0,P.L.length-3)):'')+((P.un.length?`<div class="wh"><span class="wl">가야 할 곳</span>${P.un.slice(0,3).map(e=>`<div class="wr"><b>${e.z}</b><small>${e.c}</small><span>${e.items.map(x=>`<b>${fmt(x.n)}</b>개`).join(' · ')}</span></div>`).join('')}</div>`:'')+(P.no.length?`<div class="wh"><small class="wx">${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}개`).join(', ')}: ${gxIt(P.no[0].id).src||'상점·이벤트에서 얻습니다.'}</small></div>`:''))};
 const gxChip=x=>`<button class="mc pr ${x.short?'no':''}" style="--rc:${RCOL[gxIt(x.id).r]||'#999'}" onclick="gxTip('${x.id}',${x.n},${x.have})" aria-label="${gxIt(x.id).kr}"><span class="ci"><img src="${gxI(x.id)}" alt=""></span><span class="hv"><b>${Math.min(x.have,99999)}</b>/${x.n}</span></button>`;
 function gxTip(id,n,have){const it=gxIt(id),short=Math.max(0,n-have),k=short||1,L=gxQ().filter(q=>q.d[id]).map(q=>{const runs=Math.ceil(k/q.d[id]);return {q,runs,ap:runs*q.ap,e:q.ap/q.d[id]}}).sort((a,b)=>a.e-b.e).slice(0,8);
   matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().ap,edit:'gxInv()',none:it.src||'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.',rows:L.map(x=>dgRow({runs:x.runs,t:x.q.c,sub:`${gxZ(x.q)}${x.q.ap} ${gc().ap} · 총 ${fmt(x.ap)}`,open:true,wd:'',items:`<span>1회 ${x.q.d[id]<10?+x.q.d[id].toFixed(2):fmt(x.q.d[id])}개</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
@@ -4625,7 +4646,7 @@ const gxSt=s=>s.ok?'바로 가능':s.lock?`${gc().lvn} ${s.lock} 필요`:(n=>n?n
 /* ---- home ---- */
 function gxHome(){if(gxW(gxHome))return;const S=gs(),ag=gxAgg(),P=gxPlan(ag),C=gc();
   $('#ghN').textContent=S.goals.length;countTo($('#ghP'),ag.pct,0);$('#ghT i').style.width=ag.pct+'%';
-  $('#ghS').innerHTML=`<span><em>필요 ${C.ap}</em><b>${P.ap<1e6?fmt(P.ap):fmtL(P.ap)}</b></span><span><em>${C.gn}</em><b>${fmtL(gxGv(ag))}</b></span><span><em>부족 재료</em><b>${ag.rows.filter(r=>r.short).length}<small>종</small></b></span>`;
+  $('#ghS').innerHTML=`${C.part?`<span><em>가야 할 곳</em><b>${P.L.length+P.un.length}<small>곳</small></b></span>`:`<span><em>필요 ${C.ap}</em><b>${P.ap<1e6?fmt(P.ap):fmtL(P.ap)}</b></span>`}<span><em>${C.gn}</em><b>${fmtL(gxGv(ag))}</b></span><span><em>부족 재료</em><b>${ag.rows.filter(r=>r.short).length}<small>종</small></b></span>`;
   $('#onb').innerHTML=S.goals.length?'':`<div class="emp2"><b>육성 목표가 없습니다</b><p>${C.empty}</p>${BTN('육성 목표 추가','gxPick()')}</div>`;
   $('#goalAdd').onclick=()=>gxPick();$('#farmAll').onclick=()=>gxRouteAll();$('#goals').innerHTML='';$('#today').innerHTML='';$('#rtOptH').innerHTML='';
   const pool=Object.assign({},S.inv);let RD=0;
@@ -4638,24 +4659,24 @@ function gxHome(){if(gxW(gxHome))return;const S=gs(),ag=gxAgg(),P=gxPlan(ag),C=g
       <span class="ms">${f.s.it.map(y=>`<span class="mi ${y.short?'sh':''}"><span class="mc"><img src="${gxI(y.id)}" alt=""></span><em><b>${y.have}</b>/${y.n}</em></span>`).join('')}${f.s.gold?`<span class="mq">${C.gn} ${fmtL(f.s.gold)}</span>`:''}</span>
       <span class="xo"><span class="xl">${L.slice(0,6).map(x=>`<span><b>${x.t.lb}</b> ${x.s.lab}<em class="${x.s.ok?'ok':''}">${gxSt(x.s)}</em></span>`).join('')}</span><button class="lrp pr" onclick="event.stopPropagation();${gxOpen1(i)}">육성 화면 열기</button></span></span></div>`}).join('')||`<p class="none">아직 목표가 없습니다. 목표 추가로 키울 ${C.un}를 고르세요.</p>`;
   $('#rdyN').innerHTML=RD?`<span class="rdy">바로 가능 ${RD}</span>`:'';
-  $('#farm').innerHTML=S.goals.length?gxRoute(P,3)+(P.L.length>3?`<button class="rtm pr" onclick="gxRouteAll()">전체 ${P.L.length}곳 · 총 ${fmt(runSum(P))}회 보기</button>`:''):'<p class="none">목표를 추가하면 돌아야 할 던전이 나옵니다.</p>'}
+  $('#farmH').textContent=C.part?'가야 할 곳':'돌아야 할 던전';$('#farm').innerHTML=S.goals.length?gxRoute(P,3)+(P.L.length+P.un.length>3?`<button class="rtm pr" onclick="gxRouteAll()">전체 ${P.L.length+P.un.length}곳${C.part?'':` · 총 ${fmt(runSum(P))}회`} 보기</button>`:''):'<p class="none">목표를 추가하면 돌아야 할 던전이 나옵니다.</p>'}
 
 /* ---- list ---- */
 let gxCls='all';
-const gxSort=(a,b)=>(!!gs().own[b.id]-!!gs().own[a.id])||b.r-a.r||b.no-a.no;
+const gxSort=(a,b)=>(!!gs().own[b.id]-!!gs().own[a.id])||(a.w||0)-(b.w||0)||b.r-a.r||b.no-a.no;
 function gxRoster(){if(gxW(gxRoster))return;const D=gd(),own=gs().own,q=flt.q.replace(/\s/g,'').toLowerCase(),K=Object.keys(D.im.c),E=Object.keys(D.im.e||{});
   $('#clsChips').innerHTML=[['all','전체',''],...K.map(c=>[c,c,'c']),...E.map(c=>[c,c,'e'])].map(c=>`<button class="chip pr ${c[2]?'gxc':''} ${gxCls===c[0]?'on':''}" data-c="${c[0]}">${c[2]?gxIc(c[2],c[0]):''}${c[1]}</button>`).join('');
   $$('#clsChips .chip').forEach(b=>b.onclick=()=>{gxCls=b.dataset.c;gxRoster()});
   const L=D.ops.filter(o=>(gxCls==='all'||o.cls===gxCls||o.el===gxCls)&&(!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().replace(/\s/g,'').includes(q))&&(!flt.own||own[o.id])).sort(gxSort);
   $('#rcnt').textContent=L.length;$('#rlab').textContent=(Object.keys(own).length?'보유 먼저 · ':'')+'레어도순';const vis=L.slice(0,shown);
-  $('#roster').innerHTML=vis.map(o=>{const w=own[o.id],c=gxCur(o);return `<button class="sv pr ${w?'':'no'}" style="--rc:${RCOL[o.r]}" data-id="${o.id}"><span class="ph"><img src="${gxF(o.id)}" alt="${o.kr}" loading="lazy">${(b=>b&&`<span class="cl akcl gxcl">${b}</span>`)(gc().f1==='el'?gxIc('e',o.el):gxIc('c',o.cls))}<span class="lv">${w?gxNL(o)?(o.tk.e?`<small>${o.nolv?o.tk.e.lb:'R'}</small>${c.e}`:'보유'):`<small>Lv.</small>${c.lv}`:'미보유'}</span></span>
+  $('#roster').innerHTML=vis.map(o=>{const w=own[o.id],c=gxCur(o);return `<button class="sv pr ${w?'':'no'}" style="--rc:${RCOL[o.r]}" data-id="${o.id}"><span class="ph"><img src="${gxF(o.id)}" alt="${o.kr}" loading="lazy">${(b=>b&&`<span class="cl akcl gxcl">${b}</span>`)(gc().f1==='el'?gxIc('e',o.el)||gxIc('c',o.cls):gxIc('c',o.cls))}<span class="lv">${w?gxNL(o)?(o.tk.e?`<small>${o.nolv?o.tk.e.lb:'R'}</small>${c.e}`:'보유'):`<small>Lv.</small>${c.lv}`:'미보유'}</span></span>
    <span class="st"><b class="nm">${o.kr}</b><i class="aks"><span>${gxRk(o)}</span><em>${o[gc().f1]||o.cls||o.el||''}</em></i></span><span class="rb"></span></button>`}).join('')||`<div class="empty" style="grid-column:1/-1">조건에 맞는 ${gc().un}가 없습니다</div>`;
   $('#rmore').style.display=L.length>shown?'block':'none';$('#rmore').textContent=`더 보기 (${L.length-shown}명 남음)`;
   $$('#roster .sv').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(ownChk){own[id]?delete own[id]:own[id]=1;save();gxRoster()}else gxOpen(id)})}
 
 /* ---- detail sheet ---- */
 function gxOpen(id){const D=gd(),o=D.by[id],S=gs(),w=S.own[id],gi=S.goals.findIndex(g=>g.id===id),c=gxCur(o),need={},G=gc().g;let gold=0;const M=gxMin(o),T=gxTop(o);
-  o.T.forEach(t=>gxSteps(o,t,M,T).forEach(s=>s.it.forEach(([i,n])=>i===G?gold+=n:need[i]=(need[i]||0)+n)));const lv=gxLv(1,T.lv,D);gold+=lv.gold;const rows=Object.entries(need).sort((a,b)=>gxIt(b[0]).r-gxIt(a[0]).r);
+  o.T.forEach(t=>gxSteps(o,t,M,T).forEach(s=>s.it.forEach(([i,n])=>i===G?gold+=n:need[i]=(need[i]||0)+n)));const lv=gxLv(1,T.lv,D,o);gold+=lv.gold;const rows=Object.entries(need).sort((a,b)=>gxIt(b[0]).r-gxIt(a[0]).r);
   sheet(`<div class="avw akav akp gxp"><img class="aks0" src="${gxA(id)}" alt=""><div class="ai"><img src="${gxA(id)}" alt="${o.kr}"></div></div>
    <div class="sh-top nf"><div><div class="nm">${o.kr}</div><div class="sub">${gxTag(o)} · ${gxRs(o)}${gxSoon(o)?' · '+gxSoon(o):''}</div></div><button class="mini2 pr own2" onclick="gxOwn('${id}')">${w?gxV(o,c)+' ✎':'보유 입력'}</button></div>
    <div class="tabs sm" style="margin-top:12px"><div class="tbw" id="gxT"><span class="tind"></span>${[['i','전체 재료'],['s','단계별 재료']].map((t,i)=>`<button class="tab pr ${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div></div><div id="gxBd"></div>
@@ -4701,10 +4722,10 @@ function gxGrow(){if(gxW(gxGrow))return;const D=gd(),S=gs(),C=gc();S.goals=S.goa
   $('#gchips').innerHTML=S.goals.map((g,i)=>`<button class="gc pr ${i===S.gi?'on':''}" onclick="gs().gi=${i};gxGrow()"><img src="${gxF(g.id)}" alt="${D.by[g.id].kr}"></button>`).join('')+`<button class="gc add pr" onclick="gxPick()" aria-label="목표 추가">+</button>`;
   $('#gtb').innerHTML='';const g=S.goals[S.gi];$('#s-grow').style.removeProperty('--tint');
   if(!g){$('#gh').innerHTML='';$('#gbody').innerHTML=`<div class="emp2"><b>육성 목표가 없습니다</b><p>${C.empty}</p>${BTN('육성 목표 추가','gxPick()')}</div>`;growCost='';if(curScr==='grow')$('#dockRow').innerHTML=dockHtml('grow');return}
-  const o=D.by[g.id],c=gxCur(o),t=gxGo(o),r=gxAgg([g.id]),P=gxPlan(r),PL=gxPlanAll(g.id,Object.assign({},S.inv)),left=Object.values(PL).reduce((a,x)=>a+x.length,0),rdy=o.T.filter(x=>PL[x.k][0]&&PL[x.k][0].ok),lc=gxLv(c.lv,t.lv,D),top=D.lv.caps[D.lv.caps.length-1];
+  const o=D.by[g.id],c=gxCur(o),t=gxGo(o),r=gxAgg([g.id]),P=gxPlan(r),PL=gxPlanAll(g.id,Object.assign({},S.inv)),left=Object.values(PL).reduce((a,x)=>a+x.length,0),rdy=o.T.filter(x=>PL[x.k][0]&&PL[x.k][0].ok),lc=gxLv(c.lv,t.lv,D,o),top=D.lv.caps[D.lv.caps.length-1];
   $('#gh').innerHTML=`<div class="kv gkv akgkv akp gxp"><img class="aks0" src="${gxA(o.id)}" alt=""><div class="gv"><img src="${gxA(o.id)}" alt="${o.kr}"></div><div class="credit">${C.cr}</div>
     <div class="in"><div class="ren">목표 ${S.gi+1} / ${S.goals.length} · ${gxV(o,c)} → ${gxV(o,t)}</div><div class="rn akn ${o.kr.length>9?'lng':''}">${o.kr}</div><div class="p2">${gxIc('c',o.cls)}${gxIc('e',o.el)}${gxTag(o)} · ${gxRs(o)}</div></div></div>
-   <div class="ghm"><span class="c">${o.cls||o.el||''}</span><span class="sp"></span>${S.goals.length>1?`<span class="mvg"><button class="pr" ${S.gi<=0?'disabled':''} onclick="gxMv(-1)" aria-label="앞으로">‹</button><button class="pr" ${S.gi>=S.goals.length-1?'disabled':''} onclick="gxMv(1)" aria-label="뒤로">›</button></span>`:''}<button class="mini2 pr" onclick="gxOpen('${o.id}')">${C.un} 정보</button><button class="mini2 pr" onclick="gxDel()">목표 해제</button></div>`;
+   <div class="ghm"><span class="c">${o.cls||o.el||''}</span><span class="sp"></span>${S.goals.length>1?`<span class="mvg"><button class="pr" ${S.gi<=0?'disabled':''} onclick="gxMv(-1)" aria-label="앞으로">‹</button><button class="pr" ${S.gi>=S.goals.length-1?'disabled':''} onclick="gxMv(1)" aria-label="뒤로">›</button></span>`:''}<button class="mini2 pr" onclick="gxOpen('${o.id}')">${o.w?'무기':C.un} 정보</button><button class="mini2 pr" onclick="gxDel()">목표 해제</button></div>`;
   const id=o.id;tintOf(gxA(id)).then(v=>{const G=gs().goals[gs().gi];if(v&&isGx()&&G&&G.id===id)$('#s-grow').style.setProperty('--tint',v.join(','))});
   const sp=(k,m,lb,v,dn,up)=>`<div class="sp2 ${m}"><span class="sl">${lb}</span><button class="pr" ${dn?'disabled':''} onclick="gxAdj('${k}',-1,'${m}')" aria-label="${lb} 낮추기">−</button><b>${v}</b><button class="pr" ${up?'disabled':''} onclick="gxAdj('${k}',1,'${m}')" aria-label="${lb} 올리기">+</button></div>`;
   const card=x=>{const st=PL[x.k],nx=st[0],a=c[x.k],b=t[x.k],op=gxOT.has(x.k);const stat=!nx?(a===x.min?'<span class="ts">목표 없음</span>':'<span class="ts fin">완료</span>'):`<span class="ts ${nx.ok?'go':nx.lock?'':'no'}">${gxSt(nx)}</span>`;
@@ -4718,11 +4739,11 @@ function gxGrow(){if(gxW(gxGrow))return;const D=gd(),S=gs(),C=gc();S.goals=S.goa
      <div class="lvq">${(D.lv.quick||D.lv.caps.filter(v=>v>1)).map(v=>`<button class="pr ${t.lv===v?'on':''}" onclick="gxSetLv('t',${v})">Lv.${v}</button>`).join('')}</div>
      <div class="lvx">${C.g?`<div><span class="k">${C.gn}</span><b>${fmtL(lc.gold)}</b><small>레벨업 비용</small></div>`:''}${D.lv.tiers.map((x,i)=>lc.exp[i]?`<div><span class="k">${x.lb}</span><b>${fmtL(lc.exp[i])}</b><small>EXP</small></div>`:'').join('')}</div>${lp&&lp.L.length?whBox(lp.L.map(e=>({t:e.q.c,sub:`${e.q.z.split(' · ').pop().replace(' 선택','')} · ${e.q.ap} ${C.ap}`,runs:e.runs,open:true})),0):''}</div>`;
   const miss=r.rows.filter(x=>x.short).length;
-  $('#gbody').innerHTML=`<div class="gsum2"><div class="hd"><span>재료 준비</span><b>${r.pct}<small>%</small></b></div><div class="tick lt"><i style="width:${r.pct}%"></i></div><div class="blk"><span><em>남은 단계</em><b>${left}</b></span><span><em>파밍 ${C.ap}</em><b>${fmt(P.ap)}</b></span><span><em>${C.gn}</em><b>${fmtL(gxGv(r))}</b></span></div></div>
+  $('#gbody').innerHTML=`<div class="gsum2"><div class="hd"><span>재료 준비</span><b>${r.pct}<small>%</small></b></div><div class="tick lt"><i style="width:${r.pct}%"></i></div><div class="blk"><span><em>남은 단계</em><b>${left}</b></span>${C.part?`<span><em>가야 할 곳</em><b>${P.L.length+P.un.length}<small>곳</small></b></span>`:`<span><em>파밍 ${C.ap}</em><b>${fmt(P.ap)}</b></span>`}<span><em>${C.gn}</em><b>${fmtL(gxGv(r))}</b></span></div></div>
    ${left?`<div class="rdy ${rdy.length?'':'none'}">${rdy.length?`<div class="rh"><span class="dot"></span>지금 바로 올릴 수 있음 <b>${rdy.length}</b></div><div class="rl">${rdy.map(x=>`<button class="pr" onclick="document.getElementById('trk-${x.k}').scrollIntoView({block:'center',behavior:'smooth'})">${x.lb} <b>${PL[x.k][0].lab}</b></button>`).join('')}</div>`:`<div class="rdn"><span class="dot"></span><span class="t"><b>바로 올릴 단계 없음</b><small>부족 재료 ${miss}종</small></span><button class="lrp pr" onclick="gxInv()">재료 입력</button></div>`}</div>`:''}
-   ${P.L.length?`<div class="sec" id="gMatSec"><h2>돌아야 할 던전</h2><span class="ln"></span><span class="more">총 ${fmt(runSum(P))}회 · ${fmt(P.ap)} ${C.ap}</span></div>${gxMx()}${gxRoute(P,4)}${P.L.length>4||P.no.length?`<button class="rtm pr" onclick="gxRouteAll(1)">전체 ${P.L.length}곳${P.no.length?` · 던전 외 재료 ${P.no.length}종`:''} 보기</button>`:''}`:''}
+   ${P.L.length||P.un.length?`<div class="sec" id="gMatSec"><h2>${C.part?'가야 할 곳':'돌아야 할 던전'}</h2><span class="ln"></span><span class="more">${gxCnt(P)}</span></div>${gxMx()}${gxRoute(P,4)}${P.L.length+P.un.length>4||P.no.length?`<button class="rtm pr" onclick="gxRouteAll(1)">전체 ${P.L.length+P.un.length}곳${P.no.length?` · ${C.part?'그 외 재료':'던전 외 재료'} ${P.no.length}종`:''} 보기</button>`:''}`:''}
    <div class="sec"><h2>단계별 육성</h2><span class="ln"></span><span class="more">현재 · 목표를 각각 조정</span></div><div id="trks">${o.nt?`<div class="note">${o.nt}</div>`:''}${o.tk.e?card(o.tk.e):''}${gxNL(o)?'':lvC}${o.T.filter(x=>x.k!=='e').map(card).join('')}</div>`;
-  growCost=`<div class="cost"><span>${C.gn} <b>${fmtL(gxGv(r))}</b></span><span>${C.ap} <b>${fmt(P.ap)}</b></span></div>`;if(curScr==='grow')$('#dockRow').innerHTML=dockHtml('grow')}
+  growCost=`<div class="cost"><span>${C.gn} <b>${fmtL(gxGv(r))}</b></span><span>${C.part?'가야 할 곳':C.ap} <b>${C.part?P.L.length+P.un.length+'곳':fmt(P.ap)}</b></span></div>`;if(curScr==='grow')$('#dockRow').innerHTML=dockHtml('grow')}
 function gxPut(m,k,v){const S=gs(),g=S.goals[S.gi],o=gd().by[g.id],c=gxCur(o),t=gxGo(o),e0=t.e;
   if(m==='c'){const up=v>c[k];c[k]=v;up||k!=='e'?gxFit(o,c):gxCap(o,c);S.cur[g.id]=c;S.own[g.id]=1;for(const j in c)t[j]=Math.max(t[j],c[j])}
   else{const dn=k==='e'&&v<t.e;t[k]=v;if(dn)gxCap(o,t);else gxFit(o,t);for(const j in c)t[j]=Math.max(t[j],c[j])}
@@ -4741,7 +4762,7 @@ function gxNews(){if(gxW(gxNews))return;const ld=gc().lead,L=ld?[gd().by[ld]]:[.
 function gxAll(){if(!isGx())return;gxHome();gxRoster();if(curScr==='grow')gxGrow();if(curScr==='news')gxNews()}
 
 /* ---- game switch + banners ---- */
-const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'}};
+const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},ww:{img:'img/art/ww-kv.jpg?v=dbf1012c',logo:'img/art/ww-logo.png?v=5aa81ae8',srv:'글로벌 서버',cr:'© KURO GAMES'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'}};
 function gStat(id){if(id==='fgo'){const ag=aggregate();const nd=ag.rows.reduce((a,r)=>a+r.need,0),hv=ag.rows.reduce((a,r)=>a+Math.min(r.have,r.need),0);return {n:goals.length,p:nd?Math.floor(hv/nd*100):(goals.length?100:0)}}
   if(isGx(id))return {n:gsOf(id).goals.length,p:GXD[id]?gxAgg(null,id).pct:0};
   if(id==='ak'&&AKD){const a=akAgg();return {n:AKS().goals.length,p:a.pct}}return {n:AKS().goals.length,p:0}}
@@ -4758,7 +4779,7 @@ function akReady(){if(!AKD)return 0;const S=AKS(),pool=Object.assign({},S.inv);l
 function openGame(id){if(id==='fgo'&&!D){ready.then(()=>openGame(id));return}$('#s-home').dataset.crumb=(GAMES.find(g=>g[0]===id)||[])[1]||'홈';if(id!==GAME)setGame(id);if(curScr==='home'){renderHome();return}go('home')}
 /* the last game as one card (Scope post layout), the others as short rows (news list layout) */
 /* key art placed by its faces: [ratio w/h, face x, face y, zoom in a tall box, zoom in a wide box] */
-const ARTF={fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
+const ARTF={ww:[924/710,.45,.42,1.15,1.1],fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
 function artFit(im,id,ty,h0){let a=ARTF[id];const b=im&&im.parentElement;if(!a||!b||!b.clientWidth)return;if(im.complete&&im.naturalWidth)a=[im.naturalWidth/im.naturalHeight,...a.slice(1)];else im.addEventListener('load',()=>artFit(im,id,ty,h0),{once:true});const W=b.clientWidth,H=h0||b.clientHeight;
   const w=Math.max(W,H*a[0])*(W/H>1.5?a[4]:a[3]),h=w/a[0],c=(v,m)=>Math.min(0,Math.max(m,v));
   im.style.cssText=`position:absolute;right:auto;bottom:auto;max-width:none;object-fit:fill;width:${w.toFixed(1)}px!important;height:${h.toFixed(1)}px!important;left:${c(W/2-w*a[1],W-w).toFixed(1)}px;top:${c(H*ty-h*a[2],H-h).toFixed(1)}px`}
@@ -4773,22 +4794,23 @@ const hubRd=id=>id==='fgo'?fgoReady():id==='ak'?akReady():gxReady(id);
 function hubFarm(){const id=GAME;try{
   if(id==='fgo'){if(!goals.length)return null;const L=byOpen((allPlan()||{L:[]}).L,e=>qOpen(e.q));return L.length?{P:L,all:'routeAll()'}:null}
   if(id==='ak'){if(!AKD||!AKS().goals.length)return null;const ag=akAgg(),p=akPlan(ag.rows,ag);return p&&p.L.length?{P:byOpen(p.L,e=>akOp(e.q)),all:'akRouteAll()'}:null}
-  if(!GXD[id]||!gsOf(id).goals.length)return null;const p=gxPlan(gxAgg());return p.L.length?{P:p.L,all:'gxRouteAll()'}:null}catch(e){return null}}
+  if(!GXD[id]||!gsOf(id).goals.length)return null;const p=gxPlan(gxAgg());return gc().part?(p.L.length+p.un.length?{P:p.L,un:p.un,all:'gxRouteAll()'}:null):p.L.length?{P:p.L,all:'gxRouteAll()'}:null}catch(e){return null}}
 const hubImg=f=>`<img ${f.ak?`data-akf="${f.ak}"`:''} src="${f.src}" alt="${f.kr}">`;
 function renderHub(){iconFill();
   const ready=GAMES.filter(g=>g[4]);
   ready.forEach(g=>{if(isGx(g[0])&&!GXD[g[0]]&&gsOf(g[0]).goals.length)gxLoad(g[0]).then(()=>{if(curScr==='hub')renderHub()}).catch(()=>{})});
   if(!AKD&&ready.some(g=>g[0]==='ak'))akLoad().then(()=>{if(curScr==='hub')renderHub()});
   if(!QS)qsLoad().then(()=>{if(curScr==='hub')renderHub()});
-  const g=ready.find(x=>x[0]===GAME)||ready[0],id=g[0],b=GBN[id],st=gStat(id),fc=hubFaces(id),rd=hubRd(id),fm=hubFarm(),tot=fm?fm.P.reduce((a,e)=>a+e.runs,0):0;
-  const e0=fm&&fm.P[0],nm=e0&&(id==='fgo'?qTitle(e0.q)[0]:e0.q.c);
+  const g=ready.find(x=>x[0]===GAME)||ready[0],id=g[0],b=GBN[id],st=gStat(id),fc=hubFaces(id),rd=hubRd(id),fm=hubFarm(),tot=!fm?0:fm.un?fm.P.length+fm.un.length:fm.P.reduce((a,e)=>a+e.runs,0),part=!!(fm&&fm.un);
+  const e0=fm&&!part&&fm.P[0],nm=e0&&(id==='fgo'?qTitle(e0.q)[0]:e0.q.c);
   $('#hubC').innerHTML=`<div class="kw-h" style="--gk:${g[2]}">
     <button class="kw-a" onclick="openGame('${id}')" aria-label="${g[1]} 열기"><img src="${b.img}" alt="" data-art="${id}" data-ty=".34"></button>
     <div class="kw-t">${b.logo?`<img class="lg" src="${b.logo}" alt="">`:''}<h1>${g[1]}</h1><p>${b.srv} · 목표 ${st.n}명<span class="kw-c">${b.cr}</span></p></div>
-    ${st.n?`<div class="kw-n"><div><small>${tot?'돌아야 할 던전':'재료 준비'}</small><b>${tot?`<span id="kwN">${fmt(tot)}</span><i>회</i>`:`${st.p}<i>%</i>`}</b></div><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>
+    ${st.n?`<div class="kw-n"><div><small>${tot?part?'가야 할 곳':'돌아야 할 던전':'재료 준비'}</small><b>${tot?`<span id="kwN">${fmt(tot)}</span><i>${part?'곳':'회'}</i>`:`${st.p}<i>%</i>`}</b></div><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>
     <div class="kw-p"><span class="br"><i style="width:${st.p}%"></i></span><em>재료 준비 ${st.p}%</em></div>
     <div class="kw-g">${fc.map(f=>`<button class="pr" onclick="${f.fn}" aria-label="${f.kr} 육성">${hubImg(f)}<span>${f.kr}</span></button>`).join('')}</div>
     ${rd?`<button class="kw-r pr" onclick="openGame('${id}')"><span class="n">${rd}</span><span class="x"><b>바로 올릴 수 있는 단계</b><small>재료가 모두 있습니다</small></span><i class="hch"></i></button>`:''}
+    ${part?`<button class="kw-r pr" onclick="${fm.all}"><span class="n">${fmt(tot)}<small>곳</small></span><span class="x"><b>${(fm.un[0]||{z:fm.P[0].q.z}).z}</b><small>외 ${tot-1}곳 · 모을 재료 보기</small></span><i class="hch"></i></button>`:''}
     ${e0?`<button class="kw-r pr" onclick="${fm.all}"><span class="n">${fmt(e0.runs)}<small>회</small></span><span class="x"><b>${nm}</b><small>먼저 돌 던전 · 전체 ${fm.P.length}곳</small></span><i class="hch"></i></button>`:''}`
      :`<div class="kw-n"><p>목표가 없습니다.<br>열어서 캐릭터를 고르세요.</p><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>`}</div>`;
   $('#hubL').innerHTML=ready.filter(x=>x[0]!==id).map((x,k)=>{const i=x[0],b=GBN[i],t=gStat(i),r=hubRd(i);
