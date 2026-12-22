@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Level Log</title>
 <meta name="claude:search" content="A clickable dark phone prototype of a personal game growth tracker: home with farming gauges, a searchable and filterable roster of 475 characters with sorting by class, rarity, attribute and card type, a live growth calculator, a party screen with composition analysis, side-by-side stat comparison and rule-based party recommendations, and a news feed; styled after an industrial sci-fi RPG's dark in-game UI with a per-game key color and the game's official key art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Level Log">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=jeanne">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
@@ -2554,6 +2554,67 @@ img.k_ef{object-position:50% 32%!important}img.k_tc{object-position:50% 20%!impo
 .icp .au img{box-sizing:border-box}.icp img{width:100%;max-width:56px;aspect-ratio:1;border-radius:50%;object-fit:cover}
 .icp .on img{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--key)}
 .icp span{letter-spacing:-.4px;font:400 11px/1.3 var(--kr);color:var(--ink3);white-space:nowrap}.icp .on span{color:var(--ink);font-weight:700}
+
+/* main page, from the official site: full-bleed key art fading to black, name with key bar over the art, giant counter, uneven photo wall */
+#s-hub{padding-top:0!important}
+.kw-h{position:relative;margin:0 -16px;padding:0 16px 8px;background:#0B0B0B;color:#fff;overflow:hidden}
+.kw-a{position:absolute;inset:0 0 auto;height:400px;padding:0;border:0;background:none;display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 38%,rgba(0,0,0,.82) 52%,rgba(0,0,0,.5) 68%,rgba(0,0,0,.2) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 38%,rgba(0,0,0,.82) 52%,rgba(0,0,0,.5) 68%,rgba(0,0,0,.2) 84%,transparent 100%)}
+.kw-a img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kwIn 1.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes kwIn{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.kw-a img{animation:none}}
+.kw-c{margin-left:auto;font:300 10px var(--kr);color:rgba(255,255,255,.62);text-align:right}
+.kw-h .lg[src*=fgo]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 9px rgba(255,255,255,.6))!important}
+.kw-t{position:relative;padding-top:226px;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.kw-t .lg{display:block;height:64px;max-width:60%;object-fit:contain;object-position:left bottom;margin-bottom:12px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5))}
+.kw-t h1{margin:0;padding-left:12px;border-left:4px solid var(--gk);font:900 32px/1.1 var(--kr);letter-spacing:-.5px;color:#fff}
+.kw-t p{display:flex;align-items:baseline;gap:10px;margin:8px 0 0;font:400 14px/1.4 var(--kr);color:rgba(255,255,255,.86)}
+.kw-n{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px}
+.kw-n small{display:block;font:400 14px/1.3 var(--kr);color:rgba(255,255,255,.8)}
+.kw-n b{display:block;font:400 76px/.95 var(--disp);letter-spacing:.5px;color:#fff}
+.kw-n b i{font:700 18px var(--kr);margin-left:4px}
+.kw-n p{margin:0;font:400 14.5px/1.55 var(--kr);color:rgba(255,255,255,.86)}
+.kw-o{flex:none;height:44px;padding:0 28px;margin-bottom:8px;border-radius:52px;border:.78px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);color:#fff;font:700 15px var(--kr);-webkit-backdrop-filter:blur(4.4px);backdrop-filter:blur(4.4px)}
+.kw-p{position:relative;display:flex;align-items:center;gap:12px;margin-top:8px}
+.kw-p .br{flex:1;height:3px;background:rgba(255,255,255,.2);overflow:hidden;border-radius:2px}.kw-p .br i{display:block;height:100%;background:var(--gk)}
+.kw-p em{font:400 12.5px var(--kr);color:rgba(255,255,255,.8)}
+.kw-g{display:flex;gap:10px;margin:18px -16px 10px;padding:0 16px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
+.kw-g::-webkit-scrollbar{display:none}
+.kw-g button{flex:none;width:84px;padding:0;border:0;background:none;text-align:left}
+.kw-g img{display:block;width:84px;height:84px;border-radius:13px;object-fit:cover;background:#1c1c1c}
+.kw-g span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font:400 12px/1.35 var(--kr);color:rgba(255,255,255,.9);word-break:keep-all}
+.kw-r{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px 0;border:0;border-top:1px solid rgba(255,255,255,.16);background:none;text-align:left;color:#fff}
+.kw-r .n{flex:none;min-width:58px;font:400 30px/1 var(--disp)}.kw-r .n small{font:500 12px var(--kr);margin-left:2px;color:rgba(255,255,255,.75)}
+.kw-r .x{flex:1;min-width:0}.kw-r .x b{display:block;font:500 15px/1.35 var(--kr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kw-r .x small{display:block;font:400 12.5px/1.4 var(--kr);color:rgba(255,255,255,.72)}
+.kw-r .hch{color:#fff;opacity:1;border-color:rgba(255,255,255,.8)}
+.kw-w{margin-top:12px;display:grid;grid-template-columns:38fr 57fr;gap:12px}
+.kw-m{position:relative;display:block;padding:0;border:0;border-radius:13px;overflow:hidden;background:#0B0B0B;color:#fff;text-align:left}
+.kw-m.m0,.kw-m.m3{grid-column:1/-1;height:168px}.kw-m.m1,.kw-m.m2{height:214px}
+.kw-m>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.kw-m::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(8,8,8,.86),rgba(8,8,8,.45) 50%,transparent)}
+.kw-m .tx{position:absolute;left:14px;right:10px;bottom:12px;z-index:1}
+.kw-m .tx b{display:block;padding-left:9px;border-left:3px solid var(--gk);font:700 19px/1.15 var(--kr);letter-spacing:-.3px;word-break:keep-all}
+.kw-m .tx small{display:block;margin-top:6px;font:400 12.5px/1.3 var(--kr);color:rgba(255,255,255,.85)}
+.kw-m .pc{position:absolute;right:14px;bottom:10px;z-index:1;font:400 38px/1 var(--disp)}.kw-m .pc i{font:400 18px var(--disp);margin-left:1px}
+.kw-m.m1 .pc,.kw-m.m2 .pc{top:12px;bottom:auto;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* iOS zooms the page when a field under 16px gets focus */
+#app input:not([type=range]):not([type=checkbox]),#app select,#app textarea,.sheet input,.sheet textarea,.sheet select{font-size:max(16px,1em)}
+.search input,#app .search input{font-size:16px!important}
+html,body,#app{touch-action:pan-x pan-y}
+button,a,input,label{touch-action:manipulation}
+
+/* game home hero: faces on top, words below in the fade (same build as the main page) */
+#app .ghero{background:#0B0B0B!important;text-align:left}
+#app.app .ghero::before{background:linear-gradient(180deg,rgba(8,8,8,.5) 0,rgba(8,8,8,0) 64px,rgba(8,8,8,.12) 120px,rgba(11,11,11,.5) 180px,rgba(11,11,11,.84) 236px,#0B0B0B 300px)!important}
+#app .ghero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:14px;padding:172px 16px 18px}
+#app .ghero .logo{grid-area:1/1;width:auto;height:66px;max-width:100%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5))}
+#app .ghero .logo[src*=fgo]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 9px rgba(255,255,255,.6))}
+#app .ghero .akname{grid-area:1/1;font-size:42px;letter-spacing:4px}
+#app .ghero .big{grid-area:1/2;margin:0;font-size:68px;line-height:.9;text-align:right}
+#app .ghero .gsv{grid-area:2/1;margin-top:10px;font-weight:400}
+#app .ghero .lb{grid-area:2/2;margin-top:10px;font:400 13px var(--kr);text-align:right;color:rgba(255,255,255,.9)}
+#app .ghero .tick,#app .ghero .stores,#app .ghero .btn{grid-column:1/-1}
+#app .ghero .credit{color:rgba(255,255,255,.85);text-shadow:0 0 4px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -2573,7 +2634,7 @@ img.k_ef{object-position:50% 32%!important}img.k_tc{object-position:50% 20%!impo
     <section class="scr" id="s-hub" data-crumb="홈">
       <div id="hubC" data-st style="--i:0"></div>
       <div class="sec" data-st style="--i:1"><h2>다른 게임</h2><span class="ln"></span></div>
-      <div id="hubL" class="hrows" data-st style="--i:2"></div>
+      <div id="hubL" class="kw-w" data-st style="--i:2"></div>
     </section>
     <section class="scr" id="s-home" data-crumb="FGO JP">
       <div class="ghero" data-st style="--i:1">
@@ -2806,8 +2867,18 @@ let ownChk=false;
 $('#ownChk').onclick=()=>{ownChk=!ownChk;$('#ownChk').classList.toggle('on',ownChk);renderRoster();toast(ownChk?'보유 체크: 가진 서번트를 누르세요 · 다시 누르면 해제':'보유 체크를 끝냈습니다')};
 function ownQuick(no,b){const s=BY[no];if(OWN[no])delete OWN[no];else OWN[no]=[s.lv,1,1,1,maxAsc(no),0,0,0,0,0,1];save();renderHome();renderRoster()}
 $('#ownTog').onclick=()=>{flt.own=!flt.own;store.set('own',flt.own);$('#ownTog').classList.toggle('on',flt.own);shown=60;renderRoster(true)};
-$('#q').oninput=e=>{flt.q=e.target.value.trim();shown=60;renderRoster(true)};
-$('#qx').onclick=()=>{$('#q').value='';flt.q='';renderRoster(true)};
+const qTop=()=>{$('#s-svt').scrollTop=0;if(scrollY||document.documentElement.scrollTop)scrollTo(0,0)};
+$('#q').oninput=e=>{flt.q=e.target.value.trim();shown=60;renderRoster();qTop()};
+$('#q').onfocus=()=>{qTop();setTimeout(qTop,320)};
+$('#q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('#qx').onclick=()=>{$('#q').value='';flt.q='';shown=60;renderRoster();qTop()};
+/* the list goes on by itself: the next 60 load before the end is reached */
+$('#s-svt').addEventListener('scroll',e=>{const t=e.currentTarget;if(curScr==='svt'&&t.scrollTop>0&&$('#rmore').style.display!=='none'&&t.scrollTop+t.clientHeight>t.scrollHeight-900){shown+=60;renderRoster()}},{passive:true});
+/* no zoom: pinch, double tap */
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+/* iOS leaves the page shifted after the keyboard closes */
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))scrollTo(0,0)},80));
 $('#rmore').onclick=()=>{shown+=60;renderRoster()};
 const norm=s=>s.replace(/[\s()（）=·.・]/g,'').toLowerCase();
 const ALIAS={418:'시엘 ciel'};
@@ -4240,9 +4311,9 @@ function akHome(){if(!AKD){akLoad().then(akHome);return}
 /* ---- OPERATORS LIST ---- */
 function akRoster(){if(!AKD){akLoad().then(akRoster);return}
   $('#clsChips').innerHTML=[['all','전체'],...AK_CLS.map(c=>[c,c])].map(c=>`<button class="chip pr akc ${akFlt.cls===c[0]?'on':''}" data-c="${c[0]}">${c[0]==='all'?'':`<img src="${akU('c',c[0])}" alt="">`}${c[1]}</button>`).join('');
-  $$('#clsChips .chip').forEach(b=>b.onclick=()=>{akFlt.cls=b.dataset.c;akRoster()});
+  $$('#clsChips .chip').forEach(b=>b.onclick=()=>{akFlt.cls=b.dataset.c;shown=60;akRoster()});
   const own=AKS().own,q=flt.q.replace(/\s/g,'');
-  let L=AKD.ops.filter(o=>(akFlt.cls==='all'||o.cls===akFlt.cls)&&(!q||o.kr.replace(/\s/g,'').includes(q)||o.cn.includes(q))&&(!flt.own||own[o.id]));
+  let L=AKD.ops.filter(o=>(akFlt.cls==='all'||o.cls===akFlt.cls)&&(!q||o.kr.replace(/\s/g,'').includes(q)||o.cn.includes(q)||o.id.split('_')[2].includes(q.toLowerCase()))&&(!flt.own||own[o.id]));
   L.sort((a,b)=>(!!own[b.id]-!!own[a.id])||b.r-a.r||b.no-a.no);
   $('#rcnt').textContent=L.length;$('#rlab').textContent=(Object.keys(own).length?'보유 먼저 · ':'')+'레어도순';
   const vis=L.slice(0,shown);
@@ -4601,7 +4672,7 @@ function renderBanners(){const ready=GAMES.filter(g=>g[4]);const i=ready.findInd
   const bn=g=>{const b=GBN[g[0]],s=gStat(g[0]),cur=g[0]===GAME;return `<button class="gbn pr ${cur?'cur':''}" onclick="${cur?"document.querySelector('.ghero').scrollIntoView({behavior:'smooth'})":`setGame('${g[0]}')`}" style="--gk:${g[2]}"><img src="${b.img}" alt=""><span class="sh"></span><span class="t"><b>${g[1]}</b><small>${b.srv} · 목표 ${s.n}명 · 준비율 ${s.p}%</small></span>${cur?'<span class="now">보는 중</span>':'<span class="ar">›</span>'}</button>`};
   const soon=GAMES.filter(g=>!g[4]).map(g=>g[1]);
   $('#gbB').innerHTML=ready.map(bn).join('')+(soon.length?`<p class="gsoon2">준비 중 · ${soon.join(', ')}</p>`:'');
-  const b=GBN[GAME];$('.ghero .bg').src=b.img;$('.ghero .credit').textContent=b.cr;const lg=$('.ghero .logo');if(b.logo){lg.src=b.logo;lg.style.display=''}else lg.style.display='none';
+  const b=GBN[GAME];$('.ghero .bg').src=b.img;artFit($('.ghero .bg'),GAME,.36,310);$('.ghero .credit').textContent=b.cr;const lg=$('.ghero .logo');if(b.logo){lg.src=b.logo;lg.style.display=''}else lg.style.display='none';
   $('.ghero .akname').textContent=b.name||'';$('.ghero .gsv').innerHTML=`${b.srv} · 육성 목표 <b id="ghN">0</b>명`}
 
 /* ---- HUB: game select home ---- */
@@ -4609,6 +4680,13 @@ function fgoReady(){return goals.reduce((a,g)=>{const SM=planAll(tracksOf(g));re
 function akReady(){if(!AKD)return 0;const S=AKS(),pool=Object.assign({},S.inv);let n=0;S.goals.forEach(g=>{const pl=akPlanAll(g,pool);akTracks(g).forEach(t=>{const x=pl[t.k][0];if(x&&x.ok)n++})});return n}
 function openGame(id){if(id==='fgo'&&!D){ready.then(()=>openGame(id));return}$('#s-home').dataset.crumb=(GAMES.find(g=>g[0]===id)||[])[1]||'홈';if(id!==GAME)setGame(id);if(curScr==='home'){renderHome();return}go('home')}
 /* the last game as one card (Scope post layout), the others as short rows (news list layout) */
+/* key art placed by its faces: [ratio w/h, face x, face y, zoom in a tall box, zoom in a wide box] */
+const ARTF={fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
+function artFit(im,id,ty,h0){const a=ARTF[id],b=im&&im.parentElement;if(!a||!b||!b.clientWidth)return;const W=b.clientWidth,H=h0||b.clientHeight;
+  const w=Math.max(W,H*a[0])*(W/H>1.5?a[4]:a[3]),h=w/a[0],c=(v,m)=>Math.min(0,Math.max(m,v));
+  im.style.cssText=`position:absolute;right:auto;bottom:auto;max-width:none;object-fit:fill;width:${w.toFixed(1)}px!important;height:${h.toFixed(1)}px!important;left:${c(W/2-w*a[1],W-w).toFixed(1)}px;top:${c(H*ty-h*a[2],H-h).toFixed(1)}px`}
+function artFitAll(){$$('#s-hub img[data-art]').forEach(i=>artFit(i,i.dataset.art,+i.dataset.ty));artFit($('.ghero .bg'),GAME,.36,310)}
+addEventListener('resize',artFitAll);
 function hubFaces(id){
   if(id==='fgo')return goals.map((x,i)=>({src:F(BY[x.no]),kr:BY[x.no].kr,fn:`gi=${i};go('grow')`}));
   if(id==='ak')return AKD?AKS().goals.map((x,i)=>{const o=AKD.by[x.id];return o&&{src:AKF(o),ak:o.id,kr:o.kr,fn:`AKS().gi=${i};go('grow')`}}).filter(Boolean):[];
@@ -4627,19 +4705,18 @@ function renderHub(){iconFill();
   if(!QS)qsLoad().then(()=>{if(curScr==='hub')renderHub()});
   const g=ready.find(x=>x[0]===GAME)||ready[0],id=g[0],b=GBN[id],st=gStat(id),fc=hubFaces(id),rd=hubRd(id),fm=hubFarm(),tot=fm?fm.P.reduce((a,e)=>a+e.runs,0):0;
   const e0=fm&&fm.P[0],nm=e0&&(id==='fgo'?qTitle(e0.q)[0]:e0.q.c);
-  $('#hubC').innerHTML=`<div class="hpost" style="--gk:${g[2]}">
-    <div class="hp-h"><span class="hp-t"><b>${g[1]}</b><small>${b.srv} · 목표 ${st.n}명</small></span><button class="hp-go pr" onclick="openGame('${id}')">열기</button></div>
-    <button class="hp-im pr" onclick="openGame('${id}')" aria-label="${g[1]} 열기"><img src="${b.img}" alt="" class="k_${id}">${b.logo?`<img class="lg" src="${b.logo}" alt="">`:`<b class="hpl">${b.name||g[1]}</b>`}<span class="hpc">${b.cr}</span></button>
-    ${st.n?`<div class="hp-p"><span>재료 준비</span><span class="br"><i style="width:${st.p}%"></i></span><b>${st.p}<small>%</small></b></div>
-    <div class="hp-g">${fc.slice(0,6).map(f=>`<button class="pr" onclick="${f.fn}" aria-label="${f.kr} 육성">${hubImg(f)}<span>${f.kr}</span></button>`).join('')}</div>
-    ${rd?`<button class="hp-r pr" onclick="openGame('${id}')"><span class="n ok">${rd}</span><span class="x"><b>바로 올릴 수 있는 단계</b><small>재료가 모두 있습니다</small></span><i class="hch"></i></button>`:''}
-    ${e0?`<button class="hp-r pr" onclick="${fm.all}"><span class="n">${fmt(e0.runs)}<small>회</small></span><span class="x"><b>${nm}</b><small>먼저 돌 던전 · 전체 ${fm.P.length}곳 ${fmt(tot)}회</small></span><i class="hch"></i></button>`:''}`
-     :`<p class="hp-e">목표가 없습니다. 열어서 캐릭터를 고르세요.</p>`}</div>`;
-  $('#hubL').innerHTML=ready.filter(x=>x[0]!==id).map(x=>{const i=x[0],b=GBN[i],t=gStat(i),r=hubRd(i),f=hubFaces(i).slice(0,4);
-    return `<button class="hrow pr" onclick="openGame('${i}')" style="--gk:${x[2]}"><span class="im"><img src="${b.img}" alt="" class="k_${i}"></span>
-     <span class="tx"><b>${x[1]}</b><small>${b.srv}</small>${t.n?`<span class="fs">${f.map(hubImg).join('')}<em>${t.n>4?'외 '+(t.n-4)+'명':''}</em></span>`:'<small class="no">목표 없음</small>'}</span>
-     <span class="hrt">${t.n?`<b>${t.p}<small>%</small></b><small class="${r?'ok':''}">${r?'바로 가능 '+r:'재료 준비'}</small>`:'<i class="hch"></i>'}</span></button>`}).join('');
-  if(AKD)akFaceFill($('#s-hub'));
+  $('#hubC').innerHTML=`<div class="kw-h" style="--gk:${g[2]}">
+    <button class="kw-a" onclick="openGame('${id}')" aria-label="${g[1]} 열기"><img src="${b.img}" alt="" data-art="${id}" data-ty=".34"></button>
+    <div class="kw-t">${b.logo?`<img class="lg" src="${b.logo}" alt="">`:''}<h1>${g[1]}</h1><p>${b.srv} · 목표 ${st.n}명<span class="kw-c">${b.cr}</span></p></div>
+    ${st.n?`<div class="kw-n"><div><small>${tot?'돌아야 할 던전':'재료 준비'}</small><b>${tot?`<span id="kwN">${fmt(tot)}</span><i>회</i>`:`${st.p}<i>%</i>`}</b></div><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>
+    <div class="kw-p"><span class="br"><i style="width:${st.p}%"></i></span><em>재료 준비 ${st.p}%</em></div>
+    <div class="kw-g">${fc.map(f=>`<button class="pr" onclick="${f.fn}" aria-label="${f.kr} 육성">${hubImg(f)}<span>${f.kr}</span></button>`).join('')}</div>
+    ${rd?`<button class="kw-r pr" onclick="openGame('${id}')"><span class="n">${rd}</span><span class="x"><b>바로 올릴 수 있는 단계</b><small>재료가 모두 있습니다</small></span><i class="hch"></i></button>`:''}
+    ${e0?`<button class="kw-r pr" onclick="${fm.all}"><span class="n">${fmt(e0.runs)}<small>회</small></span><span class="x"><b>${nm}</b><small>먼저 돌 던전 · 전체 ${fm.P.length}곳</small></span><i class="hch"></i></button>`:''}`
+     :`<div class="kw-n"><p>목표가 없습니다.<br>열어서 캐릭터를 고르세요.</p><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>`}</div>`;
+  $('#hubL').innerHTML=ready.filter(x=>x[0]!==id).map((x,k)=>{const i=x[0],b=GBN[i],t=gStat(i),r=hubRd(i);
+    return `<button class="kw-m m${k%4} pr" onclick="openGame('${i}')" style="--gk:${x[2]}"><img src="${b.img}" alt="" data-art="${i}" data-ty=".4"><span class="tx"><b>${x[1]}</b><small>${t.n?`목표 ${t.n}명${r?` · 바로 가능 ${r}`:''}`:'목표 없음'}</small></span>${t.n?`<span class="pc">${t.p}<i>%</i></span>`:''}</button>`}).join('');
+  artFitAll();if(AKD)akFaceFill($('#s-hub'));
 }
 
 
