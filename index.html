@@ -2644,6 +2644,19 @@ button,a,input,label{touch-action:manipulation}
 .dg.un{grid-template-columns:minmax(0,1fr)}.dg.un .dt{grid-column:1}.dg.un .ds{grid-column:1}.dg.un .di{grid-column:1}
 
 /* ==== Umamusume ==== */
+#app.g_nk:not([data-theme=dark]) .chip.gxc:not(.on) img,#app.g_nk[data-theme=dark] .chip.gxc.on img{filter:brightness(0)}
+#app.g_holo .sv .gxcl{background:none!important;padding:0!important}#app.g_holo .sv .gxcl img{width:22px!important;height:22px!important}
+/* cards are full pictures, not cut-outs: fill the frame from the top */
+#app.g_holo .akgkv.akp .gv img{object-fit:cover!important;object-position:center top!important;padding:0!important;width:100%!important}
+#app.g_holo .akav.akp{height:384px}#app.g_holo .akav.akp .ai{position:absolute!important;inset:0!important;height:100%!important;display:block!important;padding:0!important}#app.g_holo .akav.akp .ai img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center top!important;transform:none!important}
+#app.g_holo .aknl{height:360px}#app.g_holo .aknl .akl{left:0;right:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center top}#app.g_holo .aknl .aks0,#app.g_holo .akp .aks0{display:none}
+#app.g_nk:not([data-theme=dark]){--keyt:#0B75AD}#app.g_holo:not([data-theme=dark]){--keyt:#0A78A6}
+#app.g_nk .bars i.c,#app.g_holo .bars i.c{background:var(--key)!important}#app.g_nk .bars i.t{background:rgba(47,179,242,.32)!important}#app.g_holo .bars i.t{background:rgba(25,185,242,.32)!important}
+#app.g_nk #gbody .gsum2 .hd b,#app.g_nk #gbody .gsum2 .hd b small,#app.g_holo #gbody .gsum2 .hd b,#app.g_holo #gbody .gsum2 .hd b small{color:var(--keyt)!important;-webkit-text-fill-color:currentColor;background:none!important}
+#app.g_holo .ghero .logo{width:auto;max-width:none;height:104px}#app.g_nk .ghero .logo{width:auto;height:64px}
+#app.g_holo .aks{display:flex!important;flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden}#app.g_holo .aks span{flex:none!important}
+#app.g_holo .aks em{display:block!important;flex:1 1 0!important;width:auto!important;margin-left:4px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;-webkit-line-clamp:unset!important}
+.gxmx .chip{flex:none;margin-left:auto}
 #app.g_uma:not([data-theme=dark]){--keyt:#237D10}
 #app.g_uma .ghero .logo{width:auto;max-width:none;height:112px}
 #app.g_uma .bars i.c{background:#30A818!important}#app.g_uma .bars i.t{background:rgba(48,168,24,.32)!important}
@@ -2782,7 +2795,7 @@ const SV=[{"no":1,"kr":"마슈 키리에라이트","cls":"실더","r":4,"at":"�
 let D=null,FACES={},ICONS={},SIC={};const ART={},SK={},CH={};
 const IC=id=>ICONS[id]?'data:image/webp;base64,'+ICONS[id]:'';
 let artSel={},GR=null;
-const GAMES=[['fgo','FGO JP','#00A2FF','#F7F7F7',1],['ak','명일방주','#18D1FF','#111',1],['ef','엔드필드','#FFF500','#111',1],['zzz','젠레스 존 제로','#D4F000','#111'],['hsr','붕괴: 스타레일','#A9B8FF','#111'],['ww','명조','#C9AC67','#111',1],['tc','트릭컬','#FE5779','#fff',1],['nk','승리의 여신: 니케','#FF5A4E','#fff'],['lb','림버스 컴퍼니','#E0B000','#111',1],['r99','리버스: 1999','#C9905A','#111'],['uma','우마무스메','#30A818','#fff',1]];
+const GAMES=[['fgo','FGO JP','#00A2FF','#F7F7F7',1],['ak','명일방주','#18D1FF','#111',1],['ef','엔드필드','#FFF500','#111',1],['zzz','젠레스 존 제로','#D4F000','#111'],['hsr','붕괴: 스타레일','#A9B8FF','#111'],['ww','명조','#C9AC67','#111',1],['tc','트릭컬','#FE5779','#fff',1],['nk','승리의 여신: 니케','#2FB3F2','#111',1],['lb','림버스 컴퍼니','#E0B000','#111',1],['r99','리버스: 1999','#C9905A','#111'],['uma','우마무스메','#30A818','#fff',1],['holo','홀로라이브 드림즈','#19B9F2','#111',1]];
 function loadChunk(no){const c=Math.floor((no-1)/10);if(!CH[c])CH[c]=fetch(`data/k${c}.json`).then(r=>r.json()).then(k=>{for(const x in k)SK[x]=k[x]}).catch(e=>{CH[c]=null});
   return Promise.all([CH[c],hiLoad(no).then(ok=>{if(!ok)toast('일러스트를 불러오지 못했습니다');for(const x in HI)if(x.startsWith(no+'_'))ART[x]=HI[x]})])}
 const FD=k=>'data:image/jpeg;base64,'+(FACES[k]||'');
@@ -3186,16 +3199,16 @@ const wdTxt=m=>m?[2,3,4,5,6,7,1].filter(i=>m>>i&1).map(i=>WDN[i]).join('·'):'';
 const qTitle=q=>{const sp=q.s,hid=/^[？?]+$/.test(sp||''),ok=sp&&sp!=='-'&&!hid&&sp!==q.w;const w=String(q.w).replace('Lostbelt','로스트벨트');return ok?[sp,w]:[w,hid?'숨겨진 지역':'프리 퀘스트']};
 const qOpen=q=>!q.wd||!!(q.wd>>jstDay()&1);
 /* one dungeon = one row: how many runs, where, what drops */
-const dgRow=o=>`<div class="dg ${o.open?'':'cl'}"><div class="dn"><b>${fmt(o.runs)}</b><small>회</small></div><div class="db"><b class="dt">${o.t}</b><small class="ds">${o.sub.replace(/총 /g,'총\u00a0').replace(/ 이성/g,'\u00a0이성')}</small>${o.wd?`<span class="dw ${o.open?'on':''}">${o.open?'오늘 열림':'오늘 닫힘'} · ${o.wd}</span>`:''}${o.items?`<div class="di">${o.items}</div>`:''}</div>${o.log?`<button class="dlg pr" onclick="${o.log}">기록</button>`:''}</div>`;
+const dgRow=o=>`<div class="dg ${o.open?'':'cl'}"><div class="dn"><b>${fmt(o.runs)}</b><small>${o.u||'회'}</small></div><div class="db"><b class="dt">${o.t}</b><small class="ds">${o.sub.replace(/총 /g,'총\u00a0').replace(/ 이성/g,'\u00a0이성')}</small>${o.wd?`<span class="dw ${o.open?'on':''}">${o.open?'오늘 열림':'오늘 닫힘'} · ${o.wd}</span>`:''}${o.items?`<div class="di">${o.items}</div>`:''}</div>${o.log?`<button class="dlg pr" onclick="${o.log}">기록</button>`:''}</div>`;
 const dgIt=(img,n)=>`<span><img src="${img}" alt="">+${typeof n==='number'?fmt(n):n}</span>`;
 const byOpen=(L,op)=>[...L].sort((a,b)=>op(b)-op(a)||b.ap-a.ap);
-const runSum=P=>P?P.L.reduce((a,e)=>a+e.runs,0):0;
+const runSum=P=>P&&P.day!=null?P.day:P?P.L.reduce((a,e)=>a+e.runs,0):0;
 function routeHtml(P,max){if(!P)return '<p class="none">파밍 데이터를 불러오는 중…</p>';if(!P.L.length)return '<p class="none">부족한 재료가 없습니다.</p>';
   return `<div class="dgs">${byOpen(P.L,e=>qOpen(e.q)).slice(0,max||99).map(e=>{const [t,w]=qTitle(e.q);
     return dgRow({runs:e.runs,t,sub:`${w} · ${e.q.ap}AP · 총 ${fmt(e.ap)}AP`,open:qOpen(e.q),wd:wdTxt(e.q.wd),items:e.items.map(rIt).join(''),log:e.q.q==='ex'?'':`runLog('fgo','${e.q.q}',${e.runs})`})}).join('')}</div>`}
 /* where to farm one step: short items -> runs */
 const stepPlan=it=>{const R=it.filter(x=>x.short>0).map(x=>({id:x.id,short:x.short,farm:((D.items[x.id]||{}).farm||[])[0]}));const P=farmPlan(R);return P&&{...P,no:R.filter(r=>!r.farm)}};
-const whBox=(L,rest)=>L.length?`<div class="wh"><span class="wl">가야 할 곳</span>${L.map(x=>`<div class="wr ${x.open?'':'cl'}"><b>${x.t}</b><small>${x.sub}</small><span><b>${fmt(x.runs)}</b>회</span></div>`).join('')}${rest?`<small class="wx">외 ${rest}곳은 던전 목록에서 확인</small>`:''}</div>`:'';
+const whBox=(L,rest)=>L.length?`<div class="wh"><span class="wl">가야 할 곳</span>${L.map(x=>`<div class="wr ${x.open?'':'cl'}"><b>${x.t}</b><small>${x.sub}</small><span><b>${fmt(x.runs)}</b>${x.u||'회'}</span></div>`).join('')}${rest?`<small class="wx">외 ${rest}곳은 던전 목록에서 확인</small>`:''}</div>`:'';
 function stepWhere(it){if(!it.some(x=>x.short>0))return '';const P=stepPlan(it);if(!P)return '';
   const L=byOpen(P.L,e=>qOpen(e.q));return whBox(L.slice(0,3).map(e=>({t:qTitle(e.q)[0],sub:`${e.q.ap}AP${qOpen(e.q)?'':' · 오늘 닫힘'}`,runs:e.runs,open:qOpen(e.q)})),Math.max(0,L.length-3))
     +(P.no.length?`<div class="wh"><small class="wx">${P.no.map(r=>D.items[r.id].kr).join(', ')}: 프리 퀘스트에서 안 나옴 (상점·이벤트)</small></div>`:'')}
@@ -3210,10 +3223,10 @@ function runLog(g,k,need){RL={g,k,q:rlQ(g,k),need,n:Math.min(need||1,10),bd:g===
 function rlSet(n){RL.n=Math.max(1,Math.min(999,Math.round(+n||1)));rlExp();rlDraw(1)}
 function rlDraw(){const q=RL.q,nap=isGx(RL.g)&&GXC[RL.g].nap,ak=RL.g!=='fgo',t=ak?q.c:qTitle(q)[0],w=ak?'':qTitle(q)[1]+' · ',u=isGx(RL.g)?' '+GXC[RL.g].ap:ak?' 이성':'AP';const ids=Object.keys(RL.it).sort((a,b)=>RL.it[b]-RL.it[a]);
   const body=`<h3>파밍 기록</h3><div class="hsub">${w}${t}${nap?'':` · ${q.ap}${u}`}</div>
-   <div class="rlc"><span class="stp"><button class="pr" onclick="rlSet(RL.n-1)" aria-label="줄이기">−</button><input type="number" inputmode="numeric" value="${RL.n}" min="1" onfocus="this.select()" onchange="rlSet(this.value)" aria-label="돈 횟수"><button class="pr" onclick="rlSet(RL.n+1)" aria-label="늘리기">+</button></span><em>회 ${nap?'우승':`돌았음 · ${fmt(RL.n*q.ap)}${u}`}</em></div>
-   <div class="lvq">${[1,5,10,20,50].map(v=>`<button class="pr ${RL.n===v?'on':''}" onclick="rlSet(${v})">${v}회</button>`).join('')}${RL.need?`<button class="pr ${RL.n===RL.need?'on':''}" onclick="rlSet(${RL.need})">전부 ${fmt(RL.need)}회</button>`:''}</div>
+   <div class="rlc"><span class="stp"><button class="pr" onclick="rlSet(RL.n-1)" aria-label="줄이기">−</button><input type="number" inputmode="numeric" value="${RL.n}" min="1" onfocus="this.select()" onchange="rlSet(this.value)" aria-label="돈 횟수"><button class="pr" onclick="rlSet(RL.n+1)" aria-label="늘리기">+</button></span><em>${nap&&GXC[RL.g].lg?GXC[RL.g].lg:'회 '+(nap?'우승':`돌았음 · ${fmt(RL.n*q.ap)}${u}`)}</em></div>
+   <div class="lvq">${[1,5,10,20,50].map(v=>`<button class="pr ${RL.n===v?'on':''}" onclick="rlSet(${v})">${v}${gxU(RL.g)}</button>`).join('')}${RL.need?`<button class="pr ${RL.n===RL.need?'on':''}" onclick="rlSet(${RL.need})">전부 ${fmt(RL.need)}${gxU(RL.g)}</button>`:''}</div>
    <div class="ish">얻은 재료<small>평균값 · 실제 개수로 고칠 수 있음</small></div>
-   <div>${ids.map(id=>`<div class="qrow"><span class="ci3"><img src="${rlImg(RL.g,id)}" alt=""></span><span class="t"><b>${rlName(RL.g,id)}</b><small>${id==='1'?`1회 평균 ${fmtQ(QPR)}`:id==='4001'?`1회 ${fmt(q.g)}`:q.d[id]>=100?`1회 평균 ${+(q.d[id]/100).toFixed(1)}개`:`드롭률 ${q.d[id]}%`}</small></span><label><input type="number" inputmode="numeric" min="0" value="${id==='1'?Math.round(RL.it[id]/10000):RL.it[id]}" onfocus="this.select()" onchange="RL.it['${id}']=Math.max(0,Math.round(+this.value||0))${id==='1'?'*10000':''}" aria-label="${rlName(RL.g,id)} 얻은 수"><em>${id==='1'?'만':'개'}</em></label></div>`).join('')}</div>
+   <div>${ids.map(id=>`<div class="qrow"><span class="ci3"><img src="${rlImg(RL.g,id)}" alt=""></span><span class="t"><b>${rlName(RL.g,id)}</b><small>${id==='1'?`1회 평균 ${fmtQ(QPR)}`:id==='4001'?`1회 ${fmt(q.g)}`:q.d[id]>=100?`${gxU(RL.g)==='일'?'하루':'1회 평균'} ${fmt(+(q.d[id]/100).toFixed(1))}개`:`드롭률 ${q.d[id]}%`}</small></span><label><input type="number" inputmode="numeric" min="0" value="${id==='1'?Math.round(RL.it[id]/10000):RL.it[id]}" onfocus="this.select()" onchange="RL.it['${id}']=Math.max(0,Math.round(+this.value||0))${id==='1'?'*10000':''}" aria-label="${rlName(RL.g,id)} 얻은 수"><em>${id==='1'?'만':'개'}</em></label></div>`).join('')}</div>
    ${!ak&&STG&&STG.Q[stId(RL.k)]?`<div class="ish">함께 돈 서번트<small>인연 ${fmt(RL.n*bdPt(RL.k))} 포인트씩</small></div><div class="lvq rlb">${goals.map(x=>`<button class="pr ${RL.bd.includes(x.no)?'on':''}" onclick="rlBd(${x.no})">${BY[x.no].kr}</button>`).join('')}</div>`:''}
    ${rlList(RL.g)}
    <div class="acts">${BTN('보유 재료에 더하기','rlSave()')}</div>`;
@@ -4578,6 +4591,13 @@ GXC.ww={pk:3,un:'공명자',ap:'플레이트',g:'g',gn:'클램 코인',f1:'el',e
 GXC.uma={un:'우마무스메',wn:'서포트',ap:'회',nap:1,rt:'우승할 경주',g:'g',gn:'머니',f1:'cls',ef:1,ex:'골드 쉽, 키타산 블랙',empty:'우마무스메나 서포트 카드를 고르면 각성·재능 개화·레벨업 재료와 우승해야 할 경주를 계산합니다.',
    foot:'DATA <a href="https://gametora.com/ko/umamusume">GameTora</a> · <a href="https://umamusume.kakaogames.com/">우마무스메 한국 공식 사이트</a><span class="sp"></span>팬 사이트 자료라 게임과 다를 수 있습니다',
    note:'G1에서 우승하면 그 경주의 블랭킷 1장과 거리에 맞는 운동화 1켤레를 받습니다. 한 번 육성하는 동안 여러 경주에서 우승할 수 있어서, 횟수는 육성 횟수가 아니라 우승 횟수입니다. 머니와 서포트 Pt는 데일리 레이스 VERY HARD의 <a href="https://www.excite.co.jp/news/article/Inside_137160/">일본 실측 평균</a>(머니 8,200 · 서포트 Pt 1,760)으로 계산합니다. 티켓은 보통 하루 3장이라 3으로 나누면 걸리는 날수입니다. 상점 교환과 이벤트로 얻는 양은 넣지 않았습니다.',cr:'© Cygames, Inc. © Kakao Games Corp.',lvn:'상한 해제',news:'한국 서버 최근 추가'};
+/* day: income a day instead of runs */
+GXC.nk={un:'니케',wn:'공용',ap:'일',nap:1,day:1,rt:'모을 날짜',cw:'기간',fw:'가장 오래 걸리는 곳',lg:'일 모음',g:'g',gn:'크레디트',f1:'el',ex:'라피, 홍련',empty:'니케를 고르면 스킬·한계돌파·레벨업 재료와 며칠 모아야 하는지 계산합니다.',mx:800,md:100,
+   foot:'DATA <a href="https://coolguydlm123.github.io/nikke-library/">Nikke Library</a> · <a href="https://github.com/leegunwoooo/nikke-calculator">nikke-calculator</a><span class="sp"></span>팬이 정리한 자료라 게임과 다를 수 있습니다',
+   note:'전초기지 방어 하루 수입과 시뮬레이션 룸 하루 1회 보상(난이도 5 섹터 C까지 깬 기준)으로 계산합니다. 두 곳은 같은 날 함께 모이므로 더 오래 걸리는 쪽이 전체 날짜입니다. 일괄 소탕, 요격전, 상점, 이벤트, 오버클럭 보상은 넣지 않아서 실제로는 더 빨리 모입니다. 코드 매뉴얼 무작위 보상 18개는 5종이 고르게 나온다고 보고 계산합니다.',cr:'© SHIFT UP CORP.',lvn:'한계돌파',news:'최근 추가된 니케'};
+GXC.holo={un:'멤버',wn:'보드',ap:'',part:1,g:'g',gn:'Holo골드',f1:'cls',ex:'페코라, 스이세이',empty:'멤버 카드나 멤버 보드를 고르면 특훈·개화·레벨업 재료와 가야 할 곳을 보여줍니다.',
+   foot:'DATA <a href="https://github.com/HolodoriDB/holodori-db-kor-diff">HolodoriDB</a> · <a href="https://www.holodori.net/">holodori.net</a><span class="sp"></span>팬이 정리한 자료라 게임과 다를 수 있습니다',
+   note:'비용은 게임 데이터(한국어판) 수치입니다. 라이브 1회에 얻는 양은 곡·점수·부스트에 따라 달라지고 공개된 수치를 찾지 못해서, 횟수 대신 가야 할 곳과 모을 개수를 보여줍니다.',cr:'© COVER / QualiArts',lvn:'특훈',news:'최근 추가된 카드'};
 const GXD={},GXP={};
 ST.gx=ST.gx||{};
 const isGx=g=>!!GXC[g||GAME],gc=()=>GXC[GAME],gd=()=>GXD[GAME];
@@ -4586,7 +4606,7 @@ function gxLoad(g){if(!GXP[g])GXP[g]=Promise.all(['game','img'].map(n=>fetch(`da
     d.w={};d.Q.forEach(q=>{for(const i in q.d)d.w[i]=Math.min(d.w[i]||1e9,q.ap/q.d[i])});GXD[g]=d;if(GXC[g].pk===1||GXC[g].pk===3)fetch(`data/${g}/art.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{im.a=a;if(GAME===g){gxAll();gxNews()}}).catch(()=>{});return d}).catch(e=>{delete GXP[g];throw e});return GXP[g]}
 const gxW=f=>{const g=GAME;if(GXD[g])return false;gxLoad(g).then(()=>{if(GAME===g)f()}).catch(()=>toast('데이터를 불러오지 못했습니다. 다시 열어 주세요'));return true};
 const gxB=(k,i,g)=>{const s=GXD[g||GAME].im[k][i];return s?'data:image/webp;base64,'+s:AKBLANK};
-const gxF=(id,g)=>gxB('f',id,g),gxI=(id,g)=>{const D=GXD[g||GAME],it=D.items[id]||{},t=it.tx;return it.fc?gxB('f',it.fc,g):t&&!D.im.i[id]?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#8A8A8A">${t}</text></svg>`):gxB('i',id,g)},gxIt=(id,g)=>GXD[g||GAME].items[id]||{kr:id,r:1},gxA=id=>GXC[GAME].pk===2?gxA2(id):GXC[GAME].pk===1||(GXC[GAME].pk===3&&gd().by[id].w)?gxB(gd().im.a?'a':'f',id):`img/${GAME}/${id}.webp`;
+const gxFc=(id,g)=>(GXD[g||GAME].by[id]||{}).fc||id,gxF=(id,g)=>id==='sync'?gxB('i','bd',g):gxB('f',gxFc(id,g),g),gxI=(id,g)=>{const D=GXD[g||GAME],it=D.items[id]||{},t=it.tx;return it.fc?gxB('f',it.fc,g):t&&!D.im.i[id]?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${t.includes(' ')?t.split(' ').slice(0,2).map((w,k)=>`<text x="32" y="${k?53:28}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="${w.length>3?15:w.length>2?18:23}" fill="#8A8A8A">${w}</text>`).join(''):`<text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#8A8A8A">${t}</text>`}</svg>`):gxB('i',id,g)},gxIt=(id,g)=>GXD[g||GAME].items[id]||{kr:id,r:1},gxA=id=>GXC[GAME].pk===2?gxA2(id):GXC[GAME].pk===1||(GXC[GAME].pk===3&&gd().by[id].w)?gxB(gd().im.a?'a':'f',id):id==='sync'?gxF(id):`img/${GAME}/${(gd().by[id]||{}).ar||gxFc(id)}.webp`;
 /* pk 2: large art is split per sinner; show the small picture first, swap when the pack arrives */
 function gxA2(id){const D=gd(),a=D.im.a=D.im.a||{};if(a[id])return gxB('a',id);const k=+id.slice(1,3),L=D.ap||(D.ap={}),B='data:image/webp;base64,';if(!L[k])L[k]=fetch(`data/${GAME}/a${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.assign(a,j);const M=new Map(Object.keys(j).map(x=>[B+D.im.f[x],B+j[x]]));$$('.gxp img').forEach(i=>{const t=M.get(i.src);if(t)i.src=t})}).catch(()=>{delete L[k]});return gxF(id)}
 /* no level: a whole game (lv.none) or single units (nolv) */
@@ -4597,20 +4617,20 @@ const gxGv=ag=>gc().hl?((ag.rows.find(x=>x.id===gc().hl)||{}).need||0):ag.gold;
 const gxSub=o=>o.tt?`${gxRk(o)} ${o.tt}`:`${o[gc().f1]||o.cls||o.el||''} · ${gxRk(o)}`;
 const gxSoon=o=>{if(!o.d)return '';const t=new Date(+o.d.slice(0,4),+o.d.slice(4,6)-1,+o.d.slice(6));return t>new Date()?`${t.getMonth()+1}월 ${t.getDate()}일 추가 예정`:''};
 /* state: cur[id] = current values, goal.t = target values. keys: lv + track keys */
-const gxMin=o=>{const r={lv:1};o.T.forEach(t=>r[t.k]=t.min);return r};
+const gxMin=o=>{const r={lv:o.lm||1};o.T.forEach(t=>r[t.k]=t.min);return r};
 /* a saved value above the current cap counts as the cap */
-const gxLim=(o,v)=>{o.T.forEach(t=>{if(v[t.k]>t.max)v[t.k]=t.max});return v};
+const gxLim=(o,v)=>{if(o.lm&&v.lv<o.lm)v.lv=o.lm;o.T.forEach(t=>{if(v[t.k]>t.max)v[t.k]=t.max});return v};
 const gxCur=(o,g)=>{const S=gsOf(g||GAME);return gxLim(o,Object.assign(gxMin(o),S.cur[o.id]||{}))};
 const gxCps=(o,D)=>o.caps||(D||gd()).lv.caps;
 const gxTop=(o,g)=>{const D=GXD[g||GAME],r={lv:o.nolv?1:gxCps(o,D).slice(-1)[0]};o.T.forEach(t=>r[t.k]=t.max);return r};
 const gxGo=(o,g)=>gxLim(o,Object.assign(gxCur(o,g),((gsOf(g||GAME).goals.find(x=>x.id===o.id)||{}).t)||{}));
-const gxDef=o=>{const t=gxTop(o);o.T.forEach(k=>{if(k.cap)t[k.k]=Math.min(9,k.max);if(k.def)t[k.k]=Math.max(k.def,gxCur(o)[k.k]);if(k.k==='b')t.b=gxCur(o).b});return {id:o.id,t}};
+const gxDef=o=>{const t=gxTop(o);o.T.forEach(k=>{if(k.cap)t[k.k]=Math.min(9,k.max);if(k.def)t[k.k]=Math.max(k.def,gxCur(o)[k.k]);if(k.k==='b'||k.st)t[k.k]=gxCur(o)[k.k]});if(o.dl)t.lv=gxCur(o).lv;if(o.lm)t.lv=gxCps(o).find(v=>v>gxCur(o).lv)||t.lv;return {id:o.id,t}};
 /* the promotion a value needs */
 const gxNeedE=(o,k,v,D)=>{D=D||gd();if(k==='lv')return Math.max(0,gxCps(o,D).findIndex(c=>c>=v));const t=o.tk[k];if(!t||k==='e'||v<=t.min)return 0;return t.cap?Math.max(0,t.cap.findIndex(c=>c>=v)):t.need?t.need[v-t.min-1]||0:0};
 /* keep promotion and the other values consistent */
 function gxFit(o,s){if(!o.tk.e)return s;let e=s.e;['lv',...o.T.map(t=>t.k)].forEach(k=>{if(k!=='e')e=Math.max(e,gxNeedE(o,k,s[k]))});s.e=e;return s}
 function gxCap(o,s){if(!o.tk.e)return s;if(!gd().lv.none)s.lv=Math.min(s.lv,gxCps(o)[s.e]);o.T.forEach(t=>{if(t.k!=='e')while(s[t.k]>t.min&&gxNeedE(o,t.k,s[t.k])>s.e)s[t.k]--});return s}
-const gxLv=(a,b,D,o)=>{const r={exp:D.lv.tiers.map(()=>0),gold:0},W=o&&o.lk;for(let l=a;l<b;l++){const c=(W?D.lv.curves[W]:D.lv.curve)[l-1];if(!c)break;r.exp[W&&D.lv.tiers.length>1?1:D.lv.tiers.findIndex(t=>l<t.to)]+=c[0];r.gold+=c[1]}return r};
+const gxLv=(a,b,D,o)=>{const r={exp:D.lv.tiers.map(()=>0),gold:0},W=o&&o.lk;for(let l=a;l<b;l++){const c=(W?D.lv.curves[W]:D.lv.curve)[l-1];if(!c)break;r.exp[D.lv.x2?0:W&&D.lv.tiers.length>1?1:D.lv.tiers.findIndex(t=>l<t.to)]+=c[0];r.gold+=c[1];if(D.lv.x2)r.exp[1]+=c[2]}return r};
 const gxSteps=(o,t,c,g)=>{const L=[];for(let i=c[t.k];i<g[t.k];i++)L.push({i,lab:`${i}→${i+1}`,it:t.s[i-t.min]});return L};
 /* walk every step; pool is used up in order so shared stock is not counted twice */
 function gxPlanAll(id,pool,gm){const g=gm||GAME,D=GXD[g],o=D.by[id],c=gxCur(o,g),t=gxGo(o,g),G=GXC[g].g,out={};o.T.forEach(T=>{out[T.k]=gxSteps(o,T,c,t).map(s=>{const gold=(s.it.find(x=>x[0]===G)||[0,0])[1];
@@ -4620,11 +4640,23 @@ function gxAgg(ids,gm){const g=gm||GAME,D=GXD[g],S=gsOf(g),G=GXC[g].g,need={},ex
     o.T.forEach(T=>gxSteps(o,T,c,t).forEach(s=>s.it.forEach(([i,n])=>{if(i===G)gold+=n;else need[i]=(need[i]||0)+n})));const l=gxLv(c.lv,t.lv,D,o);gold+=l.gold;l.exp.forEach((x,i)=>exp[i]+=x)});
   const rows=Object.keys(need).map(id=>({id,need:need[id],have:S.inv[id]||0,short:Math.max(0,need[id]-(S.inv[id]||0))})).sort((a,b)=>gxIt(b.id,g).r-gxIt(a.id,g).r||b.short-a.short);
   /* readiness: each material counts equally, so cheap bulk items do not hide the rare ones */
-  const pct=rows.length?Math.floor(rows.reduce((a,r)=>a+Math.min(1,r.have/r.need),0)/rows.length*100):S.goals.length?100:0;return {rows,gold,exp,pct}}
+  const xt=exp.reduce((a,x)=>a+x,0),pct=!rows.length&&xt+gold>0?Math.floor((exp.reduce((a,x,i)=>a+(x?Math.min(1,D.lv.tiers[i].it.reduce((q,[k,v])=>q+(S.inv[k]||0)*v,0)/x):0),0)+(gold?Math.min(1,(S.inv[G]||0)/gold):0))/(exp.filter(x=>x>0).length+(gold?1:0))*100):rows.length?Math.floor(rows.reduce((a,r)=>a+Math.min(1,r.have/r.need),0)/rows.length*100):S.goals.length?100:0;return {rows,gold,exp,pct}}
+const gxEx=t=>t.it[0][1]===1?t.lb:t.lb+' EXP';
 const gxXpHave=i=>gd().lv.tiers[i].it.reduce((a,[k,v])=>a+(gs().inv[k]||0)*v,0);
 /* ag: {rows,gold,exp} -> stages and run counts */
-const gxQ=()=>{const m=gc().mx&&gs().mx;return m?gd().Q.filter(q=>!q.a||q.a<=m):gd().Q};
-const gxMx=()=>gc().mx?`<div class="gxmx"><span><b>깬 지역</b><small>여기까지의 스테이지로만 계산합니다</small></span><span class="x">1 ~</span>${numIn(gs().mx||gc().mx,'gxSetMx(this.value)','깬 지역',gc().mx)}</div>`:'';
+/* outpost and simulation room pay every day, side by side; code manual boxes fill whichever element is short */
+const gxDq=()=>{const D=gd(),S=gs(),n=Math.min(gc().mx,S.mx||gc().md),b=S.bo?D.day.bo:[0,0,0],o=D.day.o[n-1].map((x,i)=>Math.floor(x*(1+b[i]/100)));
+  return D.Q=[{s:'op',c:'전초기지 방어',z:`${n}레벨 하루 수입${S.bo?' · 아카데미 보너스 포함':''}`,ap:1,d:{g:o[0],bd:o[1],cd:o[2]}},{s:'sim',c:'시뮬레이션 룸',z:'난이도 5 섹터 C · 하루 1회',ap:1,box:D.day.codes,d:D.day.sim}]};
+function gxDayPlan(ag){const D=gd(),inv=ag.raw?{}:gs().inv,[op,sim]=gxDq(),L=[],no=[],G=gc().g,C=new Set(D.day.codes);let cs=[];
+  const xs=(ag.exp||[]).map((x,i)=>Math.max(0,x-(ag.raw?0:gxXpHave(i)))),gsh=Math.max(0,(ag.gold||0)-(inv[G]||0)),oi={};let od=0,sd=0;const si={};
+  const o1=(k,n)=>{if(n>0){oi[k]=n;od=Math.max(od,Math.ceil(n/op.d[k]))}};o1(G,gsh);xs.forEach((x,i)=>o1(D.lv.tiers[i].it[0][0],x));
+  ag.rows.forEach(r=>{const n=r.short;if(!(n>0))return;if(C.has(r.id)){cs.push(n);si[r.id]=n}else if(sim.d[r.id]){si[r.id]=n;sd=Math.max(sd,Math.ceil(n/sim.d[r.id]))}else no.push({id:r.id,n})});
+  if(cs.length){const e=sim.d[D.day.codes[0]],bx=sim.d.box,hb=inv.box||0;let n=0;while(cs.reduce((a,x)=>a+Math.max(0,Math.ceil(x-e*n-1e-9)),0)>bx*n+hb&&n<1e5)n++;sd=Math.max(sd,n)}
+  const it=o=>Object.entries(o).map(([id,n])=>({id,n}));if(od)L.push({q:op,runs:od,ap:od,items:it(oi)});if(sd)L.push({q:sim,runs:sd,ap:sd,items:it(si)});L.sort((a,b)=>b.runs-a.runs);const day=Math.max(od,sd);return {L,ap:day,day,no,xs,gsh,un:[]}}
+const gxU=g=>(GXC[g||GAME]||{}).day?'일':'회';
+const gxQ=()=>{if(gc().day)return gxDq();const m=gc().mx&&gs().mx;return m?gd().Q.filter(q=>!q.a||q.a<=m):gd().Q};
+const gxMx=()=>gc().day?`<div class="gxmx"><span><b>전초기지 레벨</b><small>${gs().mx?'하루 수입 계산에 씁니다':'기본값입니다. 내 레벨로 바꿔 주세요'}</small></span><button class="chip pr ${gs().bo?'on':''}" onclick="gxBo()" aria-label="전술 아카데미 보너스">아카데미 ${gs().bo?'포함':'제외'}</button>${numIn(gs().mx||gc().md,'gxSetMx(this.value)','전초기지 레벨',gc().mx)}</div>`:gc().mx?`<div class="gxmx"><span><b>깬 지역</b><small>여기까지의 스테이지로만 계산합니다</small></span><span class="x">1 ~</span>${numIn(gs().mx||gc().mx,'gxSetMx(this.value)','깬 지역',gc().mx)}</div>`:'';
+function gxBo(){gs().bo=gs().bo?0:1;save();gxAll();if($('#gxRA'))gxRouteAll($('#gxRA').dataset.one==='1'?1:0)}
 function gxSetMx(v){v=Math.min(gc().mx,Math.max(1,parseInt(v)||1));gs().mx=v;save();gxAll();if($('#gxRA'))gxRouteAll($('#gxRA').dataset.one==='1'?1:0)}
 /* spare lower materials turn into higher ones (3 -> 1); needs only shrink, never grow */
 function gxSyn(ag,D){if(!D.syn)return ag.rows;const nd={},hv={},mk={};ag.rows.forEach(r=>{nd[r.id]=r.need??r.n;hv[r.id]=r.have});const inv=ag.raw?{}:gs().inv,h=i=>(hv[i]??(inv[i]||0))+(mk[i]||0);
@@ -4633,11 +4665,11 @@ function gxSyn(ag,D){if(!D.syn)return ag.rows;const nd={},hv={},mk={};ag.rows.fo
 function gxFam(q,R,inv){const nd={},hv={};R.forEach(r=>{nd[r.id]=r.need??r.n;hv[r.id]=r.have});if(!q.fam.some(i=>nd[i]))return 0;const ok=n=>{let up=0;for(const i of q.fam){const t=(hv[i]??(inv[i]||0))+n*q.d[i]+up,s=t-(nd[i]||0);if(s<-1e-6)return false;up=Math.floor(s/3+1e-9)}return true};
   if(ok(0))return 0;let a=0,b=1;while(!ok(b)&&b<1e5)b*=2;while(b-a>1){const m=(a+b)>>1;ok(m)?b=m:a=m}return b}
 /* average per run of one tier, lower tiers turned into it */
-const gxEff=(q,id)=>{if(!q.fam)return q.d[id];let e=0;for(const i of q.fam){e=e/3+q.d[i];if(i===id)break}return e};
+const gxEff=(q,id)=>{if(q.box&&q.box.includes(id))return q.d[id]+q.d.box;if(!q.fam)return q.d[id];let e=0;for(const i of q.fam){e=e/3+q.d[i];if(i===id)break}return e};
 /* materials with a known place but no drop amount, grouped by place */
 function gxPlaces(no,xs,D){const M=new Map(),put=(id,n)=>{const l=D.loc[id],k=l.c+l.z,e=M.get(k)||{...l,items:[]};e.items.push({id,n});M.set(k,e)};const rest=[];no.forEach(x=>D.loc[x.id]?put(x.id,x.n):rest.push(x));
   xs.forEach((x,i)=>{const [id,v]=D.lv.tiers[i].it[0];if(x>0&&D.loc[id]&&!D.w[id])put(id,Math.ceil(x/v))});const O=['시뮬레이션 연습장','응소의 영역','보스 도전','주간 보스'];return [[...M.values()].sort((a,b)=>O.indexOf(a.c)-O.indexOf(b.c)),rest]}
-function gxPlan(ag){const D={...gd(),Q:gxQ()};if(gs().mx){D.w={};D.Q.forEach(q=>{for(const i in q.d)D.w[i]=Math.min(D.w[i]||1e9,q.ap/q.d[i])})}const G=gc().g,need={},plan=new Map();let ap=0;const no=[];
+function gxPlan(ag){if(gc().day)return gxDayPlan(ag);const D={...gd(),Q:gxQ()};if(gs().mx){D.w={};D.Q.forEach(q=>{for(const i in q.d)D.w[i]=Math.min(D.w[i]||1e9,q.ap/q.d[i])})}const G=gc().g,need={},plan=new Map();let ap=0;const no=[];
   const FQ=D.syn?D.Q.filter(q=>q.fam):[],inF=new Set(),fam=[];FQ.forEach(q=>{const R=ag.rows.filter(r=>q.d[r.id]);if(!R.length)return;R.forEach(r=>inF.add(r.id));const n=gxFam(q,R,ag.raw?{}:gs().inv);if(n)fam.push([q,n])});
   gxSyn(ag,D).forEach(r=>{if(r.short>0&&!inF.has(r.id)){if(D.w[r.id])need[r.id]=r.short;else no.push({id:r.id,n:r.short})}});
   const add=(q,runs,it)=>{const e=plan.get(q.s)||{q,runs:0,items:{}};e.runs+=runs;for(const i in it)e.items[i]=(e.items[i]||0)+it[i];plan.set(q.s,e);ap+=runs*q.ap};
@@ -4647,22 +4679,22 @@ function gxPlan(ag){const D={...gd(),Q:gxQ()};if(gs().mx){D.w={};D.Q.forEach(q=>
   const side=k=>[...plan.values()].reduce((a,e)=>a+((e.q.sd||{})[k]||0)*e.runs,0);
   const xs=(ag.exp||[]).map((x,i)=>x?Math.max(0,x-(ag.raw?0:gxXpHave(i))-(D.syn?D.lv.tiers[i].it.reduce((a,[k,v])=>a+side(k)*v,0):0)):0);xs.forEach((x,i)=>{if(x<=0)return;const T=D.lv.tiers[i],per=q=>T.it.reduce((a,[k,v])=>a+(q.d[k]||0)*v,0);const q=[...D.Q].filter(per).sort((a,b)=>a.ap/per(a)-b.ap/per(b))[0];if(!q)return;const n=Math.ceil(x/per(q)),it={};for(const k in q.d)it[k]=n*q.d[k];add(q,n,it)});
   const gq=D.Q.find(q=>q.d[G]),gsh=Math.max(0,(ag.gold||0)-(ag.raw?0:gs().inv[G]||0)-side(G));if(gq&&gsh>0){const n=Math.ceil(gsh/gq.d[G]);add(gq,n,{[G]:n*gq.d[G]})}
-  const L=[...plan.values()].map(e=>({...e,ap:e.runs*e.q.ap,items:Object.entries(e.items).map(([id,n])=>({id,n:Math.round(n)}))})).sort((a,b)=>b.ap-a.ap);const [un,rest]=D.loc?gxPlaces(no,xs,D):[[],no];return {L,ap,no:rest,xs,gsh,un}}
-const gxUn=e=>`<div class="dg un"><div class="db"><b class="dt">${e.z}</b><small class="ds">${e.c} · 1회 ${e.ap} ${gc().ap}${e.al?` · ${e.al.length>1?'외 '+e.al.length+'곳':e.al[0]}에서도`:''}</small><div class="di">${e.items.map(x=>`<span><img src="${gxI(x.id)}" alt="${gxIt(x.id).kr}">${fmt(x.n)}개</span>`).join('')}</div></div></div>`;
+  const L=[...plan.values()].map(e=>({...e,ap:e.runs*e.q.ap,items:Object.entries(e.items).map(([id,n])=>({id,n:Math.round(n)}))})).sort((a,b)=>b.ap-a.ap);const [un,rest]=D.loc?gxPlaces(gsh>0&&!gq&&D.loc[G]?[...no,{id:G,n:gsh}]:no,xs,D):[[],no];return {L,ap,no:rest,xs,gsh,un}}
+const gxUn=e=>`<div class="dg un"><div class="db"><b class="dt">${e.z}</b><small class="ds">${[e.c,e.ap?`1회 ${e.ap} ${gc().ap}`:'',e.al&&e.al.length?`${e.al.length>1?'외 '+e.al.length+'곳':e.al[0]}에서도 얻음`:''].filter(Boolean).join(' · ')||'여기서 얻습니다'}</small><div class="di">${e.items.map(x=>`<span><img src="${gxI(x.id)}" alt="${gxIt(x.id).kr}">${fmt(x.n)}개</span>`).join('')}</div></div></div>`;
 const gxRT=()=>gc().part?'가야 할 곳':gc().rt||'돌아야 할 던전';
 const gxApT=(q,tot)=>gc().nap?'':`${q.ap} ${gc().ap}${tot!=null?` · 총 ${fmt(tot)}`:''}`;
-const gxCnt=P=>gc().nap?`총 ${fmt(runSum(P))}회`:gc().part?`${P.L.length+P.un.length}곳`:`총 ${fmt(runSum(P))}회 · ${fmt(P.ap)} ${gc().ap}`;
+const gxCnt=P=>gc().nap?`총 ${fmt(runSum(P))}${gxU()}`:gc().part?`${P.L.length+P.un.length}곳`:`총 ${fmt(runSum(P))}회 · ${fmt(P.ap)} ${gc().ap}`;
 const gxNoTxt=P=>P.no.length?`<div class="note">${gc().part||gc().nap?'그 외 재료':'던전에서 안 나오는 재료'}: ${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}`).join(', ')}</div>`:'';
 const gxZ=(q,z)=>(z=z==null?q.z:z)?z+' · ':'';
-const gxRow=e=>dgRow({runs:e.runs,t:e.q.c,sub:gc().nap?e.q.z:`${gxZ(e.q)}${gxApT(e.q,e.ap)}`,open:true,wd:'',items:e.items.map(x=>dgIt(gxI(x.id),fmtL(x.n))).join(''),log:`runLog('${GAME}','${e.q.s}',${e.runs})`});
+const gxRow=e=>dgRow({u:gxU(),runs:e.runs,t:e.q.c,sub:gc().nap?e.q.z:`${gxZ(e.q)}${gxApT(e.q,e.ap)}`,open:true,wd:'',items:e.items.map(x=>dgIt(gxI(x.id),fmtL(x.n))).join(''),log:`runLog('${GAME}','${e.q.s}',${e.runs})`});
 function gxRoute(P,max){if(!P.L.length&&!P.no.length&&!P.un.length)return '<p class="none">부족한 재료가 없습니다.</p>';return `<div class="dgs">${P.L.slice(0,max||99).map(gxRow).join('')}${P.un.slice(0,Math.max(0,(max||99)-P.L.length)).map(gxUn).join('')}</div>`+(max?'':gxNoTxt(P))}
 function gxRouteAll(one){const id=one&&gs().goals[gs().gi].id,P=gxPlan(gxAgg(id?[id]:null));sheet(`<h3>${gxRT()}</h3><div class="hsub">${id?gd().by[id].kr:'목표 전체'} · ${gc().part?gxCnt(P):`${P.L.length}곳 · ${gxCnt(P)}`}</div><div id="gxRA" data-one="${one?1:0}">${gxMx()}</div>${gxRoute(P)}<p class="snote">${gc().note}</p>`)}
-const gxWhere=it=>{const P=gxPlan({rows:it,gold:0,exp:[]});return (P.L.length?whBox(P.L.slice(0,3).map(e=>({t:e.q.c,sub:gc().nap?e.q.z:`${gxZ(e.q,e.q.z.split(' · ')[0])}${gxApT(e.q)}`,runs:e.runs,open:true})),Math.max(0,P.L.length-3)):'')+((P.un.length?`<div class="wh"><span class="wl">가야 할 곳</span>${P.un.slice(0,3).map(e=>`<div class="wr"><b>${e.z}</b><small>${e.c}</small><span>${e.items.map(x=>`<b>${fmt(x.n)}</b>개`).join(' · ')}</span></div>`).join('')}</div>`:'')+(P.no.length?`<div class="wh"><small class="wx">${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}개`).join(', ')}: ${gxIt(P.no[0].id).src||'상점·이벤트에서 얻습니다.'}</small></div>`:''))};
+const gxWhere=it=>{const P=gxPlan({rows:it,gold:0,exp:[]});return (P.L.length?whBox(P.L.slice(0,3).map(e=>({t:e.q.c,sub:gc().nap?e.q.z:`${gxZ(e.q,e.q.z.split(' · ')[0])}${gxApT(e.q)}`,u:gxU(),runs:e.runs,open:true})),Math.max(0,P.L.length-3)):'')+((P.un.length?`<div class="wh"><span class="wl">가야 할 곳</span>${P.un.slice(0,3).map(e=>`<div class="wr"><b>${e.z}</b><small>${e.c||gxIt(e.items[0].id).kr}</small><span>${e.items.map(x=>`<b>${fmt(x.n)}</b>개`).join(' · ')}</span></div>`).join('')}</div>`:'')+(P.no.length?`<div class="wh"><small class="wx">${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}개`).join(', ')}: ${gxIt(P.no[0].id).src||'상점·이벤트에서 얻습니다.'}</small></div>`:''))};
 const gxChip=x=>`<button class="mc pr ${x.short?'no':''}" style="--rc:${RCOL[gxIt(x.id).r]||'#999'}" onclick="gxTip('${x.id}',${x.n},${x.have})" aria-label="${gxIt(x.id).kr}"><span class="ci"><img src="${gxI(x.id)}" alt=""></span><span class="hv"><b>${Math.min(x.have,99999)}</b>/${x.n}</span></button>`;
-function gxTip(id,n,have){const it=gxIt(id),short=Math.max(0,n-have),k=short||1,L=gxQ().filter(q=>q.d[id]).map(q=>{const runs=q.fam?gxFam(q,[{id,need:k,have:0}],{}):Math.ceil(k/q.d[id]);return {q,runs,ap:runs*q.ap,e:q.ap/gxEff(q,id)}}).sort((a,b)=>a.e-b.e).slice(0,8);
-  matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().nap?'횟수':gc().ap,edit:'gxInv()',none:it.src||'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.',rows:L.map(x=>dgRow({runs:x.runs,t:x.q.c,sub:gc().nap?x.q.z:`${gxZ(x.q)}${gxApT(x.q,x.ap)}`,open:true,wd:'',items:`<span>1회 ${x.q.d[id]<10?+gxEff(x.q,id).toFixed(2):fmt(x.q.d[id])}개${x.q.fam&&x.q.fam[0]!==id?' (합성 포함)':''}</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
+function gxTip(id,n,have){const it=gxIt(id),short=Math.max(0,n-have),k=short||1,L=gxQ().filter(q=>q.d[id]).map(q=>{const runs=q.fam?gxFam(q,[{id,need:k,have:0}],{}):Math.ceil(k/gxEff(q,id));return {q,runs,ap:runs*q.ap,e:q.ap/gxEff(q,id)}}).sort((a,b)=>a.e-b.e).slice(0,8);
+  matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().nap?gc().day?'날짜':'횟수':gc().ap,edit:'gxInv()',none:it.src||(gd().loc&&gd().loc[id]?'얻는 곳: '+[gd().loc[id].z,...(gd().loc[id].al||[])].join(', '):'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.'),rows:L.map(x=>dgRow({u:gxU(),runs:x.runs,t:x.q.c,sub:gc().nap?x.q.z:`${gxZ(x.q)}${gxApT(x.q,x.ap)}`,open:true,wd:'',items:`<span>${gc().day?'하루':'1회'} ${gxEff(x.q,id)<100&&gxEff(x.q,id)%1?+gxEff(x.q,id).toFixed(2):fmt(gxEff(x.q,id))}개${x.q.box&&x.q.box.includes(id)?' (선택 상자 포함)':x.q.fam&&x.q.fam[0]!==id?' (합성 포함)':''}</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
 const gxTag=o=>[o.tt,o.w||!o.tt?o.el:'',o.cls,o.sub].filter(Boolean).join(' · ');
-const gxV=(o,s)=>gxNL(o)?(o.tk.e?`${gxEn(o)} ${s.e}`:o.tt?o.T.map(t=>(t.n||t.lb.replace(' Lv','')+' ')+s[t.k]).join(' · '):`스킬 ${o.T.map(t=>s[t.k]).join('/')}`):o.tk.e?`${gc().lvn} ${s.e} · Lv${s.lv}`:`Lv${s.lv}`;
+const gxV=(o,s)=>gxNL(o)?(o.tk.e?`${gxEn(o)} ${s.e}`:o.tt?o.T.map(t=>(t.n||t.lb.replace(' Lv','')+' ')+s[t.k]).join(' · '):`${o.vl||'스킬'} ${o.T.map(t=>s[t.k]).join('/')}`):o.tk.e?`${gc().lvn} ${s.e} · Lv${s.lv}`:`Lv${s.lv}`;
 const gxOpen1=i=>`gs().gi=${i};go('grow')`;
 const gxReady=g=>{if(!GXD[g])return 0;const S=gsOf(g),pool=Object.assign({},S.inv);let n=0;S.goals.forEach(x=>{if(GXD[g].by[x.id])Object.values(gxPlanAll(x.id,pool,g)).forEach(L=>{if(L[0]&&L[0].ok)n++})});return n};
 
@@ -4670,7 +4702,7 @@ const gxSt=s=>s.ok?'바로 가능':s.lock?`${gc().lvn} ${s.lock} 필요`:(n=>n?n
 /* ---- home ---- */
 function gxHome(){if(gxW(gxHome))return;const S=gs(),ag=gxAgg(),P=gxPlan(ag),C=gc();
   $('#ghN').textContent=S.goals.length;countTo($('#ghP'),ag.pct,0);$('#ghT i').style.width=ag.pct+'%';
-  $('#ghS').innerHTML=`${C.part?`<span><em>가야 할 곳</em><b>${P.L.length+P.un.length}<small>곳</small></b></span>`:C.nap?`<span><em>${gxRT()}</em><b>${fmt(runSum(P))}<small>회</small></b></span>`:`<span><em>필요 ${C.ap}</em><b>${P.ap<1e6?fmt(P.ap):fmtL(P.ap)}</b></span>`}<span><em>${C.gn}</em><b>${fmtL(gxGv(ag))}</b></span><span><em>부족 재료</em><b>${ag.rows.filter(r=>r.short).length}<small>종</small></b></span>`;
+  $('#ghS').innerHTML=`${C.part?`<span><em>가야 할 곳</em><b>${P.L.length+P.un.length}<small>곳</small></b></span>`:C.nap?`<span><em>${gxRT()}</em><b>${fmt(runSum(P))}<small>${gxU()}</small></b></span>`:`<span><em>필요 ${C.ap}</em><b>${P.ap<1e6?fmt(P.ap):fmtL(P.ap)}</b></span>`}<span><em>${C.gn}</em><b>${fmtL(gxGv(ag))}</b></span><span><em>부족 재료</em><b>${ag.rows.filter(r=>r.short).length}<small>종</small></b></span>`;
   $('#onb').innerHTML=S.goals.length?'':`<div class="emp2"><b>육성 목표가 없습니다</b><p>${C.empty}</p>${BTN('육성 목표 추가','gxPick()')}</div>`;
   $('#goalAdd').onclick=()=>gxPick();$('#farmAll').onclick=()=>gxRouteAll();$('#goals').innerHTML='';$('#today').innerHTML='';$('#rtOptH').innerHTML='';
   const pool=Object.assign({},S.inv);let RD=0;
@@ -4683,7 +4715,7 @@ function gxHome(){if(gxW(gxHome))return;const S=gs(),ag=gxAgg(),P=gxPlan(ag),C=g
       <span class="ms">${f.s.it.map(y=>`<span class="mi ${y.short?'sh':''}"><span class="mc"><img src="${gxI(y.id)}" alt=""></span><em><b>${y.have}</b>/${y.n}</em></span>`).join('')}${f.s.gold?`<span class="mq">${C.gn} ${fmtL(f.s.gold)}</span>`:''}</span>
       <span class="xo"><span class="xl">${L.slice(0,6).map(x=>`<span><b>${x.t.lb}</b> ${x.s.lab}<em class="${x.s.ok?'ok':''}">${gxSt(x.s)}</em></span>`).join('')}</span><button class="lrp pr" onclick="event.stopPropagation();${gxOpen1(i)}">육성 화면 열기</button></span></span></div>`}).join('')||`<p class="none">아직 목표가 없습니다. 목표 추가로 키울 ${C.un}를 고르세요.</p>`;
   $('#rdyN').innerHTML=RD?`<span class="rdy">바로 가능 ${RD}</span>`:'';
-  $('#farmH').textContent=gxRT();$('#farm').innerHTML=S.goals.length?gxRoute(P,3)+(P.L.length+P.un.length>3?`<button class="rtm pr" onclick="gxRouteAll()">전체 ${P.L.length+P.un.length}곳${C.part?'':` · 총 ${fmt(runSum(P))}회`} 보기</button>`:''):`<p class="none">목표를 추가하면 ${gxRT()}${C.nap?'가':'이'} 나옵니다.</p>`}
+  $('#farmH').textContent=gxRT();$('#farm').innerHTML=S.goals.length?gxRoute(P,3)+(P.L.length+P.un.length>3?`<button class="rtm pr" onclick="gxRouteAll()">전체 ${P.L.length+P.un.length}곳${C.part?'':` · 총 ${fmt(runSum(P))}${gxU()}`} 보기</button>`:''):`<p class="none">목표를 추가하면 ${gxRT()}${C.nap?'가':'이'} 나옵니다.</p>`}
 
 /* ---- list ---- */
 let gxCls='all';
@@ -4700,13 +4732,13 @@ function gxRoster(){if(gxW(gxRoster))return;const D=gd(),own=gs().own,q=flt.q.re
 
 /* ---- detail sheet ---- */
 function gxOpen(id){const D=gd(),o=D.by[id],S=gs(),w=S.own[id],gi=S.goals.findIndex(g=>g.id===id),c=gxCur(o),need={},G=gc().g;let gold=0;const M=gxMin(o),T=gxTop(o);
-  o.T.forEach(t=>gxSteps(o,t,M,T).forEach(s=>s.it.forEach(([i,n])=>i===G?gold+=n:need[i]=(need[i]||0)+n)));const lv=gxLv(1,T.lv,D,o);gold+=lv.gold;const rows=Object.entries(need).sort((a,b)=>gxIt(b[0]).r-gxIt(a[0]).r);
+  o.T.forEach(t=>gxSteps(o,t,M,T).forEach(s=>s.it.forEach(([i,n])=>i===G?gold+=n:need[i]=(need[i]||0)+n)));const lv=gxLv(M.lv,T.lv,D,o);gold+=lv.gold;const rows=Object.entries(need).sort((a,b)=>gxIt(b[0]).r-gxIt(a[0]).r);
   sheet(`<div class="avw akav akp gxp"><img class="aks0" src="${gxA(id)}" alt=""><div class="ai"><img src="${gxA(id)}" alt="${o.kr}"></div></div>
    <div class="sh-top nf"><div><div class="nm">${o.kr}</div><div class="sub">${gxTag(o)} · ${gxRs(o)}${gxSoon(o)?' · '+gxSoon(o):''}</div></div><button class="mini2 pr own2" onclick="gxOwn('${id}')">${w?gxV(o,c)+' ✎':'보유 입력'}</button></div>
    <div class="tabs sm" style="margin-top:12px"><div class="tbw" id="gxT"><span class="tind"></span>${[['i','전체 재료'],['s','단계별 재료']].map((t,i)=>`<button class="tab pr ${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div></div><div id="gxBd"></div>
    <div class="acts">${BTN(gi>=0?'육성 화면 보기':'육성 목표 추가',gi>=0?`closeSheet();${gxOpen1(gi)}`:`gxAdd('${id}')`)}</div>`);
   const body=t=>{$('#gxBd').innerHTML=t==='i'?`<div class="ifo"><div class="ish">최대 육성까지 필요 재료</div><div class="akcr">${rows.map(([i,n])=>`<span class="mi"><span class="mc"><img src="${gxI(i)}" alt=""></span><em>${fmt(n)}</em><small>${gxIt(i).kr}</small></span>`).join('')}</div>
-     ${G?`<div class="srow"><span>${gxIt(G).kr}</span><span class="v">${fmtL(gold)}</span></div>`:''}${D.lv.tiers.map((x,i)=>!lv.exp[i]?'':`<div class="srow"><span>${x.lb} EXP</span><span class="v">${fmtL(lv.exp[i])}</span></div>`).join('')}</div>`
+     ${G?`<div class="srow"><span>${gxIt(G).kr}</span><span class="v">${fmtL(gold)}</span></div>`:''}${D.lv.tiers.map((x,i)=>!lv.exp[i]?'':`<div class="srow"><span>${gxEx(x)}</span><span class="v">${fmtL(lv.exp[i])}</span></div>`).join('')}</div>`
     :o.T.map(t=>`<div class="skc"><div class="skh"><div class="t"><b>${t.lb}</b>${t.n?`<small>${t.n}</small>`:''}</div></div>${t.s.map((s,j)=>`<div class="aksr"><span class="lv">${t.min+j}→${t.min+j+1}</span><div class="mcs sm">${s.map(([i,n])=>i===G?(s.length===1?`<span class="mq">${gc().gn} ${fmtL(n)}</span>`:''):gxChip({id:i,n,have:S.inv[i]||0,short:0})).join('')||'<span class="none">재료 없음</span>'}</div></div>`).join('')}</div>`).join('')};
   bindTabs($('#gxT'),t=>body(t.dataset.t));body('i')}
 function gxAdd(id){const S=gs(),o=gd().by[id];if(S.goals.some(g=>g.id===id)){toast('이미 육성 목표입니다');return}S.goals.push(gxDef(o));S.gi=S.goals.length-1;save();closeSheet();toast(o.kr+' 육성 목표 추가');if(curScr==='grow')gxGrow();else go('grow')}
@@ -4717,7 +4749,7 @@ function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 �
 function gxOwn(id){const o=gd().by[id],S=gs(),c=gxCur(o),T=gxTop(o);let on=!!S.own[id];
   sheet(`<h3>보유 정보 · ${o.kr}</h3><p class="snote" style="margin:-2px 2px 12px">입력하면 육성 화면의 '현재' 단계에도 반영됩니다.${o.tk.e&&!o.rk?` 레벨이나 스킬이 높으면 ${gc().lvn} 값은 자동으로 맞춥니다.`:''}</p>
    <div class="ownt2"><button class="chip pr ${on?'on':''}" id="ownOn">${on?'보유 중':'미보유'}</button></div><div class="qset"><span>빠른 입력</span><button class="pr" data-q="max">전부 최대</button><button class="pr" data-q="min">처음 상태</button></div>
-   <div class="ngrid">${gxNL(o)?'':numRow('lv','레벨',c.lv,1,T.lv)}${o.T.map(t=>numRow(t.k,t.lb,c[t.k],t.min,t.max)).join('')}</div><div class="acts">${BTN('저장',`gxOwnSave('${id}')`)}</div>`);
+   <div class="ngrid">${gxNL(o)?'':numRow('lv','레벨',c.lv,o.lm||1,T.lv)}${o.T.map(t=>numRow(t.k,t.lb,c[t.k],t.min,t.max)).join('')}</div><div class="acts">${BTN('저장',`gxOwnSave('${id}')`)}</div>`);
   const set=v=>{on=v;$('#ownOn').classList.toggle('on',on);$('#ownOn').textContent=on?'보유 중':'미보유'};$('#ownOn').onclick=()=>set(!on);$$('#sheet .nrow input').forEach(i=>i.oninput=()=>set(true));
   $$('#sheet .qset button').forEach(b=>b.onclick=()=>{const v=b.dataset.q==='max'?T:gxMin(o);for(const k in v){const i=$('#n_'+k);if(i)i.value=v[k]}set(true)});
   $$('#sheet .nrow button').forEach(b=>b.onclick=()=>{const i=$('#n_'+b.dataset.k);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d));set(true)})}
@@ -4728,7 +4760,7 @@ function gxLift(id){const S=gs(),g=S.goals.find(x=>x.id===id);if(!g)return;const
 
 /* ---- inventory ---- */
 let gxInvA=false;
-function gxInv(){if(gxW(gxInv))return;const D=gd(),S=gs(),inv=S.inv,ag=gxAgg(),need=gc().g?{[gc().g]:ag.gold}:{};ag.rows.forEach(r=>need[r.id]=r.need);const xp={};D.lv.tiers.forEach((t,i)=>t.it.forEach(([k,v])=>xp[k]=[v,i]));
+function gxInv(){if(gxW(gxInv))return;const D=gd(),S=gs(),inv=S.inv,ag=gxAgg(),need=gc().g?{[gc().g]:ag.gold}:{};ag.rows.forEach(r=>need[r.id]=r.need);const xp={};D.lv.tiers.forEach((t,i)=>t.it.forEach(([k,v])=>{xp[k]=[v,i];if(v===1&&ag.exp[i])need[k]=ag.exp[i]}));
   const cur=[...(gc().g?[gc().g]:[]),...Object.keys(xp).filter(k=>gxInvA||ag.exp[xp[k][1]])],rest=gxInvA?Object.keys(D.items).filter(i=>!cur.includes(i)&&!xp[i]&&(!D.items[i].h||need[i]||inv[i])):ag.rows.map(r=>r.id).sort((x,y)=>(need[y]>(inv[y]||0))-(need[x]>(inv[x]||0)));
   sheet(`<h3>보유 재료 입력</h3><div class="gtab2"><button class="pr ${gxInvA?'':'on'}" onclick="gxInvA=false;gxInv()">목표에 필요한 재료</button><button class="pr ${gxInvA?'on':''}" onclick="gxInvA=true;gxInv()">전체 재료</button></div>
    <div class="search" style="margin:10px 0 4px"><input id="iq" type="search" placeholder="재료 이름 검색" autocomplete="off"></div><div id="invL">${[...cur,...rest].map(id=>{const it=gxIt(id),n=need[id],h=inv[id]||0;return `<div class="irow"><div class="cell" style="--rc:${RCOL[it.r]}"><span class="mk"></span><img src="${gxI(id)}" alt=""><span class="rb"></span></div>
@@ -4760,20 +4792,20 @@ function gxGrow(){if(gxW(gxGrow))return;const D=gd(),S=gs(),C=gc();S.goals=S.goa
      ${op&&st.length>1?`<div class="alls">${st.map(y=>`<div class="sr ${y.ok?'ok':''}"><div class="lv">${y.lab}${y.ok?'<i>✓</i>':''}</div><div class="mcs sm">${y.it.map(gxChip).join('')}</div><div class="q">${y.gold?fmtL(y.gold):''}</div></div>`).join('')}</div>`:''}</div>`};
   const lp=t.lv>c.lv?gxPlan({rows:[],gold:lc.gold,exp:lc.exp}):null;
   const lvC=`<div class="trk ${t.lv>c.lv?'':'done'}" id="trk-lv"><div class="th"><div class="tl">레벨</div><div class="tv"><b>${c.lv}</b><span>→</span><b class="k">${t.lv}</b><small>/${top}</small></div></div><div class="lvin"><label>현재 Lv${numIn(c.lv,"gxSetLv('c',this.value)",'현재 레벨',top)}</label><label>목표 Lv${numIn(t.lv,"gxSetLv('t',this.value)",'목표 레벨',top)}</label></div>
-     <div class="lvq">${(D.lv.quick||gxCps(o,D).filter(v=>v>1)).map(v=>`<button class="pr ${t.lv===v?'on':''}" onclick="gxSetLv('t',${v})">Lv.${v}</button>`).join('')}</div>
-     <div class="lvx">${C.g?`<div><span class="k">${C.gn}</span><b>${fmtL(lc.gold)}</b><small>레벨업 비용</small></div>`:''}${D.lv.tiers.map((x,i)=>lc.exp[i]?`<div><span class="k">${x.lb}</span><b>${fmtL(lc.exp[i])}</b><small>EXP</small></div>`:'').join('')}</div>${lp&&lp.L.length?whBox(lp.L.map(e=>({t:e.q.c,sub:C.nap?e.q.z:`${e.q.z.split(' · ').pop().replace(' 선택','')} · ${e.q.ap} ${C.ap}`,runs:e.runs,open:true})),0):''}</div>`;
+     <div class="lvq">${(D.lv.quick||gxCps(o,D).filter(v=>v>(o.lm||1))).map(v=>`<button class="pr ${t.lv===v?'on':''}" onclick="gxSetLv('t',${v})">Lv.${v}</button>`).join('')}</div>
+     <div class="lvx">${C.g?`<div><span class="k">${C.gn}</span><b>${fmtL(lc.gold)}</b><small>레벨업 비용</small></div>`:''}${D.lv.tiers.map((x,i)=>lc.exp[i]?`<div><span class="k">${x.lb}</span><b>${fmtL(lc.exp[i])}</b><small>EXP</small></div>`:'').join('')}</div>${lp&&lp.L.length?whBox(lp.L.map(e=>({t:e.q.c,u:gxU(),sub:C.nap?e.q.z:`${e.q.z.split(' · ').pop().replace(' 선택','')} · ${e.q.ap} ${C.ap}`,runs:e.runs,open:true})),0):''}</div>`;
   const miss=r.rows.filter(x=>x.short).length;
-  $('#gbody').innerHTML=`<div class="gsum2"><div class="hd"><span>재료 준비</span><b>${r.pct}<small>%</small></b></div><div class="tick lt"><i style="width:${r.pct}%"></i></div><div class="blk"><span><em>남은 단계</em><b>${left}</b></span>${C.part?`<span><em>가야 할 곳</em><b>${P.L.length+P.un.length}<small>곳</small></b></span>`:C.nap?`<span><em>${gxRT()}</em><b>${fmt(runSum(P))}<small>회</small></b></span>`:`<span><em>파밍 ${C.ap}</em><b>${fmt(P.ap)}</b></span>`}<span><em>${C.gn}</em><b>${fmtL(gxGv(r))}</b></span></div></div>
+  $('#gbody').innerHTML=`<div class="gsum2"><div class="hd"><span>재료 준비</span><b>${r.pct}<small>%</small></b></div><div class="tick lt"><i style="width:${r.pct}%"></i></div><div class="blk"><span><em>남은 단계</em><b>${left}</b></span>${C.part?`<span><em>가야 할 곳</em><b>${P.L.length+P.un.length}<small>곳</small></b></span>`:C.nap?`<span><em>${gxRT()}</em><b>${fmt(runSum(P))}<small>${gxU()}</small></b></span>`:`<span><em>파밍 ${C.ap}</em><b>${fmt(P.ap)}</b></span>`}<span><em>${C.gn}</em><b>${fmtL(gxGv(r))}</b></span></div></div>
    ${left?`<div class="rdy ${rdy.length?'':'none'}">${rdy.length?`<div class="rh"><span class="dot"></span>지금 바로 올릴 수 있음 <b>${rdy.length}</b></div><div class="rl">${rdy.map(x=>`<button class="pr" onclick="document.getElementById('trk-${x.k}').scrollIntoView({block:'center',behavior:'smooth'})">${x.lb} <b>${PL[x.k][0].lab}</b></button>`).join('')}</div>`:`<div class="rdn"><span class="dot"></span><span class="t"><b>바로 올릴 단계 없음</b><small>부족 재료 ${miss}종</small></span><button class="lrp pr" onclick="gxInv()">재료 입력</button></div>`}</div>`:''}
    ${P.L.length||P.un.length?`<div class="sec" id="gMatSec"><h2>${gxRT()}</h2><span class="ln"></span><span class="more">${gxCnt(P)}</span></div>${gxMx()}${gxRoute(P,4)}${P.L.length+P.un.length>4||P.no.length?`<button class="rtm pr" onclick="gxRouteAll(1)">전체 ${P.L.length+P.un.length}곳${P.no.length?` · ${C.part||C.nap?'그 외 재료':'던전 외 재료'} ${P.no.length}종`:''} 보기</button>`:''}`:''}
    <div class="sec"><h2>단계별 육성</h2><span class="ln"></span><span class="more">현재 · 목표를 각각 조정</span></div><div id="trks">${o.nt?`<div class="note">${o.nt}</div>`:''}${o.tk.e?card(o.tk.e):''}${gxNL(o)?'':lvC}${o.T.filter(x=>x.k!=='e').map(card).join('')}</div>`;
-  growCost=`<div class="cost"><span>${C.gn} <b>${fmtL(gxGv(r))}</b></span><span>${C.part?'가야 할 곳':C.nap?'경주':C.ap} <b>${C.part?P.L.length+P.un.length+'곳':C.nap?fmt(runSum(P))+'회':fmt(P.ap)}</b></span></div>`;if(curScr==='grow')$('#dockRow').innerHTML=dockHtml('grow')}
+  growCost=`<div class="cost"><span>${C.gn} <b>${fmtL(gxGv(r))}</b></span><span>${C.part?'가야 할 곳':C.nap?C.cw||'경주':C.ap} <b>${C.part?P.L.length+P.un.length+'곳':C.nap?fmt(runSum(P))+gxU():fmt(P.ap)}</b></span></div>`;if(curScr==='grow')$('#dockRow').innerHTML=dockHtml('grow')}
 function gxPut(m,k,v){const S=gs(),g=S.goals[S.gi],o=gd().by[g.id],c=gxCur(o),t=gxGo(o),e0=t.e;
   if(m==='c'){const up=v>c[k];c[k]=v;up||k!=='e'?gxFit(o,c):gxCap(o,c);S.cur[g.id]=c;S.own[g.id]=1;for(const j in c)t[j]=Math.max(t[j],c[j])}
   else{const dn=k==='e'&&v<t.e;t[k]=v;if(dn)gxCap(o,t);else gxFit(o,t);for(const j in c)t[j]=Math.max(t[j],c[j])}
   g.t=t;if(k!=='e'&&t.e>e0)toast(`${gc().lvn} 목표도 ${t.e}까지 맞췄습니다`);save();gxGrow();gxHome()}
 function gxAdj(k,d,m){const g=gs().goals[gs().gi],o=gd().by[g.id],T=o.tk[k],c=gxCur(o),v=m==='c'?c[k]:gxGo(o)[k];gxPut(m,k,Math.min(T.max,Math.max(m==='c'?T.min:c[k],v+d)))}
-function gxSetLv(m,v){const o=gd().by[gs().goals[gs().gi].id],mx=gd().lv.caps.slice(-1)[0];v=Math.min(mx,Math.max(m==='c'?1:gxCur(o).lv,parseInt(v)||1));gxPut(m,'lv',v)}
+function gxSetLv(m,v){const o=gd().by[gs().goals[gs().gi].id],mx=gxTop(o).lv;v=Math.min(mx,Math.max(m==='c'?o.lm||1:gxCur(o).lv,parseInt(v)||1));gxPut(m,'lv',v)}
 function gxStep(k){const S=gs(),g=S.goals[S.gi],o=gd().by[g.id],st=gxPlanAll(g.id,Object.assign({},S.inv))[k][0],G=gc().g;if(!st)return;if(st.lock){toast(`${gc().lvn} ${st.lock}부터 올릴 수 있습니다`);return}
   const lack=st.it.filter(x=>(S.inv[x.id]||0)<x.n).map(x=>gxIt(x.id).kr);if(st.gs1)lack.push(gxIt(G).kr);if(lack.length){toast('부족: '+lack.join(', '));return}
   st.it.forEach(x=>{S.inv[x.id]-=x.n;if(S.inv[x.id]<=0)delete S.inv[x.id]});if(S.inv[G])S.inv[G]=Math.max(0,S.inv[G]-st.gold);const c=gxCur(o);c[k]++;S.cur[g.id]=c;S.own[g.id]=1;save();gxGrow();gxHome();toast(`${o.tk[k].lb} ${st.lab} 완료 · 재료 차감`)}
@@ -4786,7 +4818,7 @@ function gxNews(){if(gxW(gxNews))return;const ld=gc().lead,L=ld?[gd().by[ld]]:[.
 function gxAll(){if(!isGx())return;gxHome();gxRoster();if(curScr==='grow')gxGrow();if(curScr==='news')gxNews()}
 
 /* ---- game switch + banners ---- */
-const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},ww:{img:'img/art/ww-kv.jpg?v=dbf1012c',logo:'img/art/ww-logo.png?v=5aa81ae8',srv:'글로벌 서버',cr:'© KURO GAMES'},uma:{img:'img/art/uma-kv.jpg?v=1c354fbb',logo:'img/art/uma-logo.png?v=28574311',srv:'한국 서버',cr:'© Cygames, Inc.'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'}};
+const GBN={fgo:{img:'img/art/fgo-kv-main.jpg?v=dc58ed29',logo:'img/art/fgo-logo.png?v=e7760cb6',srv:'JP 서버',cr:'© TYPE-MOON / FGO PROJECT'},ak:{img:'img/art/ak-kv.jpg?v=dcabb79d',logo:'',srv:'중국 서버',cr:'© Hypergryph',name:'ARKNIGHTS'},ef:{img:'img/art/ef-kv.jpg?v=e9a34550',logo:'img/art/ef-logo.svg?v=d0b02b56',srv:'한국·글로벌 서버',cr:'© GRYPHLINE'},tc:{img:'img/art/tc-kv.jpg?v=ee18de30',logo:'img/art/tc-logo.webp?v=7ff167ec',srv:'한국 서버',cr:'© EPIDGames'},ww:{img:'img/art/ww-kv.jpg?v=dbf1012c',logo:'img/art/ww-logo.png?v=5aa81ae8',srv:'글로벌 서버',cr:'© KURO GAMES'},uma:{img:'img/art/uma-kv.jpg?v=1c354fbb',logo:'img/art/uma-logo.png?v=28574311',srv:'한국 서버',cr:'© Cygames, Inc.'},lb:{img:'img/art/lb-kv.jpg?v=65b0791d',logo:'img/art/lb-logo.webp?v=98315452',srv:'글로벌 단일 서버',cr:'© ProjectMoon'},nk:{img:'img/art/nk-kv.jpg?v=8150ca66',logo:'img/art/nk-logo.png?v=eb1d62b9',srv:'한국 서버',cr:'© SHIFT UP CORP.'},holo:{img:'img/art/holo-kv.jpg?v=81564264',logo:'img/art/holo-logo.png?v=36f7bb15',srv:'한국어판',cr:'© COVER / QualiArts'}};
 function gStat(id){if(id==='fgo'){const ag=aggregate();const nd=ag.rows.reduce((a,r)=>a+r.need,0),hv=ag.rows.reduce((a,r)=>a+Math.min(r.have,r.need),0);return {n:goals.length,p:nd?Math.floor(hv/nd*100):(goals.length?100:0)}}
   if(isGx(id))return {n:gsOf(id).goals.length,p:GXD[id]?gxAgg(null,id).pct:0};
   if(id==='ak'&&AKD){const a=akAgg();return {n:AKS().goals.length,p:a.pct}}return {n:AKS().goals.length,p:0}}
@@ -4803,7 +4835,7 @@ function akReady(){if(!AKD)return 0;const S=AKS(),pool=Object.assign({},S.inv);l
 function openGame(id){if(id==='fgo'&&!D){ready.then(()=>openGame(id));return}$('#s-home').dataset.crumb=(GAMES.find(g=>g[0]===id)||[])[1]||'홈';if(id!==GAME)setGame(id);if(curScr==='home'){renderHome();return}go('home')}
 /* the last game as one card (Scope post layout), the others as short rows (news list layout) */
 /* key art placed by its faces: [ratio w/h, face x, face y, zoom in a tall box, zoom in a wide box] */
-const ARTF={uma:[1700/982,.42,.5,1.12,1.1],ww:[924/710,.45,.42,1.15,1.1],fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
+const ARTF={nk:[750/1348,.5,.2,1.02,1.02],holo:[1920/1080,.33,.47,1.25,1.2],uma:[1700/982,.42,.5,1.12,1.1],ww:[924/710,.45,.42,1.15,1.1],fgo:[1400/834,.49,.5,1.3,1.35],ak:[2.5783,.5,.42,1.12,1.02],ef:[0.7722,.62,.31,1.04,1.12],tc:[2.1898,.6,.44,1.06,1.35],lb:[800/620,.505,.385,1.45,1.35]};
 function artFit(im,id,ty,h0){let a=ARTF[id];const b=im&&im.parentElement;if(!a||!b||!b.clientWidth)return;if(im.complete&&im.naturalWidth)a=[im.naturalWidth/im.naturalHeight,...a.slice(1)];else im.addEventListener('load',()=>artFit(im,id,ty,h0),{once:true});const W=b.clientWidth,H=h0||b.clientHeight;
   const w=Math.max(W,H*a[0])*(W/H>1.5?a[4]:a[3]),h=w/a[0],c=(v,m)=>Math.min(0,Math.max(m,v));
   im.style.cssText=`position:absolute;right:auto;bottom:auto;max-width:none;object-fit:fill;width:${w.toFixed(1)}px!important;height:${h.toFixed(1)}px!important;left:${c(W/2-w*a[1],W-w).toFixed(1)}px;top:${c(H*ty-h*a[2],H-h).toFixed(1)}px`}
@@ -4818,24 +4850,24 @@ const hubRd=id=>id==='fgo'?fgoReady():id==='ak'?akReady():gxReady(id);
 function hubFarm(){const id=GAME;try{
   if(id==='fgo'){if(!goals.length)return null;const L=byOpen((allPlan()||{L:[]}).L,e=>qOpen(e.q));return L.length?{P:L,all:'routeAll()'}:null}
   if(id==='ak'){if(!AKD||!AKS().goals.length)return null;const ag=akAgg(),p=akPlan(ag.rows,ag);return p&&p.L.length?{P:byOpen(p.L,e=>akOp(e.q)),all:'akRouteAll()'}:null}
-  if(!GXD[id]||!gsOf(id).goals.length)return null;const p=gxPlan(gxAgg());return gc().part?(p.L.length+p.un.length?{P:p.L,un:p.un,all:'gxRouteAll()'}:null):p.L.length?{P:p.L,all:'gxRouteAll()'}:null}catch(e){return null}}
+  if(!GXD[id]||!gsOf(id).goals.length)return null;const p=gxPlan(gxAgg());return gc().part?(p.L.length+p.un.length?{P:p.L,un:p.un,all:'gxRouteAll()'}:null):p.L.length?{P:p.L,day:p.day,all:'gxRouteAll()'}:null}catch(e){return null}}
 const hubImg=f=>`<img ${f.ak?`data-akf="${f.ak}"`:''} src="${f.src}" alt="${f.kr}">`;
 function renderHub(){iconFill();
   const ready=GAMES.filter(g=>g[4]);
   ready.forEach(g=>{if(isGx(g[0])&&!GXD[g[0]]&&gsOf(g[0]).goals.length)gxLoad(g[0]).then(()=>{if(curScr==='hub')renderHub()}).catch(()=>{})});
   if(!AKD&&ready.some(g=>g[0]==='ak'))akLoad().then(()=>{if(curScr==='hub')renderHub()});
   if(!QS)qsLoad().then(()=>{if(curScr==='hub')renderHub()});
-  const g=ready.find(x=>x[0]===GAME)||ready[0],id=g[0],b=GBN[id],st=gStat(id),fc=hubFaces(id),rd=hubRd(id),fm=hubFarm(),tot=!fm?0:fm.un?fm.P.length+fm.un.length:fm.P.reduce((a,e)=>a+e.runs,0),part=!!(fm&&fm.un);
+  const g=ready.find(x=>x[0]===GAME)||ready[0],id=g[0],b=GBN[id],st=gStat(id),fc=hubFaces(id),rd=hubRd(id),fm=hubFarm(),tot=!fm?0:fm.day!=null?fm.day:fm.un?fm.P.length+fm.un.length:fm.P.reduce((a,e)=>a+e.runs,0),part=!!(fm&&fm.un);
   const e0=fm&&!part&&fm.P[0],nm=e0&&(id==='fgo'?qTitle(e0.q)[0]:e0.q.c);
   $('#hubC').innerHTML=`<div class="kw-h" style="--gk:${g[2]}">
     <button class="kw-a" onclick="openGame('${id}')" aria-label="${g[1]} 열기"><img src="${b.img}" alt="" data-art="${id}" data-ty=".34"></button>
     <div class="kw-t">${b.logo?`<img class="lg" src="${b.logo}" alt="">`:''}<h1>${g[1]}</h1><p>${b.srv} · 목표 ${st.n}명<span class="kw-c">${b.cr}</span></p></div>
-    ${st.n?`<div class="kw-n"><div><small>${tot?part?'가야 할 곳':(GXC[id]||{}).rt||'돌아야 할 던전':'재료 준비'}</small><b>${tot?`<span id="kwN">${fmt(tot)}</span><i>${part?'곳':'회'}</i>`:`${st.p}<i>%</i>`}</b></div><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>
+    ${st.n?`<div class="kw-n"><div><small>${tot?part?'가야 할 곳':(GXC[id]||{}).rt||'돌아야 할 던전':'재료 준비'}</small><b>${tot?`<span id="kwN">${fmt(tot)}</span><i>${part?'곳':gxU(id)}</i>`:`${st.p}<i>%</i>`}</b></div><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>
     <div class="kw-p"><span class="br"><i style="width:${st.p}%"></i></span><em>재료 준비 ${st.p}%</em></div>
     <div class="kw-g">${fc.map(f=>`<button class="pr" onclick="${f.fn}" aria-label="${f.kr} 육성">${hubImg(f)}<span>${f.kr}</span></button>`).join('')}</div>
     ${rd?`<button class="kw-r pr" onclick="openGame('${id}')"><span class="n">${rd}</span><span class="x"><b>바로 올릴 수 있는 단계</b><small>재료가 모두 있습니다</small></span><i class="hch"></i></button>`:''}
     ${part?`<button class="kw-r pr" onclick="${fm.all}"><span class="n">${fmt(tot)}<small>곳</small></span><span class="x"><b>${(fm.un[0]||{z:fm.P[0].q.z}).z}</b><small>외 ${tot-1}곳 · 모을 재료 보기</small></span><i class="hch"></i></button>`:''}
-    ${e0?`<button class="kw-r pr" onclick="${fm.all}"><span class="n">${fmt(e0.runs)}<small>회</small></span><span class="x"><b>${nm}</b><small>${(GXC[id]||{}).nap?'먼저 우승할 경주':'먼저 돌 던전'} · 전체 ${fm.P.length}곳</small></span><i class="hch"></i></button>`:''}`
+    ${e0?`<button class="kw-r pr" onclick="${fm.all}"><span class="n">${fmt(e0.runs)}<small>${gxU(id)}</small></span><span class="x"><b>${nm}</b><small>${(GXC[id]||{}).fw||((GXC[id]||{}).nap?'먼저 우승할 경주':'먼저 돌 던전')} · 전체 ${fm.P.length}곳</small></span><i class="hch"></i></button>`:''}`
      :`<div class="kw-n"><p>목표가 없습니다.<br>열어서 캐릭터를 고르세요.</p><button class="kw-o pr" onclick="openGame('${id}')">열기</button></div>`}</div>`;
   $('#hubL').innerHTML=ready.filter(x=>x[0]!==id).map((x,k)=>{const i=x[0],b=GBN[i],t=gStat(i),r=hubRd(i);
     return `<button class="kw-m m${k%4} pr" onclick="openGame('${i}')" style="--gk:${x[2]}"><img src="${b.img}" alt="" data-art="${i}" data-ty=".4"><span class="tx"><b>${x[1]}</b><small>${t.n?`목표 ${t.n}명${r?` · 바로 가능 ${r}`:''}`:'목표 없음'}</small></span>${t.n?`<span class="pc">${t.p}<i>%</i></span>`:''}</button>`}).join('');
