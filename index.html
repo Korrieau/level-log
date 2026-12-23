@@ -2697,6 +2697,35 @@ button,a,input,label{touch-action:manipulation}
 #app.g_uma .aks span{flex:none!important}
 #app.g_uma .aks em{display:block!important;flex:1 1 0!important;width:auto!important;margin-left:4px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;-webkit-line-clamp:unset!important}
 #app.g_uma .gxcl{background:rgba(255,255,255,.92)!important}
+
+/* ==== ease of use ==== */
+.gsw{display:flex;align-items:center;gap:8px;min-width:0;max-width:148px;height:32px;padding:0 13px;border-radius:52px;background:rgba(255,255,255,.2);border:.78px solid rgba(255,255,255,.5);color:#fff;position:relative;flex:none}
+.gsw[hidden]{display:none}.gsw b{font:500 13px var(--kr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsw i{flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.gsw::after,.mini2::after,.lnk::after{content:"";position:absolute;inset:-8px -4px}
+.mini2,.lnk{position:relative}
+#app .stabs button{position:relative}#app .stabs button::after{content:"";position:absolute;inset:0 -14px}
+.chips .chip,.rhead .chip{height:36px;border-radius:52px;padding-left:15px;padding-right:15px}
+.rhead .lab{display:inline-flex;align-items:center;min-height:36px;cursor:pointer}.rhead .lab::after{content:"";flex:none;width:5px;height:5px;margin:-3px 0 0 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.sheet:has(>h3){padding-top:0}.sheet:has(>.acts:last-child){padding-bottom:0}
+.sheet>h3:first-of-type{position:sticky;top:0;z-index:5;margin:0 -16px;padding:16px 64px 12px 28px;background:var(--sheet)}
+.sheet>h3:first-of-type::before{left:16px;top:18px}
+.sheet .shx{z-index:7}
+.sheet>h3~.search{position:sticky;top:56px;z-index:4;box-shadow:0 0 0 6px var(--sheet)}
+.sheet>.acts:last-child{position:sticky;bottom:0;z-index:5;margin:12px -16px 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid var(--line2)}
+.snack{padding-left:20px}.snack span{flex:1;min-width:0;line-height:1.35}.snack button{flex:none;border-radius:52px!important;color:var(--onkey)!important}
+.scd:not(.on) .ph>.ck{display:none}
+.gmk{position:absolute;right:6px;top:6px;height:19px;padding:0 7px;border-radius:52px;background:var(--key);color:var(--onkey);font:700 10.5px/19px var(--kr);z-index:2}
+#app.g_fgo .gmk{top:auto;bottom:6px}
+.nog .big,.nog .lb,.nog .tick,.nog .stores,#s-home.nog>.sec,#s-home.nog #nexts,#s-home.nog #farm,#s-home.nog #rtOptH{display:none!important}
+.nog #gchips{display:none}
+.stq{padding:20px 0 8px}.stq h3{font:900 24px/1.25 var(--kr);color:var(--ink)}.stq p{margin:6px 0 18px;font:400 13.5px/1.6 var(--kr);color:var(--ink2)}.stq .btn{margin-top:16px;width:100%}
+.obh{position:relative}.obh b{padding-right:60px}
+.nog .ghero .gsv{display:none}.nog .ghero .in>.btn{margin-top:16px}
+.acts .btn2{border-radius:52px!important}.obx{position:absolute;right:-6px;top:-6px;height:36px;padding:0 8px;font:500 12.5px var(--kr);color:var(--ink3)}
+.gsg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.gsg .gsc{height:118px}.gsg .gsc .tx b{font-size:16px}.gsg .gsc .tx small{margin-top:4px}
+.gsg .gsc.on{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--gk)}
+.stp button,.sp2 button,.nrow button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -2705,6 +2734,7 @@ button,a,input,label{touch-action:manipulation}
 
   <header class="top" id="top">
     <div class="crumb"><button class="hme pr" onclick="go('hub')" aria-label="홈으로"><img src="img/icon/jeanne.webp" alt=""></button><span class="lg">LEVEL LOG</span><span class="path" id="crumb">홈</span></div>
+    <button class="gsw pr" id="gsw" onclick="gameSheet()" aria-label="게임 바꾸기"><b></b><i></i></button>
     <button class="apg pr" id="apg" onclick="editAp()" aria-label="AP 입력"><div class="v"><i>AP</i><b id="apV">—</b><small id="apM">/—</small></div><div class="g"><i id="apG" style="width:0"></i></div><div class="t" id="apT">눌러서 AP 입력</div></button>
     <button class="circ pr" aria-label="설정" id="setBtn" onclick="openSettings()"></button>
     <button class="hb" id="hb" aria-label="메뉴" onclick="menuOpen()"></button>
@@ -2720,7 +2750,7 @@ button,a,input,label{touch-action:manipulation}
     </section>
     <section class="scr" id="s-home" data-crumb="FGO JP">
       <div class="ghero" data-st style="--i:1">
-        <img class="bg" src="img/art/fgo-kv-main.jpg?v=dc58ed29" alt=""><div class="credit">© TYPE-MOON / FGO PROJECT</div><button class="gbk pr" onclick="go('hub')">‹ 게임</button>
+        <img class="bg" src="img/art/fgo-kv-main.jpg?v=dc58ed29" alt=""><div class="credit">© TYPE-MOON / FGO PROJECT</div>
         <div class="in"><img class="logo" src="img/art/fgo-logo.png?v=e7760cb6" alt="Fate/Grand Order"><div class="akname"></div><div class="gsv">JP 서버 · 육성 목표 <b id="ghN">0</b>명</div>
           <div class="big"><span id="ghP">0</span><small>%</small></div><div class="lb">전체 목표 재료 준비율</div>
           <div class="tick" id="ghT"><i></i></div>
@@ -2807,7 +2837,7 @@ button,a,input,label{touch-action:manipulation}
   <div class="veil" id="veil" onclick="closeSheet()"></div>
   <div class="sheet" id="sheet"></div>
   <div class="toast" id="toast"></div>
-  <div class="snack" id="snack"><span></span><button class="pr" onclick="undoStep()">되돌리기</button></div>
+  <div class="snack" id="snack"><span></span><button class="pr">되돌리기</button></div>
 
   <div class="menu" id="menu">
     <div class="mt"><img class="hme" src="img/icon/jeanne.webp" alt=""><span class="lg">LEVEL LOG</span><button class="x" aria-label="닫기" onclick="menuClose()"></button></div>
@@ -2930,7 +2960,7 @@ function setGame(id){
   $('#q').placeholder=gx?`${gx.un} 이름 검색 (예: ${gx.ex})`:ak?'오퍼레이터 이름 검색 (예: 아미야, 실버애쉬)':'서번트 이름 검색 (예: 알트리아, 멀린)';$('#q').value='';flt.q='';shown=60;
   if(!FOOT0)FOOT0=$('#footT').innerHTML;$('#footT').innerHTML=gx?gx.foot:ak?'DATA ArknightsGameData CN · 펭귄 통계<span class="sp"></span>보유 수량은 직접 입력한 값 · 용문폐·이성·재료는 게임 데이터로 계산':FOOT0;
   if(!ak){flt.cls='all';fgoChips()}
-  const after=()=>{if(GAME!==id)return;renderHome();renderRoster();if(curScr==='grow')renderGrow();renderNews();if(curScr==='hub')renderHub();if(curScr==='party'&&ak){go('home');return}if(curScr)$('#dockRow').innerHTML=dockHtml(curScr);const c=$('#crumb');if(c&&curScr)c.innerHTML=$('#s-'+curScr).dataset.crumb;$('#s-home').scrollTop=0};
+  const after=()=>{if(GAME!==id)return;renderHome();renderRoster();if(curScr==='grow')renderGrow();renderNews();if(curScr==='hub')renderHub();if(curScr==='party'&&ak){go('home');return}if(curScr)$('#dockRow').innerHTML=dockHtml(curScr);const c=$('#crumb');if(c&&curScr)c.innerHTML=$('#s-'+curScr).dataset.crumb;$('#s-home').scrollTop=0;$('#s-svt').scrollTop=0;scM={};if(curScr)placeNav(curScr)};
   if(gx)gxLoad(id).then(after).catch(()=>toast('데이터를 불러오지 못했습니다'));else if(ak)akLoad().then(after);else after();
 }
 let FOOT0='';
@@ -3301,11 +3331,12 @@ function aggregate(){
 const goalDesc=g=>{const p=[];if(g.t.a>g.c.a)p.push(`재림 <b>${g.c.a}</b>→<b>${g.t.a}</b>`);if(g.t.s.some((v,i)=>v>g.c.s[i]))p.push(`스킬 <b>${g.c.s.join('/')}</b> → <b>${g.t.s.join('/')}</b>`);if(g.t.p.some((v,i)=>v>g.c.p[i]))p.push(`어펜드 <b>${g.t.p.filter((v,i)=>v>g.c.p[i]).length}</b>개`);return p.join(' · ')||'목표 달성'};
 function addGoal(no){
   if(goals.some(g=>g.no===no)){toast('이미 육성 목표입니다');return}
-  const o=OWN[no],s=BY[no],ma=maxAsc(no);
-  const c={a:o?(o[4]??(o[0]>=s.lv?ma:0)):0,s:o?o.slice(1,4):[1,1,1],p:o&&o.length>=10?o.slice(5,10):[0,0,0,0,0]};
-  goals.push({no,c,t:{a:ma,s:[10,10,10],p:[0,0,0,0,0]}});saveGoals();gi=goals.length-1;closeSheet();renderHome();
+  const s=BY[no];goals.push(mkGoal(no));saveGoals();gi=goals.length-1;closeSheet();renderHome();
   toast(`${s.kr}을(를) 육성 목표에 추가했습니다`);setTimeout(()=>go('grow'),200);
 }
+function mkGoal(no){const o=OWN[no],s=BY[no],ma=maxAsc(no);
+  const c={a:o?(o[4]??(o[0]>=s.lv?ma:0)):0,s:o?o.slice(1,4):[1,1,1],p:o&&o.length>=10?o.slice(5,10):[0,0,0,0,0]};
+  return {no,c,t:{a:ma,s:[10,10,10],p:[0,0,0,0,0]}}}
 function delGoal(){const g=goals[gi];if(!g)return;goals.splice(gi,1);gi=Math.max(0,gi-1);saveGoals();renderHome();renderGrow();toast(`${BY[g.no].kr} 목표를 해제했습니다`)}
 const BGC=b=>b==='gold'?'214,196,150':b==='silver'?'170,176,184':'150,120,96';
 const spot=f=>f.spot&&f.spot!=='-'&&!/[ぁ-んァ-ン一-龥]/.test(f.spot)?f.spot:f.war;
@@ -3454,10 +3485,10 @@ function moreFill(box,L,html,none,after,n=60){if(moreIO){moreIO.disconnect();mor
     if(at>=L.length){moreIO.disconnect();moreIO=null;end.remove()}else{moreIO.unobserve(end);moreIO.observe(end)}},{rootMargin:'900px 0px'});moreIO.observe(end)}
 function pickSvt(title,cb,mark){
   sheet(`<h3>${title} <small id="pkN" class="pkn"></small></h3><div class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#838383" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="#838383" stroke-width="1.5"/></svg><input id="pq" type="search" placeholder="서번트 이름 검색" autocomplete="off"></div>
-   <div class="gtab2" id="pqT"><button class="pr on" data-f="all">전체</button><button class="pr" data-f="own">보유</button></div><div class="scg" id="plist"></div>`);
+   <div class="gtab2" id="pqT"><button class="pr on" data-f="all">전체</button><button class="pr" data-f="own">보유</button></div><div class="scg" id="plist"></div>${cb===addGoal?pkFoot():''}`);
   let f='all';window._pk=cb;
   const draw=()=>{const q=norm($('#pq').value);const l=SV.filter(s=>(!q||skey(s).includes(q))&&(f==='all'||OWN[s.no])).sort((a,b)=>(!!OWN[b.no]-!!OWN[a.no])||b.r-a.r);
-    moreFill($('#plist'),l,s=>{const m=mark&&mark(s.no);return SC(s,{on:m,dis:m,click:m?'':`_pk(${s.no})`})},'<div class="empty">검색 결과가 없습니다</div>')};
+    moreFill($('#plist'),l,s=>{const m=mark&&mark(s.no);return cb===addGoal?`<div class="scd pr ${OWN[s.no]?'':'no'} ${m?'on':''}" onclick="pkTog(this,${s.no})"><div class="ph"><img src="${F(s)}" alt=""><i class="ck"></i></div><div class="bd"><b>${s.kr}</b><small>${s.cls} · ★${s.r}</small></div></div>`:SC(s,{on:m,dis:m,click:m?'':`_pk(${s.no})`})},'<div class="empty">검색 결과가 없습니다</div>')};
   $$('#pqT button').forEach(b=>b.onclick=()=>{f=b.dataset.f;$$('#pqT button').forEach(x=>x.classList.toggle('on',x===b));draw()});
   $('#pq').oninput=draw;draw();
 }
@@ -4198,18 +4229,19 @@ const ORDER=['hub','home','svt','grow','party','news'];
 let curScr=null,busy=false;
 const MENU=[['hub','홈','HOME'],['home','게임 홈','GAME'],['svt','서번트','SERVANT'],['grow','육성','GROWTH'],['grand','관위','GRAND'],['party','파티','PARTY'],['news','소식','NEWS']];
 const MDL=[0,.05,.1,.167,.25,.35];
-function placeNav(k){const sb=$(`#stabs button[data-go="${k==='home'?'hub':k}"]`);$$('#stabs button').forEach(x=>x.classList.toggle('on',x===sb));if(sb){const n=$('#sind');n.style.width=sb.offsetWidth+'px';n.style.transform=`translateX(${sb.offsetLeft}px)`}$$('#mlist .item').forEach(x=>x.classList.toggle('active',x.dataset.go===k&&!(k==='grow'&&gTab==='grand')||(x.dataset.go==='grand'&&k==='grow'&&gTab==='grand')))}
+let scM={};
+function placeNav(k){gswSet(k);const sb=$(`#stabs button[data-go="${k==='home'?'hub':k}"]`);$$('#stabs button').forEach(x=>x.classList.toggle('on',x===sb));if(sb){const n=$('#sind');n.style.width=sb.offsetWidth+'px';n.style.transform=`translateX(${sb.offsetLeft}px)`}$$('#mlist .item').forEach(x=>x.classList.toggle('active',x.dataset.go===k&&!(k==='grow'&&gTab==='grand')||(x.dataset.go==='grand'&&k==='grow'&&gTab==='grand')))}
 function menuBuild(){
   $('#mlist').innerHTML=MENU.map((m,i)=>`<button class="item" data-go="${m[0]}" style="--d:${MDL[i]}s"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('');
   $$('#mlist .item').forEach(b=>b.onclick=()=>{const k=b.dataset.go;menuClose();if(k==='grand'){gTab='grand';if(curScr==='grow'){renderGrow();placeNav('grow')}else go('grow')}else{if(k==='grow')gTab='grow';go(k)}});
-  $('#msubs').innerHTML=`<button onclick="menuClose();invEdit()">재료 입력</button><button onclick="menuClose();pickGoal()">목표 추가</button><button class="fgo-only" onclick="menuClose();ceOwnEdit()">보유 예장</button><button class="o" onclick="menuClose();openSettings()">설정 · 저장</button><button class="o" onclick="setTheme(THEME==='light'?'dark':'light',1)">${THEME==='light'?'다크 모드':'라이트 모드'}</button>`;
+  $('.menu .cp').textContent=`${GBN[GAME].cr} · DESIGN REF anantagame.com`;$('#msubs').innerHTML=`<button onclick="menuClose();gameSheet()">게임 바꾸기</button><button onclick="menuClose();invEdit()">재료 입력</button><button onclick="menuClose();pickGoal()">목표 추가</button><button class="fgo-only" onclick="menuClose();ceOwnEdit()">보유 예장</button><button class="o" onclick="menuClose();openSettings()">설정 · 저장</button><button class="o" onclick="setTheme(THEME==='light'?'dark':'light',1)">${THEME==='light'?'다크 모드':'라이트 모드'}</button>`;
 }
 $$('#stabs button').forEach(b=>b.onclick=()=>{if(b.dataset.go==='grow')gTab='grow';go(b.dataset.go)});
 function menuOpen(){menuBuild();placeNav(curScr);const m=$('#menu');m.classList.remove('on');void m.offsetWidth;m.classList.add('on')}
 function menuClose(){$('#menu').classList.remove('on')}
 function enter(k,dir){
   const s=$('#s-'+k);s.style.setProperty('--dx-in',(dir*16)+'px');
-  s.classList.add('on','enter');s.scrollTop=0;s.classList.remove('in');void s.offsetWidth;s.classList.add('in');
+  s.classList.add('on','enter');s.scrollTop=k==='svt'&&scM.g===GAME&&!flt.q&&scM.svt||0;s.classList.remove('in');void s.offsetWidth;s.classList.add('in');
   setTimeout(()=>s.classList.remove('enter'),320);
   const c=$('#crumb');c.innerHTML=s.dataset.crumb;c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');
   s.querySelectorAll('[data-count]').forEach(e=>{e.innerHTML=(+e.dataset.fmt?fmt(+e.dataset.count):e.dataset.count)});
@@ -4222,7 +4254,7 @@ function enter(k,dir){
   const row=$('#dockRow');row.innerHTML=dockHtml(k);row.animate([{opacity:0},{opacity:1}],{duration:220});
 }
 function go(k){if(!D){ready.then(()=>D&&go(k));return} // tapped before the data arrived
-  if(k===curScr||busy)return;busy=true;closeSheet();placeNav(k);
+  if(k===curScr&&!busy){const e=$('#s-'+k);if(e)e.scrollTo({top:0,behavior:'smooth'});return}if(busy)return;busy=true;closeSheet();placeNav(k);if(curScr){scM.g===GAME||(scM={g:GAME});scM[curScr]=$('#s-'+curScr).scrollTop}
   const dir=curScr?Math.sign(ORDER.indexOf(k)-ORDER.indexOf(curScr)):1;
   const old=curScr&&$('#s-'+curScr);
   if(old){old.style.setProperty('--dx-out',(-dir*14)+'px');old.classList.add('leave');old.classList.remove('on','in')}
@@ -4454,8 +4486,8 @@ function akRoster(){if(!AKD){akLoad().then(akRoster);return}
   $$('#clsChips .chip').forEach(b=>b.onclick=()=>{akFlt.cls=b.dataset.c;shown=60;akRoster()});
   const own=AKS().own,q=flt.q.replace(/\s/g,'');
   let L=AKD.ops.filter(o=>(akFlt.cls==='all'||o.cls===akFlt.cls)&&(!q||o.kr.replace(/\s/g,'').includes(q)||o.cn.includes(q)||o.id.split('_')[2].includes(q.toLowerCase()))&&(!flt.own||own[o.id]));
-  L.sort((a,b)=>(!!own[b.id]-!!own[a.id])||b.r-a.r||b.no-a.no);
-  $('#rcnt').textContent=L.length;$('#rlab').textContent=(Object.keys(own).length?'보유 먼저 · ':'')+'레어도순';
+  L.sort(rCmp((a,b)=>(!!own[b.id]-!!own[a.id])||b.r-a.r||b.no-a.no));
+  $('#rcnt').textContent=L.length;$('#rlab').textContent=(Object.keys(own).length?'보유 먼저 · ':'')+RS[GAME==='ak'&&rSort===1?0:rSort];
   const vis=L.slice(0,shown);
   $('#roster').innerHTML=vis.map(o=>{const w=own[o.id];return `<button class="sv pr ${w?'':'no'}" style="--rc:${RCOL[o.r]}" data-ak="${o.id}">
    <span class="ph"><img data-akf="${o.id}" src="${AKF(o)}" alt="${o.kr}" loading="lazy"><span class="cl akcl"><img src="${akU('c',o.cls)}" alt="${o.cls}"></span><span class="lv">${w?`<img class="ake" src="${akU('e',w[0])}" alt="정예화 ${w[0]}"><small>Lv.</small>${w[1]}`:'미보유'}</span></span>
@@ -4491,9 +4523,9 @@ function akOpen(id){const o=AKD.by[id];const w=AKS().own[id],isG=AKS().goals.som
 }
 function akAddGoal(id){const S=AKS();if(S.goals.some(g=>g.id===id)){toast('이미 육성 목표입니다');return}S.goals.push(akDefGoal(AKD.by[id]));S.gi=S.goals.length-1;save();closeSheet();toast(AKD.by[id].kr+' 육성 목표 추가');go('grow');if(curScr==='grow')akGrow()}
 function akPick(){if(!AKD){akLoad().then(akPick);return}
-  sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="오퍼레이터 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
+  sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="오퍼레이터 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>${pkFoot()}`);
   const draw=()=>{const q=($('#akq').value||'').replace(/\s/g,'').toLowerCase();const L=AKD.ops.filter(o=>!q||o.kr.replace(/\s/g,'').toLowerCase().includes(q)||o.id.toLowerCase().includes(q)).sort((a,b)=>(!!AKS().own[b.id]-!!AKS().own[a.id])||b.r-a.r||b.no-a.no);
-    moreFill($('#akpl'),L,o=>`<div class="scd pr ${AKS().own[o.id]?'':'no'} ${AKS().goals.some(g=>g.id===o.id)?'dis':''}" onclick="akAddGoal('${o.id}')"><div class="ph"><img data-akf="${o.id}" src="${AKF(o)}" alt=""></div><div class="bd"><b>${o.kr}</b><small>${o.cls} · ★${o.r}</small></div></div>`,'<p class="none">검색 결과가 없습니다.</p>',akFaceFill)};
+    moreFill($('#akpl'),L,o=>`<div class="scd pr ${AKS().own[o.id]?'':'no'} ${AKS().goals.some(g=>g.id===o.id)?'on':''}" onclick="pkTog(this,'${o.id}')"><div class="ph"><img data-akf="${o.id}" src="${AKF(o)}" alt=""><i class="ck"></i></div><div class="bd"><b>${o.kr}</b><small>${o.cls} · ★${o.r}</small></div></div>`,'<p class="none">검색 결과가 없습니다.</p>',akFaceFill)};
   $('#akq').oninput=draw;draw()}
 
 /* ---- OWN EDITOR ---- */
@@ -4769,8 +4801,8 @@ const gxSort=(a,b)=>(!!gs().own[b.id]-!!gs().own[a.id])||(a.w||0)-(b.w||0)||b.r-
 function gxRoster(){if(gxW(gxRoster))return;const D=gd(),own=gs().own,q=flt.q.replace(/\s/g,'').toLowerCase(),K=Object.keys(D.im.c),E=Object.keys(D.im.e||{});
   $('#clsChips').innerHTML=[['all','전체',''],...(gc().ef?E.map(c=>[c,c,'']):[]),...K.map(c=>[c,c,'c']),...(gc().ef?[]:E.map(c=>[c,c,'e']))].map(c=>`<button class="chip pr ${c[2]?'gxc':''} ${gxCls===c[0]?'on':''}" data-c="${c[0]}">${c[2]?gxIc(c[2],c[0]):''}${c[1]}</button>`).join('');
   $$('#clsChips .chip').forEach(b=>b.onclick=()=>{gxCls=b.dataset.c;gxRoster()});
-  const L=D.ops.filter(o=>(gxCls==='all'||o.cls===gxCls||o.el===gxCls)&&(!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().replace(/\s/g,'').includes(q)||(o.tt||'').replace(/\s/g,'').includes(q))&&(!flt.own||own[o.id])).sort(gxSort);
-  $('#rcnt').textContent=L.length;$('#rlab').textContent=(Object.keys(own).length?'보유 먼저 · ':'')+'레어도순';const vis=L.slice(0,shown);
+  const L=D.ops.filter(o=>(gxCls==='all'||o.cls===gxCls||o.el===gxCls)&&(!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().replace(/\s/g,'').includes(q)||(o.tt||'').replace(/\s/g,'').includes(q))&&(!flt.own||own[o.id])).sort(rCmp(gxSort));
+  $('#rcnt').textContent=L.length;$('#rlab').textContent=(Object.keys(own).length?'보유 먼저 · ':'')+RS[GAME==='ak'&&rSort===1?0:rSort];const vis=L.slice(0,shown);
   $('#roster').innerHTML=vis.map(o=>{const w=own[o.id],c=gxCur(o);return `<button class="sv pr ${w?'':'no'}" style="--rc:${RCOL[o.r]}" data-id="${o.id}"><span class="ph"><img src="${gxF(o.id)}" alt="${o.kr}" loading="lazy">${(b=>b&&`<span class="cl akcl gxcl">${b}</span>`)(gc().f1==='el'?gxIc('e',o.el)||gxIc('c',o.cls):gxIc('c',o.cls))}<span class="lv">${w?gxNL(o)?(o.tk.e?`<small>${o.nolv?o.tk.e.lb:'R'}</small>${c.e}`:'보유'):`<small>Lv.</small>${gxL(o,c.lv)}`:'미보유'}</span></span>
    <span class="st"><b class="nm">${o.kr}</b><i class="aks"><span>${gxRk(o)}</span><em>${o.tt||o[gc().f1]||o.cls||o.el||''}</em></i></span><span class="rb"></span></button>`}).join('')||`<div class="empty" style="grid-column:1/-1">조건에 맞는 ${gc().un}가 없습니다</div>`;
   $('#rmore').style.display=L.length>shown?'block':'none';$('#rmore').textContent=`더 보기 (${L.length-shown}명 남음)`;
@@ -4788,8 +4820,8 @@ function gxOpen(id){const D=gd(),o=D.by[id],S=gs(),w=S.own[id],gi=S.goals.findIn
     :o.T.map(t=>`<div class="skc"><div class="skh"><div class="t"><b>${t.lb}</b>${t.n?`<small>${t.n}</small>`:''}</div></div>${t.s.map((s,j)=>`<div class="aksr"><span class="lv">${gxVv(t,t.min+j)}→${gxVv(t,t.min+j+1)}</span><div class="mcs sm">${s.map(([i,n])=>i===G?(s.length===1?`<span class="mq">${gc().gn} ${fmtL(n)}</span>`:''):gxChip({id:i,n,have:S.inv[i]||0,short:0})).join('')||'<span class="none">재료 없음</span>'}</div></div>`).join('')}</div>`).join('')};
   bindTabs($('#gxT'),t=>body(t.dataset.t));body('i')}
 function gxAdd(id){const S=gs(),o=gd().by[id];if(S.goals.some(g=>g.id===id)){toast('이미 육성 목표입니다');return}S.goals.push(gxDef(o));S.gi=S.goals.length-1;save();closeSheet();toast(o.kr+' 육성 목표 추가');if(curScr==='grow')gxGrow();else go('grow')}
-function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="${gc().un} 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>`);
-  const draw=()=>{const q=$('#akq').value.replace(/\s/g,'').toLowerCase();moreFill($('#akpl'),gd().ops.filter(o=>!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().includes(q)||(o.tt||'').replace(/\s/g,'').includes(q)).sort(gxSort),o=>`<div class="scd pr ${S.own[o.id]?'':'no'} ${S.goals.some(g=>g.id===o.id)?'dis':''}" onclick="gxAdd('${o.id}')"><div class="ph"><img src="${gxF(o.id)}" alt=""></div><div class="bd"><b>${o.kr}</b><small>${gxSub(o)}</small></div></div>`,'<p class="none">검색 결과가 없습니다.</p>')};$('#akq').oninput=draw;draw()}
+function gxPick(){if(gxW(gxPick))return;const S=gs();sheet(`<h3>육성 목표 추가 <small id="pkN" class="pkn"></small></h3><div class="search" style="margin-top:8px"><input id="akq" type="search" placeholder="${gc().un} 이름 검색" autocomplete="off"></div><div class="scg" id="akpl"></div>${pkFoot()}`);
+  const draw=()=>{const q=$('#akq').value.replace(/\s/g,'').toLowerCase();moreFill($('#akpl'),gd().ops.filter(o=>!q||o.kr.replace(/\s/g,'').includes(q)||(o.en||'').toLowerCase().includes(q)||(o.tt||'').replace(/\s/g,'').includes(q)).sort(gxSort),o=>`<div class="scd pr ${S.own[o.id]?'':'no'} ${S.goals.some(g=>g.id===o.id)?'on':''}" onclick="pkTog(this,'${o.id}')"><div class="ph"><img src="${gxF(o.id)}" alt=""><i class="ck"></i></div><div class="bd"><b>${o.kr}</b><small>${gxSub(o)}</small></div></div>`,'<p class="none">검색 결과가 없습니다.</p>')};$('#akq').oninput=draw;draw()}
 
 /* ---- owned values ---- */
 function gxOwn(id){const o=gd().by[id],S=gs(),c=gxCur(o),T=gxTop(o);let on=!!S.own[id];
@@ -4981,6 +5013,69 @@ function init(){
 $$('.tbw').forEach(w=>bindTabs(w,w.id==='nwTabs'?t=>renderNews(t.dataset.f):w.id==='ptMode'?t=>setMode(t.dataset.m):null));
 renderNews();
 window.addEventListener('resize',()=>{$$('.tbw').forEach(w=>w._place&&w._place())});
+
+/* ================= ease of use: undo, picker, empty state, game switch, hold and swipe ================= */
+const RS=['레어도순','최신순','이름순'];let rSort=store.get('rSort',0);
+const rCmp=base=>rSort&&!(GAME==='ak'&&rSort===1)?(a,b)=>{const w=GAME==='ak'?AKS().own:gs().own;return (!!w[b.id]-!!w[a.id])||(a.w||0)-(b.w||0)||(rSort===1?b.no-a.no:a.kr.localeCompare(b.kr,'ko'))}:base;
+$('#rlab').onclick=()=>{if(GAME==='fgo'){openFilter();return}rSort=(rSort+1)%RS.length;if(GAME==='ak'&&rSort===1)rSort=2;store.set('rSort',rSort);shown=60;renderRoster()};
+/* one line at the bottom with one action */
+let actT;function act(m,label,fn,off){const e=$('#snack'),b=e.querySelector('button');e.querySelector('span').textContent=m;b.textContent=label;$('#toast').classList.remove('on');b.onclick=()=>{e.classList.remove('on');clearTimeout(actT);fn()};e.classList.add('on');clearTimeout(actT);actT=setTimeout(()=>{e.classList.remove('on');if(off)off()},6000)}
+snack=m=>act(m,'되돌리기',undoStep,()=>{undoS=null});
+const cln=x=>JSON.parse(JSON.stringify(x)),refill=(t,v)=>{for(const k in t)delete t[k];Object.assign(t,v)};
+const uSnap=()=>GAME==='fgo'?{g:GAME,goals:cln(goals),inv:cln(INV),own:cln(OWN),gi}:{g:GAME,s:cln(GAME==='ak'?ST.ak:gs())};
+function uBack(u){if(u.g==='fgo'){goals.splice(0,goals.length,...cln(u.goals));refill(INV,u.inv);refill(OWN,u.own);gi=u.gi}else refill(u.g==='ak'?ST.ak:gsOf(u.g),cln(u.s));save();if(GAME===u.g){renderHome();renderRoster();if(curScr==='grow')renderGrow()}toast('되돌렸습니다')}
+let hush=null;const toast0=toast;toast=m=>{if(hush){hush.m=m;return}toast0(m)};
+const canUndo=f=>(...a)=>{const u=uSnap(),h=hush={m:''};try{f(...a)}finally{hush=null}if(!h.m)return;if(JSON.stringify(uSnap())===JSON.stringify(u))toast0(h.m);else act(h.m,'되돌리기',()=>uBack(u))};
+gxDel=canUndo(gxDel);akDelGoal=canUndo(akDelGoal);delGoal=canUndo(delGoal);gxStep=canUndo(gxStep);akStep=canUndo(akStep);
+const rlSave0=rlSave;rlSave=()=>{const h=hush={m:''};try{rlSave0()}finally{hush=null}const t=ST.log[0].t;act(h.m,'되돌리기',()=>rlUndo(t))};
+/* picker: tap to add, tap again to remove */
+let pkOn=false,pkKeep={},pkAdd=0;
+const gList=()=>GAME==='fgo'?goals:(GAME==='ak'?AKS():gs()).goals,gKey=()=>GAME==='fgo'?'no':'id';
+const pkTx=()=>`완료 · 목표 ${gList().length}명`;
+function pkFoot(){pkOn=true;pkKeep={};pkAdd=0;return `<div class="acts" id="pkF">${BTN(pkTx(),'pkDone()')}</div>`}
+function pkTog(el,id){const L=gList(),k=gKey(),i=L.findIndex(g=>g[k]===id);
+  if(i>=0){pkKeep[id]=L[i];L.splice(i,1);pkAdd--}else{L.push(pkKeep[id]||(GAME==='fgo'?mkGoal(id):GAME==='ak'?akDefGoal(AKD.by[id]):gxDef(gd().by[id])));pkAdd++}
+  const n=i>=0?0:L.length-1;if(GAME==='fgo')gi=n;else(GAME==='ak'?AKS():gs()).gi=n;
+  save();el.classList.toggle('on',i<0);const t=$('#pkF .tx');if(t)t.textContent=pkTx()}
+function pkDone(){const a=pkAdd>0;closeSheet();if(a&&curScr!=='grow')go('grow')}
+const closeSheet0=closeSheet;closeSheet=()=>{closeSheet0();if(pkOn){pkOn=false;renderHome();renderRoster();if(curScr==='grow')renderGrow()}};
+/* no goal yet: newest units to start with, instead of zeros */
+function newest(){return GAME==='fgo'?[...SV].sort((a,b)=>b.no-a.no).slice(0,6).map(s=>({id:s.no,kr:s.kr,sub:`${s.cls} · ★${s.r}`,im:F(s),f:'addGoal'})):GAME==='ak'?[...AKD.ops.filter(o=>o.no>441).sort((x,y)=>y.no-x.no),...AKD.ops.filter(o=>o.tr&&o.no<=441).reverse()].slice(0,6).map(o=>({id:o.id,kr:o.kr,sub:`${o.cls} · ★${o.r}`,im:AKF(o),ak:1,f:'akAddGoal'})):gd().ops.filter(o=>!o.w).sort((a,b)=>b.no-a.no).slice(0,6).map(o=>({id:o.id,kr:o.kr,sub:gxSub(o),im:gxF(o.id),f:'gxAdd'}))}
+const unNm=()=>GAME==='fgo'?'서번트':GAME==='ak'?'오퍼레이터':gc().un;
+function startHtml(){return `<div class="stq"><h3>누구를 키울까요?</h3><p>고르면 필요한 재료와 가야 할 곳을 바로 계산합니다.</p><div class="ish">최근 추가된 ${unNm()}</div><div class="scg">${newest().map(x=>`<div class="scd pr" onclick="${x.f}(${GAME==='fgo'?x.id:`'${x.id}'`})"><div class="ph"><img ${x.ak?`data-akf="${x.id}"`:''} src="${x.im}" alt=""></div><div class="bd"><b>${x.kr}</b><small>${x.sub}</small></div></div>`).join('')}</div>${BTN(`전체 ${unNm()}에서 고르기`,'pickGoal()')}</div>`}
+const onbSkip=()=>{store.set('onb_'+GAME,1);renderHome()};
+function onbCard(){if(store.get('onb_'+GAME,0))return '';const L=gList(),S=GAME==='ak'?AKS():gs(),miss=L.filter(g=>!S.own[g.id]),inv=Object.keys(S.inv).filter(k=>S.inv[k]>0).length;if(!miss.length&&inv)return '';
+  const nm=id=>(GAME==='ak'?AKD:gd()).by[id].kr,st=(ok,n,t,sm,fn)=>`<div class="ob ${ok?'ok':''}"><span class="obn">${ok?'✓':n}</span><span class="obt"><b>${t}</b><small>${sm}</small></span>${ok?'':`<button class="mini2 pr" onclick="${fn}">입력</button>`}</div>`;
+  return `<div class="onb"><div class="obh"><b>처음 설정</b><small>입력하면 진행률과 가야 할 곳이 내 상태 기준으로 바뀝니다</small></div>${st(!miss.length,1,'목표 보유 정보',miss.length?`${L.length-miss.length} / ${L.length}명 입력 · 다음: ${nm(miss[0].id)}`:'모두 입력함',miss.length?`${GAME==='ak'?'akOwnEdit':'gxOwn'}('${miss[0].id}')`:'')}${st(inv>0,2,'보유 재료',inv?`${inv}종 입력함`:'아직 입력 안 함 · 필요한 재료만 보여줍니다',GAME==='ak'?'akInv()':'gxInv()')}</div>`}
+const gReady=()=>GAME==='fgo'?!!D:GAME==='ak'?!!AKD:!!GXD[GAME];
+function homeFix(){if(!gReady())return;const n=gList().length,b=$('.ghero .in>.btn'),o=$('#onb');$('#s-home').classList.toggle('nog',!n);
+  b.setAttribute('onclick',n?"go('grow')":'pickGoal()');b.querySelector('.tx').textContent=n?'육성 계산 열기':'육성 목표 고르기';
+  if(!n){o.innerHTML=startHtml();if(GAME==='ak')akFaceFill(o)}else{if(GAME!=='fgo')o.innerHTML=onbCard();else if(store.get('onb_fgo',0))o.innerHTML='';const h=o.querySelector('.obh');if(h&&!h.querySelector('button'))h.insertAdjacentHTML('beforeend','<button class="obx pr" onclick="onbSkip()">숨기기</button>')}}
+function growFix(){if(!gReady())return;const n=gList().length;$('#s-grow').classList.toggle('nog',!n);if(!n&&!(GAME==='fgo'&&gTab==='grand')){const g=$('#gbody');g.innerHTML=startHtml();if(GAME==='ak')akFaceFill(g);if(curScr==='grow')$('#dockRow').innerHTML=''}}
+{const h0=renderHome,h1=akHome,h2=gxHome,w0=renderGrow,w1=akGrow,w2=gxGrow;renderHome=()=>{h0();homeFix()};akHome=()=>{h1();homeFix()};gxHome=()=>{h2();homeFix()};renderGrow=()=>{w0();growFix()};akGrow=()=>{w1();growFix()};gxGrow=()=>{w2();growFix()}}
+/* goal mark on the list */
+{const r0=renderRoster,r1=akRoster,r2=gxRoster,mk=()=>{if(!gReady())return;const k=new Set(gList().map(g=>String(g[gKey()])));$$('#roster .sv').forEach(b=>{const id=b.dataset.id||b.dataset.ak||b.dataset.no;if(k.has(id)&&!b.querySelector('.gmk'))b.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="gmk">목표</span>')})};renderRoster=a=>{r0(a);mk()};akRoster=()=>{r1();mk()};gxRoster=()=>{r2();mk()}}
+/* switch game from any screen, staying on the same tab */
+function gswSet(k){const b=$('#gsw');if(!b)return;b.hidden=k==='hub'||!k;b.querySelector('b').textContent=(GAMES.find(g=>g[0]===GAME)||[])[1].replace('승리의 여신: ','').replace('소녀전선2: 망명','소녀전선2').replace(' 컴퍼니','').replace(' 드림즈','')}
+function gameSheet(){const L=GAMES.filter(g=>g[4]).map(g=>({g,n:g[0]==='fgo'?goals.length:g[0]==='ak'?AKS().goals.length:gsOf(g[0]).goals.length})).sort((a,b)=>(b.g[0]===GAME)-(a.g[0]===GAME)||(b.n>0)-(a.n>0));
+  sheet(`<h3>게임 바꾸기</h3><div class="gsg">${L.map(({g,n})=>`<button class="kw-m gsc pr ${g[0]===GAME?'on':''}" style="--gk:${g[2]}" onclick="gamePick('${g[0]}')"><img src="${GBN[g[0]].img}" data-g="${g[0]}" alt=""><span class="tx"><b>${g[1]}</b><small>${g[0]===GAME?'보는 중 · ':''}${n?`목표 ${n}명`:'목표 없음'}</small></span></button>`).join('')}</div>`);
+  $$('#sheet .gsc img').forEach(i=>artFit(i,i.dataset.g,.4,118))}
+function gamePick(id){closeSheet();if(id!==GAME)setGame(id)}
+/* hold + or - to keep changing */
+{let t,iv,x,y,ran=0;const S='.stp button,.sp2 button,.nrow button,.ctl button',stop=()=>{clearTimeout(t);clearInterval(iv)};
+ document.addEventListener('pointerdown',e=>{stop();ran=0;const b=e.target.closest&&e.target.closest(S);if(!b||b.disabled)return;x=e.clientX;y=e.clientY;const lb=b.getAttribute('aria-label');
+  t=setTimeout(()=>{iv=setInterval(()=>{const el=document.elementFromPoint(x,y),c=el&&el.closest(S);if(!c||c.disabled||c.getAttribute('aria-label')!==lb){stop();return}ran=1;c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:99}))},85)},420)},true);
+ ['pointerup','pointercancel','scroll'].forEach(n=>addEventListener(n,stop,true));
+ document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)stop()},{passive:true});
+ document.addEventListener('click',e=>{if(ran&&e.detail!==99){ran=0;if(e.target.closest(S)){e.stopPropagation();e.preventDefault()}}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(S))e.preventDefault()})}
+/* pull a sheet down to close it */
+{const h=$('#sheet');let y=null,x,d=0,on=0,t0;const clr=()=>{h.style.transform=h.style.transition=h.style.animation='';h.style.opacity=h.style.visibility=''};
+ h.addEventListener('touchstart',e=>{on=d=0;y=h.scrollTop<=0&&e.touches.length===1&&!e.target.closest('input')?e.touches[0].clientY:null;x=e.touches[0].clientX;t0=Date.now()},{passive:true});
+ h.addEventListener('touchmove',e=>{if(y===null)return;d=e.touches[0].clientY-y;const w=Math.abs(e.touches[0].clientX-x);if(!on){if(d<-4||w>10&&w>d){y=null;return}if(d<10||h.scrollTop>0)return;on=1;h.style.animation='none';h.style.opacity=1;h.style.visibility='visible';h.style.transition='none'}if(e.cancelable)e.preventDefault();h.style.transform=`translateY(${Math.max(0,d-10)}px)`},{passive:false});
+ const end=()=>{if(!on){y=null;return}on=0;y=null;h.style.transition='transform .26s cubic-bezier(.16,1,.3,1)';if(d>120||d>50&&Date.now()-t0<260){h.style.transform='translateY(105%)';closeSheet();setTimeout(clr,340)}else{h.style.transform='none';setTimeout(()=>{if(!on){h.style.transform=h.style.transition=''}},280)}};
+ h.addEventListener('touchend',end);h.addEventListener('touchcancel',end);const s0=sheet;sheet=m=>{if(!h.classList.contains('on'))clr();s0(m)}}
+gswSet(curScr);
 
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let due=false;
   const swap=()=>{if(!due)return;const a=document.activeElement;if(!document.hidden&&(document.querySelector('.sheet.on,.menu.on')||(a&&/INPUT|TEXTAREA/.test(a.tagName))))return;due=false;location.reload()};
