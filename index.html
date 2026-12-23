@@ -2726,6 +2726,29 @@ button,a,input,label{touch-action:manipulation}
 .gsg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.gsg .gsc{height:118px}.gsg .gsc .tx b{font-size:16px}.gsg .gsc .tx small{margin-top:4px}
 .gsg .gsc.on{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--gk)}
 .stp button,.sp2 button,.nrow button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+/* ==== goal level, quick entry, backup notice ==== */
+.glv{margin:12px 0;padding:14px;border-radius:15.6px;background:var(--card)}
+.glh b{font:700 15px var(--kr);color:var(--ink)}.glh small{display:block;margin-top:3px;font:400 12.5px/1.45 var(--kr);color:var(--ink3);word-break:keep-all}
+.glc{display:flex;gap:7px;margin-top:11px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}.glc::-webkit-scrollbar{display:none}
+.glc .chip{flex:1 0 auto;justify-content:center;height:36px;padding:0 12px;border-radius:52px;background:var(--tile)}.glc .chip.on{background:var(--dark)}
+.qib{position:relative;display:block;width:100%;margin:12px 0 6px;padding:12px 40px 12px 16px;border:0;border-radius:15.6px;background:#0B0B0B;color:#fff;text-align:left}
+.qib b{display:block;font:700 15px var(--kr)}.qib small{display:block;margin-top:2px;font:400 12.5px var(--kr);color:rgba(255,255,255,.75)}.qib .hch{position:absolute;right:18px;top:50%;margin-top:-4px;color:#fff;border-color:#fff}
+#app[data-theme=dark] .qib{background:#F0F0F0;color:#0B0B0B}#app[data-theme=dark] .qib small{color:#4a4a4a}#app[data-theme=dark] .qib .hch{border-color:#0B0B0B}
+.sheet.qion{height:86%}#sheet.qion>*:not(.qi):not(.shx):not(h3){display:none!important}
+.qi{padding:10px 0 0}.qih{display:flex;align-items:center;justify-content:space-between}#qiN{font:400 22px/1 var(--disp);color:var(--ink)}
+.qic{display:flex;align-items:center;gap:14px;margin:16px 0 14px}.qic img{flex:none;width:68px;height:68px;border-radius:14px;background:var(--tile);object-fit:contain}.qic b{display:block;font:700 18px/1.3 var(--kr);color:var(--ink);word-break:keep-all}.qic small{display:block;margin-top:4px;font:400 13.5px var(--kr);color:var(--ink3)}
+#sheet #qiV{display:block;width:100%;height:58px!important;border:0;border-radius:15.6px;background:var(--tile)!important;color:var(--ink)!important;font:400 34px/58px var(--disp)!important;text-align:center;-moz-appearance:textfield}#qiV::placeholder{color:var(--ink4);opacity:.6}#qiV::-webkit-inner-spin-button{-webkit-appearance:none}
+.qia{display:grid;grid-template-columns:auto 1fr 1.1fr;gap:8px;margin-top:10px}.qia button{height:48px;padding:0 16px;border:0;border-radius:52px;background:var(--tile);color:var(--ink);font:500 14px var(--kr);white-space:nowrap}.qia button:disabled{opacity:.35}.qia .qnx{background:var(--key);color:var(--onkey);font-weight:700}
+.qi p{margin:12px 2px;font:400 12.5px var(--kr);color:var(--ink3)}
+.bkb{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:14px 16px;border-radius:15.6px;background:var(--card)}.bkb>span:first-child{flex:1;min-width:0}.bkb b{display:block;font:700 14px var(--kr);color:var(--ink)}.bkb small{display:block;margin-top:3px;font:400 12.5px/1.4 var(--kr);color:var(--ink3);word-break:keep-all}
+.bka{display:flex;flex-direction:column;align-items:center;gap:4px}.bkx{height:28px;border:0;background:none;font:500 12.5px var(--kr);color:var(--ink3)}
+/* small and pale text */
+#app.g_fgo:not([data-theme=dark]){--keyt:#0077C2}
+#app:not([data-theme=dark]){--hp:#12894A}
+#app:not([data-theme=dark]) :is(#trks .tv b.k,.trk .tv b.k,.sp2.t b){color:var(--keyt)!important}
+.trk .tv span,.trk .tv small{color:var(--ink3)!important}
+.sv .cl,.gmk,.scd .tg2,.hv,.hv b,.kst em,.blk em{font-size:11px!important}
 </style>
 </head>
 <body>
@@ -4770,7 +4793,7 @@ function gxRouteAll(one){const id=one&&gs().goals[gs().gi].id,P=gxPlan(gxAgg(id?
 const gxWhere=it=>{const P=gxPlan({rows:it,gold:0,exp:[]});return (P.L.length?whBox(P.L.slice(0,3).map(e=>({t:e.q.c,sub:gc().nap?e.q.z:`${gxZ(e.q,e.q.z.split(' · ')[0])}${gxApT(e.q)}`,u:gxU(),runs:e.runs,open:true})),Math.max(0,P.L.length-3)):'')+((P.un.length?`<div class="wh"><span class="wl">가야 할 곳</span>${P.un.slice(0,3).map(e=>`<div class="wr"><b>${e.z}</b><small>${e.c||gxIt(e.items[0].id).kr}</small><span>${e.items.map(x=>`<b>${fmt(x.n)}</b>개`).join(' · ')}</span></div>`).join('')}</div>`:'')+(P.no.length?`<div class="wh"><small class="wx">${P.no.map(x=>`${gxIt(x.id).kr} ${fmt(x.n)}개`).join(', ')}: ${gxIt(P.no[0].id).src||'상점·이벤트에서 얻습니다.'}</small></div>`:''))};
 const gxChip=x=>`<button class="mc pr ${x.short?'no':''}" style="--rc:${RCOL[gxIt(x.id).r]||'#999'}" onclick="gxTip('${x.id}',${x.n},${x.have})" aria-label="${gxIt(x.id).kr}"><span class="ci"><img src="${gxI(x.id)}" alt=""></span><span class="hv"><b>${Math.min(x.have,99999)}</b>/${x.n}</span></button>`;
 function gxTip(id,n,have){if((gd().craft||{})[id]){const it=gxIt(id),sh=Math.max(0,n-have),k=sh||1,P=gxPlan({raw:1,rows:[{id,n:k,need:k,have:0,short:k}],gold:0,exp:[]});matSheet({kr:it.kr,img:gxI(id),have,n,short:sh,u:gc().ap,edit:'gxInv()',none:it.src,rows:[`<div class="note">${it.src}</div>`,...P.L.map(gxRow),...P.un.map(gxUn)]});return}const it=gxIt(id),short=Math.max(0,n-have),k=short||1,L=gxQ().filter(q=>q.d[id]).map(q=>{const runs=q.fam?gxFam(q,[{id,need:k,have:0}],{}):Math.ceil(k/gxEff(q,id));return {q,runs,ap:runs*q.ap,e:q.ap/gxEff(q,id)}}).sort((a,b)=>a.e-b.e).slice(0,8);
-  matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().nap?gc().day?'날짜':'횟수':gc().ap,edit:'gxInv()',none:it.src||(gd().loc&&gd().loc[id]?'얻는 곳: '+[gd().loc[id].z,...(gd().loc[id].al||[])].join(', '):'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.'),rows:L.map(x=>dgRow({u:gxU(),runs:x.runs,t:x.q.c,sub:gc().nap?x.q.z:`${gxZ(x.q)}${gxApT(x.q,x.ap)}`,open:true,wd:'',items:`<span>${gc().day?'하루':'1회'} ${gxEff(x.q,id)<100&&gxEff(x.q,id)%1?+gxEff(x.q,id).toFixed(2):fmt(gxEff(x.q,id))}개${x.q.box&&x.q.box.includes(id)?' (선택 상자 포함)':x.q.fam&&x.q.fam[0]!==id?' (합성 포함)':''}</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
+  matSheet({kr:it.kr,img:gxI(id),have,n,short,u:gc().nap?gc().day?'날짜':'횟수':gc().ap,edit:'gxInv()',none:(it.src||'').replace(/^얻는 곳: ?/,'')||(gd().loc&&gd().loc[id]?'얻는 곳: '+[gd().loc[id].z,...(gd().loc[id].al||[])].join(', '):'던전에서 나오지 않습니다. 상점·이벤트에서 얻습니다.'),rows:L.map(x=>dgRow({u:gxU(),runs:x.runs,t:x.q.c,sub:gc().nap?x.q.z:`${gxZ(x.q)}${gxApT(x.q,x.ap)}`,open:true,wd:'',items:`<span>${gc().day?'하루':'1회'} ${gxEff(x.q,id)<100&&gxEff(x.q,id)%1?+gxEff(x.q,id).toFixed(2):fmt(gxEff(x.q,id))}개${x.q.box&&x.q.box.includes(id)?' (선택 상자 포함)':x.q.fam&&x.q.fam[0]!==id?' (합성 포함)':''}</span>`,log:`runLog('${GAME}','${x.q.s}',${x.runs})`}))})}
 const gxTag=o=>[o.tt,o.w||!o.tt?o.el:'',o.cls,o.sub].filter(Boolean).join(' · ');
 const gxV=(o,s)=>gxNL(o)?(o.tk.e?`${gxEn(o)} ${s.e}`:o.tt?o.T.map(t=>(t.n||t.lb.replace(' Lv','')+' ')+s[t.k]).join(' · '):`${o.vl||'스킬'} ${o.T.map(t=>s[t.k]).join('/')}`):o.tk.e?`${o.ln||gc().lvn} ${s.e} · Lv${gxL(o,s.lv)}`:`Lv${s.lv}`;
 const gxOpen1=i=>`gs().gi=${i};go('grow')`;
@@ -4978,9 +5001,11 @@ let ceRT;function ceRefresh(){clearTimeout(ceRT);ceRT=setTimeout(()=>{if(curScr=
 function bkData(){return JSON.stringify(Object.assign({app:'level-log',saved:new Date().toISOString()},JSON.parse(JSON.stringify(ST))))}
 let DLP=null;const dlNs=()=>DLP||(DLP=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null));setTimeout(dlNs,0);
 async function bkSave(){const t=bkData(),d=new Date(),n=`level-log-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
-  const dl=window.claude?await dlNs():null;if(dl){try{await dl.save({filename:n,data:t});toast('백업 파일을 저장했습니다')}catch(e){toast('저장하지 않았습니다 · 텍스트로 복사를 써 보세요')}return}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('백업 파일을 저장했습니다')}catch(e){bkCopy()}}
-function bkCopy(){const t=bkData();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('백업 내용을 복사했습니다')).catch(()=>{sheet(`<h3>백업 내용</h3><div class="hsub">아래 글을 전부 복사해 메모 앱 등에 보관하세요</div><textarea class="bkt" readonly>${t.replace(/</g,'&lt;')}</textarea>`);const x=$('.bkt');x.focus();x.select()})}
+  const dl=window.claude?await dlNs():null;if(dl){try{await dl.save({filename:n,data:t});bkMark();toast('백업 파일을 저장했습니다')}catch(e){toast('저장하지 않았습니다 · 텍스트로 복사를 써 보세요')}return}
+  /* home-screen apps on iPhone save a file through the share sheet */
+  try{const f=new File([t],n,{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});bkMark();toast('백업했습니다')}catch(e){if(e.name!=='AbortError')bkCopy()}return}}catch(e){}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();bkMark();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('백업 파일을 저장했습니다')}catch(e){bkCopy()}}
+function bkCopy(){const t=bkData();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{bkMark();toast('백업 내용을 복사했습니다 · 메모 앱에 붙여 두세요')}).catch(()=>{sheet(`<h3>백업 내용</h3><div class="hsub">아래 글을 전부 복사해 메모 앱 등에 보관하세요</div><textarea class="bkt" readonly>${t.replace(/</g,'&lt;')}</textarea>`);const x=$('.bkt');x.focus();x.select()})}
 function bkApply(t){let r;try{r=JSON.parse(t)}catch(e){toast('백업 형식이 아닙니다');return}
   if(!r||r.v!==2||!Array.isArray(r.goals)){toast('Level Log 백업 파일이 아닙니다');return}
   applyRemote(r);ST.at=Date.now();save();closeSheet();toast(`불러왔습니다 · ${r.saved?r.saved.slice(0,10)+' 백업':'백업'}`)}
@@ -5075,6 +5100,56 @@ function gamePick(id){closeSheet();if(id!==GAME)setGame(id)}
  h.addEventListener('touchmove',e=>{if(y===null)return;d=e.touches[0].clientY-y;const w=Math.abs(e.touches[0].clientX-x);if(!on){if(d<-4||w>10&&w>d){y=null;return}if(d<10||h.scrollTop>0)return;on=1;h.style.animation='none';h.style.opacity=1;h.style.visibility='visible';h.style.transition='none'}if(e.cancelable)e.preventDefault();h.style.transform=`translateY(${Math.max(0,d-10)}px)`},{passive:false});
  const end=()=>{if(!on){y=null;return}on=0;y=null;h.style.transition='transform .26s cubic-bezier(.16,1,.3,1)';if(d>120||d>50&&Date.now()-t0<260){h.style.transform='translateY(105%)';closeSheet();setTimeout(clr,340)}else{h.style.transform='none';setTimeout(()=>{if(!on){h.style.transform=h.style.transition=''}},280)}};
  h.addEventListener('touchend',end);h.addEventListener('touchcancel',end);const s0=sheet;sheet=m=>{if(!h.classList.contains('on'))clr();s0(m)}}
+/* ================= goal level, quick entry, backup notice ================= */
+/* number choices use the steps each game has; 'one' = every track one step up, 'max' = the top */
+const LVP={fgo:{n:[6,9],w:'스킬'},ak:{n:[7],w:'스킬'},ef:{n:[6,9],w:'스킬',re:/^s\d$/},ww:{n:[6,8],w:'스킬',re:/^s\d$/},tc:{n:[7,10],w:'스킬',re:/^s\d$/},nk:{n:[4,7],w:'스킬',re:/^s\d$/},r99:{n:[10],w:'공명',re:/^t$/},lb:{n:[3],w:'',re:/^e$/},uma:{n:[3],w:'각성',re:/^a$/}};
+function lvT(g,k){const P=LVP[GAME]||{n:[]},num=typeof k==='number';
+  if(GAME==='fgo'){gFix(g);const c=g.c,t=cln(c),ma=maxAsc(g.no);t.a=k==='one'?Math.min(ma,c.a+1):ma;t.s=c.s.map(v=>Math.max(v,k==='one'?Math.min(10,v+1):num?k:10));t.lv=k==='one'?c.lv:Math.max(c.lv,BY[g.no].lv);return t}
+  if(GAME==='ak'){akGoalFix(g);const o=AKD.by[g.id],c=g.c,t=cln(c),me=akMaxE(o),sm=o.sk.length?1+o.sk.length:1;t.e=k==='one'?Math.min(me,c.e+1):me;t.lv=t.e===c.e?(k==='one'?c.lv:Math.max(c.lv,o.ph[t.e])):k==='one'?1:o.ph[t.e];if(k==='one'&&c.e===me)t.lv=Math.max(c.lv,o.ph[me]);t.s=k==='one'?Math.min(sm,c.s+1):Math.max(c.s,sm);
+    if(k==='max')t.m=c.m.map((v,i)=>me>=2&&o.ms[i].c.length?Math.max(v,o.ms[i].c.length):v);else if(k==='one'&&c.e>=2&&c.s>=sm)t.m=c.m.map((v,i)=>Math.min(o.ms[i].c.length,v+1));return t}
+  const o=gd().by[g.id],c=gxCur(o),keep=t=>t.st||t.k==='b';
+  if(k==='one'){const t=cln(c),e=o.tk.e;o.T.forEach(x=>{if(!keep(x))t[x.k]=Math.min(x.max,c[x.k]+1)});if(!o.nolv&&!o.dl&&!gd().lv.none)t.lv=o.lm?gxDef(o).t.lv:Math.max(c.lv,gxCps(o)[e?c.e:0]||c.lv);const u=gxCap(o,cln(t));if(o.cr)gxFit(o,u);for(const j in c)u[j]=Math.max(u[j],c[j]);return u}
+  const t=gxDef(o).t;o.T.forEach(x=>{t[x.k]=keep(x)?c[x.k]:x.max;if(num&&P.re&&P.re.test(x.k))t[x.k]=Math.max(c[x.k],Math.min(x.max,k))});if(num&&GAME==='lb')t.lv=Math.max(c.lv,Math.min(t.lv,gxCps(o)[t.e]));for(const j in c)t[j]=Math.max(t[j],c[j]);return gxLim(o,t)}
+const lvKey=t=>JSON.stringify(GAME==='fgo'?[t.a,t.s,t.lv]:GAME==='ak'?[t.e,t.lv,t.s,t.m]:Object.keys(t).sort().map(k=>[k,t[k]]));
+const lvNow=g=>GAME==='fgo'||GAME==='ak'?g.t:gxGo(gd().by[g.id]);
+function lvOpts(g){const P=LVP[GAME]||{n:[]},o=GAME==='fgo'||GAME==='ak'?null:gd().by[g.id],hit=GAME==='ak'?AKD.by[g.id].sk.length>=6:!o||o.T.find(x=>P.re&&P.re.test(x.k)),nm=o&&hit&&!P.w?hit.lb:P.w;
+  return [['one','한 단계씩'],...(hit?P.n.map(n=>[n,`${nm} ${n}`]):[]),['max','최대']]}
+function lvTx(g){const t=lvNow(g);if(GAME==='fgo')return `재림 ${t.a} · 스킬 ${t.s.join('/')} · Lv ${t.lv}`;if(GAME==='ak')return `정예화 ${t.e} · Lv ${t.lv} · 스킬 ${t.s}${t.m.some(x=>x)?` · 특화 ${t.m.join('/')}`:''}`;
+  const o=gd().by[g.id];return [...o.T.filter(x=>!(x.st||x.k==='b')).map(x=>`${x.lb} ${gxVv(x,t[x.k])}`),...(gxNL(o)?[]:[`Lv ${gxL(o,t.lv)}`])].join(' · ')}
+function lvSet(g,k){const t=lvT(g,k);if(GAME==='fgo')g.t=Object.assign({},g.t,t);else g.t=t}
+const lvSave=()=>{save();renderHome();if(curScr==='grow')renderGrow()};
+const lvCurG=()=>gList()[GAME==='fgo'?gi:(GAME==='ak'?AKS():gs()).gi];
+function lvPick(k){const g=lvCurG();if(!g)return;const y=$('#s-grow').scrollTop,nm=lvOpts(g).find(x=>x[0]===k)[1],u=uSnap(),L=gList();store.set('lvl_'+GAME,k);lvSet(g,k);lvSave();$('#s-grow').scrollTop=y;
+  if(L.length>1)act(`목표 수준: ${nm}`,`${L.length}명 모두 적용`,()=>{gList().forEach(x=>{if(lvOpts(x).some(q=>q[0]===k))lvSet(x,k)});lvSave();$('#s-grow').scrollTop=y;act(`${L.length}명 모두 ${nm}`,'되돌리기',()=>uBack(u))});else act(`목표 수준: ${nm}`,'되돌리기',()=>uBack(u))}
+/* a new goal starts at the level chosen last in that game */
+const lvNew=g=>{const k=store.get('lvl_'+GAME,null);if(k!==null&&g&&lvOpts(g).some(x=>x[0]===k))lvSet(g,k)};
+{const wrap=f=>id=>{const n=gList().length;f(id);if(gList().length>n){lvNew(gList()[gList().length-1]);lvSave()}};addGoal=wrap(addGoal);akAddGoal=wrap(akAddGoal);gxAdd=wrap(gxAdd);
+ const p0=pkTog;pkTog=(el,id)=>{const n=gList().length,old=pkKeep[id];p0(el,id);if(gList().length>n&&!old){lvNew(gList()[gList().length-1]);save()}}}
+function lvBar(){const g=lvCurG(),b=$('#gbody .gsum2');if(!g||!b||$('#gbody .glv'))return;if(lvKey(lvT(g,'max'))===lvKey(lvT(g,'one')))return;const now=lvKey(lvNow(g));let hit=0;
+  b.insertAdjacentHTML('beforebegin',`<div class="glv"><div class="glh"><b>목표 수준</b><small>${lvTx(g)}</small></div><div class="glc">${lvOpts(g).map(([k,t])=>{const on=!hit&&lvKey(lvT(g,k))===now;if(on)hit=1;return `<button class="chip pr ${on?'on':''}" onclick="lvPick(${typeof k==='number'?k:`'${k}'`})">${t}</button>`}).join('')}</div></div>`)}
+{const f0=growFix;growFix=()=>{f0();if(gReady())lvBar()}}
+/* quick entry: one lacking item after another, the keyboard stays open */
+let QI=null;
+function qiReady(){const L=$('#invL');if(!L||$('#sheet .qib'))return;const n=$$('#invL .irow .shf').length;if(!n)return;L.insertAdjacentHTML('beforebegin',`<button class="qib pr" onclick="qiOpen()"><b>빠른 입력</b><small>부족한 재료 ${n}종을 하나씩 차례로</small><i class="hch"></i></button>`)}
+function qiOpen(){const R=$$('#invL .irow').filter(r=>r.querySelector('.shf')).map(r=>({r,i:r.querySelector('input'),n:+r.querySelector('.shf').dataset.n,kr:r.querySelector('.nm').textContent,im:r.querySelector('img').src}));
+  if(GAME==='fgo'){const i=$('#sheet .qrow input'),n=Math.ceil(aggregate().qp/1e4);if(i&&n>(+i.value||0))R.unshift({i,n,kr:'QP (만 단위)',im:$('#sheet .qrow img').src})}
+  if(!R.length)return;QI={R,k:0};$('#snack').classList.remove('on');
+  $('#sheet').classList.add('qion');$('#sheet').scrollTop=0;$('#sheet').insertAdjacentHTML('beforeend',`<div class="qi"><div class="qih"><button class="mini2 pr" onclick="qiEnd()">목록으로</button><span id="qiN"></span></div><div class="qic"><img id="qiI" alt=""><div><b id="qiK"></b><small id="qiD"></small></div></div><input id="qiV" type="number" inputmode="numeric" min="0" enterkeyhint="next" autocomplete="off" aria-label="보유 수"><div class="qia"><button class="pr" data-a="-1">이전</button><button class="pr" data-a="0">필요한 만큼 있음</button><button class="pr qnx" data-a="1">다음</button></div><p>비워 두고 다음을 누르면 그대로 넘어갑니다.</p></div>`);
+  const v=$('#qiV');v.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();qiGo(1)}};
+  $$('.qia button').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>{const a=+b.dataset.a;if(a===0){v.value=QI.R[QI.k].n;qiGo(1)}else qiGo(a)}});qiShow();v.focus()}
+function qiShow(){const q=QI.R[QI.k];$('#qiN').textContent=`${QI.k+1} / ${QI.R.length}`;$('#qiI').src=q.im;$('#qiK').textContent=q.kr;$('#qiD').textContent=`필요 ${fmt(q.n)} · 지금 ${fmt(+q.i.value||0)}`;const v=$('#qiV');v.value='';v.placeholder=q.i.value||'0';$('.qia [data-a="-1"]').disabled=!QI.k;$('.qia .qnx').textContent=QI.k===QI.R.length-1?'완료':'다음'}
+function qiKeep(){const v=$('#qiV'),q=QI.R[QI.k];if(v.value.trim()==='')return;q.i.value=Math.max(0,parseInt(v.value)||0);q.i.dispatchEvent(new Event('change'))}
+function qiGo(d){qiKeep();if(d>0&&QI.k===QI.R.length-1){qiEnd(1);return}QI.k=Math.max(0,QI.k+d);qiShow();$('#qiV').focus()}
+function qiEnd(done){if(!done&&$('#qiV'))qiKeep();QI=null;$('#sheet').classList.remove('qion');invEdit();if(done)toast('입력했습니다')}
+{const s0=sheet;sheet=m=>{$('#sheet').classList.remove('qion');s0(m)};const a=invEdit,b=akInv,c=gxInv;invEdit=x=>{a(x);qiReady()};akInv=()=>{b();qiReady()};gxInv=()=>{c();qiReady()};const c0=closeSheet;closeSheet=()=>{if(QI&&$('#qiV'))qiKeep();QI=null;c0();setTimeout(()=>{if(!$('#sheet').classList.contains('on'))$('#sheet').classList.remove('qion')},340)}}
+/* the record lives on this device only: say so while nothing backs it up */
+const bkMark=()=>{store.set('bk',Date.now());if(curScr==='hub')bkBar()};
+const bkHas=()=>Object.keys(INV).length||Object.keys(OWN).length||(ST.log||[]).length||(ST.ak&&(Object.keys(ST.ak.inv||{}).length||Object.keys(ST.ak.own||{}).length||(ST.ak.goals||[]).length))||Object.values(ST.gx||{}).some(x=>Object.keys(x.inv||{}).length||Object.keys(x.own||{}).length||(x.goals||[]).length);
+const DAY=864e5;
+function bkBar(){const o=$('#bkB');if(o)o.remove();const t=store.get('bk',0),z=store.get('bkz',0);if(ghOn()||syncSt==='cloud'||!bkHas()||Date.now()-t<14*DAY||Date.now()<z)return;
+  $('#hubC').insertAdjacentHTML('afterend',`<div class="bkb" id="bkB"><span><b>기록이 이 기기에만 있습니다</b><small>${t?`마지막 백업 ${Math.floor((Date.now()-t)/DAY)}일 전`:'아직 백업한 적 없음'} · 앱을 지우면 사라집니다</small></span><span class="bka"><button class="mini2 pr" onclick="bkSave()">백업</button><button class="bkx pr" onclick="store.set('bkz',Date.now()+7*DAY);bkBar()">나중에</button></span></div>`)}
+{const h0=renderHub;renderHub=()=>{h0();if(D)bkBar()}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 gswSet(curScr);
 
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let due=false;
